@@ -4,11 +4,13 @@ import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react
 import { usePathname } from 'next/navigation';
 import { approvalRoutePaths } from '@/features/approvals/constants/approval-route.constants';
 import { authRoutePaths } from '@/features/auth/constants/auth-route.constants';
+import { ownershipRoutePaths } from '@/features/ownership/constants/ownership-route.constants';
 import { profileRoutePaths } from '@/features/profile/constants/profile-route.constants';
 import { AccentColorPickerButton } from './AccentColorPickerButton/AccentColorPickerButton';
 import { GardenSharingButton } from './GardenSharingButton/GardenSharingButton';
 import { HeaderLogoButton } from './HeaderLogoButton/HeaderLogoButton';
 import { ProfileDropdown } from './ProfileDropdown/ProfileDropdown';
+import { VerificationButton } from './VerificationButton/VerificationButton';
 import { getHeaderNavClassName, headerClassNames } from './header.styles';
 import { headerTexts as texts } from './texts';
 
@@ -31,6 +33,10 @@ export const Header = (): ReactNode => {
   );
   const isProfileActive: boolean = useMemo(
     (): boolean => isPathActive(pathname, profileRoutePaths.edit),
+    [pathname],
+  );
+  const isVerificationActive: boolean = useMemo(
+    (): boolean => isPathActive(pathname, ownershipRoutePaths.verification),
     [pathname],
   );
   const navClassName: string = useMemo(
@@ -70,6 +76,12 @@ export const Header = (): ReactNode => {
             />
             <GardenSharingButton
               isActive={isApprovalsActive}
+              isMenuOpen={isMenuOpen}
+              isMobile={isMobile}
+              onNavigate={handleCloseMenu}
+            />
+            <VerificationButton
+              isActive={isVerificationActive}
               isMenuOpen={isMenuOpen}
               isMobile={isMobile}
               onNavigate={handleCloseMenu}

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, type ChangeEvent, type ReactNode } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Check, Copy, Pencil, UserRound } from 'lucide-react';
+import { Check, CheckCircle2, Copy, Pencil, UserRound } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -223,6 +223,9 @@ export const ProfileEditForm = (): ReactNode => {
 
             {feedback !== null ? (
               <p className={feedbackClassName} role={feedbackRole}>
+                {feedback.kind === 'success' ? (
+                  <CheckCircle2 aria-hidden="true" className={classNames.feedbackIcon} />
+                ) : null}
                 {feedback.message}
               </p>
             ) : null}

@@ -51,11 +51,18 @@ export const profileEditFormClassNames = {
   field: cn('space-y-2'),
   label: cn('text-sm font-medium'),
   help: cn('text-muted-foreground', 'text-xs'),
+  feedbackIcon: cn('size-4 shrink-0'),
   submitButton: cn('w-full sm:w-auto'),
   copyButton: cn('size-8'),
 } as const;
 
 export const getProfileFeedbackClassName = (isError: boolean): string =>
-  cn(isError ? 'text-destructive' : 'text-foreground', 'text-sm');
+  isError
+    ? cn('text-destructive', 'text-sm')
+    : cn(
+        'flex items-center gap-2',
+        'rounded-xl border border-primary/30 bg-primary/5 px-3 py-2',
+        'text-sm text-primary',
+      );
 
 export const profileFieldErrorClassName = cn('text-destructive', 'text-sm');

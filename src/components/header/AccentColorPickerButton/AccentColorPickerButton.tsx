@@ -100,7 +100,7 @@ export const AccentColorPickerButton = ({
             />
           }
         >
-          <ProjectStyleMenuIcon className={classNames.triggerIcon} name="palette" />
+          <ProjectStyleMenuIcon className={classNames.triggerIcon} name="brush" />
         </TooltipTrigger>
         <TooltipContent align="center" side="right">
           {triggerLabel}

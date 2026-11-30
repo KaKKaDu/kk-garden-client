@@ -7,6 +7,7 @@ import { UserRound } from 'lucide-react';
 import { ProjectStyleMenuIcon } from '@/components/header/ProjectStyleMenuIcon/ProjectStyleMenuIcon';
 import { useProfileStore } from '@/features/profile/store/profile.store';
 import {
+  certificateAvatarFramePosition,
   assignedGardenCertificateHeaderClassNames as classNames,
   getProfileBioClassName,
   getProfileNameClassName,
@@ -49,6 +50,13 @@ export const AssignedGardenCertificateHeader = ({
           : null,
     [profileOverride, signedInProfile],
   );
+  const profileCode: string | null = useMemo(
+    (): string | null =>
+      profileOverride !== undefined
+        ? (profileOverride.lookupCode ?? null)
+        : (signedInProfile?.lookupCode ?? null),
+    [profileOverride, signedInProfile?.lookupCode],
+  );
   const isProfileExpanded: boolean = useMemo(
     (): boolean => isPointerOverProfile || isProfileFocused || isProfilePinned,
     [isPointerOverProfile, isProfileFocused, isProfilePinned],
@@ -89,11 +97,6 @@ export const AssignedGardenCertificateHeader = ({
 
   return (
     <header className={classNames.root}>
-      <h2 className={classNames.title} id="assigned-garden-certificate-title">
-        <ProjectStyleMenuIcon className={classNames.certificateIcon} name="certificate" />
-        {texts.certificateLabel}
-        <ProjectStyleMenuIcon className={classNames.certificateIcon} name="certificate" />
-      </h2>
       <button
         aria-controls={profileBio !== null ? 'assigned-garden-profile-bio' : undefined}
         aria-expanded={isProfileExpanded}
@@ -106,7 +109,7 @@ export const AssignedGardenCertificateHeader = ({
         type="button"
       >
         <span className={profileRevealFrameClassName}>
-          <span className={classNames.avatar}>
+          <span className={classNames.avatar} style={certificateAvatarFramePosition}>
             {avatarUrl !== null ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img alt="" className={classNames.avatarImage} src={avatarUrl} />
@@ -114,9 +117,17 @@ export const AssignedGardenCertificateHeader = ({
               <UserRound aria-hidden="true" className={classNames.avatarFallback} />
             )}
           </span>
+          <ProjectStyleMenuIcon className={classNames.certificateFrame} name="certificateFrame" />
         </span>
-        <span className={classNames.ownershipStatement}>{texts.belongsTo}</span>
-        <span className={profileNameClassName}>{profileName}</span>
+        <span className={classNames.profileContent}>
+          <span className={classNames.ownershipStatement}>{texts.belongsTo}</span>
+          <span className={profileNameClassName}>{profileName}</span>
+          {profileCode !== null ? (
+            <span className={classNames.lookupCode}>
+              {texts.profileCode}: <span>{profileCode}</span>
+            </span>
+          ) : null}
+        </span>
       </button>
       {profileBio !== null ? (
         <blockquote
@@ -126,11 +137,6 @@ export const AssignedGardenCertificateHeader = ({
         >
           {profileBio}
         </blockquote>
-      ) : null}
-      {profileOverride === undefined && signedInProfile?.lookupCode ? (
-        <p className={classNames.lookupCode}>
-          {texts.profileCode}: <span>{signedInProfile.lookupCode}</span>
-        </p>
       ) : null}
     </header>
   );

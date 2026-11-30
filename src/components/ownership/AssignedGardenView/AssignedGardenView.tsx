@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import { useOwnedGarden } from '@/features/ownership/hooks/use-owned-garden';
 import { AssignedGardenCertificateHeader } from './certificate-header/AssignedGardenCertificateHeader';
+import { assignedGardenCertificateHeaderTexts as certificateTexts } from './certificate-header/texts';
 import { AssignedGardenVisualisationPanel } from './visualisation-panel/AssignedGardenVisualisationPanel';
 import { assignedGardenViewClassNames as classNames } from './assigned-garden-view.styles';
 import { assignedGardenViewTexts as texts } from './texts';
@@ -41,7 +42,7 @@ export const AssignedGardenView = (): ReactNode => {
       )}
 
       {!isLoading && hasGarden && garden !== null && constants !== null && (
-        <article aria-labelledby="assigned-garden-certificate-title" className={classNames.card}>
+        <article aria-label={certificateTexts.certificateLabel} className={classNames.card}>
           <AssignedGardenCertificateHeader />
           <AssignedGardenVisualisationPanel
             constants={constants}

@@ -9,6 +9,7 @@ import { Spinner } from '@/components/ui/spinner';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { GoHomeButton } from '@/components/navigation/go-home-button/GoHomeButton';
 import { AssignedGardenCertificateHeader } from '@/components/ownership/AssignedGardenView/certificate-header/AssignedGardenCertificateHeader';
+import { assignedGardenCertificateHeaderTexts as certificateTexts } from '@/components/ownership/AssignedGardenView/certificate-header/texts';
 import { AssignedGardenVisualisationPanel } from '@/components/ownership/AssignedGardenView/visualisation-panel/AssignedGardenVisualisationPanel';
 import { useSharedGarden } from '@/features/ownership/hooks/use-shared-garden';
 import { authRoutePaths } from '@/features/auth/constants/auth-route.constants';
@@ -128,7 +129,7 @@ export const SharedGardenAccess = ({ grantId }: SharedGardenAccessProps): ReactN
 
           {state.status === 'success' ? (
             <article
-              aria-labelledby="assigned-garden-certificate-title"
+              aria-label={certificateTexts.certificateLabel}
               className={classNames.certificate}
             >
               <AssignedGardenCertificateHeader profileOverride={state.garden.profile} />

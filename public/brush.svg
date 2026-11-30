@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="256" height="256" shape-rendering="crispEdges" role="img" aria-label="Pixel paintbrush icon">
+<title>Pixel brush</title>
+<style>
+  .c-deep  { fill: var(--svg-deep); }
+  .c-dark  { fill: var(--svg-dark); }
+  .c-base  { fill: var(--svg-base); }
+  .c-light { fill: var(--svg-light); }
+  .c-pale  { fill: var(--svg-pale); }
+</style>
+<rect class="c-deep" x="13" y="1" width="1" height="1"/>
+<rect class="c-deep" x="12" y="2" width="1" height="1"/>
+<rect class="c-base" x="13" y="2" width="1" height="1"/>
+<rect class="c-deep" x="14" y="2" width="1" height="1"/>
+<rect class="c-deep" x="11" y="3" width="1" height="1"/>
+<rect class="c-base" x="12" y="3" width="1" height="1"/>
+<rect class="c-deep" x="13" y="3" width="1" height="1"/>
+<rect class="c-deep" x="10" y="4" width="1" height="1"/>
+<rect class="c-base" x="11" y="4" width="1" height="1"/>
+<rect class="c-deep" x="12" y="4" width="1" height="1"/>
+<rect class="c-deep" x="9" y="5" width="1" height="1"/>
+<rect class="c-base" x="10" y="5" width="1" height="1"/>
+<rect class="c-deep" x="11" y="5" width="1" height="1"/>
+<rect class="c-deep" x="8" y="6" width="1" height="1"/>
+<rect class="c-base" x="9" y="6" width="1" height="1"/>
+<rect class="c-deep" x="10" y="6" width="1" height="1"/>
+<rect class="c-deep" x="7" y="7" width="1" height="1"/>
+<rect class="c-base" x="8" y="7" width="1" height="1"/>
+<rect class="c-deep" x="9" y="7" width="1" height="1"/>
+<rect class="c-deep" x="5" y="8" width="2" height="1"/>
+<rect class="c-base" x="7" y="8" width="1" height="1"/>
+<rect class="c-deep" x="8" y="8" width="1" height="1"/>
+<rect class="c-deep" x="3" y="9" width="2" height="1"/>
+<rect class="c-pale" x="5" y="9" width="1" height="1"/>
+<rect class="c-base" x="6" y="9" width="1" height="1"/>
+<rect class="c-deep" x="7" y="9" width="1" height="1"/>
+<rect class="c-deep" x="2" y="10" width="1" height="1"/>
+<rect class="c-dark" x="3" y="10" width="2" height="1"/>
+<rect class="c-pale" x="5" y="10" width="2" height="1"/>
+<rect class="c-deep" x="7" y="10" width="1" height="1"/>
+<rect class="c-deep" x="2" y="11" width="1" height="1"/>
+<rect class="c-light" x="3" y="11" width="1" height="1"/>
+<rect class="c-dark" x="4" y="11" width="2" height="1"/>
+<rect class="c-deep" x="6" y="11" width="1" height="1"/>
+<rect class="c-deep" x="2" y="12" width="1" height="1"/>
+<rect class="c-light" x="3" y="12" width="2" height="1"/>
+<rect class="c-dark" x="5" y="12" width="1" height="1"/>
+<rect class="c-deep" x="6" y="12" width="1" height="1"/>
+<rect class="c-deep" x="1" y="13" width="1" height="1"/>
+<rect class="c-base" x="2" y="13" width="1" height="1"/>
+<rect class="c-deep" x="3" y="13" width="3" height="1"/>
+<rect class="c-deep" x="2" y="14" width="1" height="1"/>
+</svg>

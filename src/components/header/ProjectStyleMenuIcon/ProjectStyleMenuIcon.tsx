@@ -7,9 +7,11 @@ import { getProjectStyleMenuIconClassName } from './project-style-menu-icon.styl
 
 const iconPaths = {
   profile: '/profile.svg',
-  palette: '/palette.svg',
+  brush: '/brush.svg',
   logo: '/logo.svg',
   certificate: '/certificate.svg',
+  certificateLarge: '/certificate-large.svg',
+  certificateFrame: '/certificate-frame.svg',
   list: '/list.svg',
 } as const;
 
