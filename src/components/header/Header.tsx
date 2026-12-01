@@ -4,11 +4,13 @@ import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react
 import { usePathname } from 'next/navigation';
 import { approvalRoutePaths } from '@/features/approvals/constants/approval-route.constants';
 import { authRoutePaths } from '@/features/auth/constants/auth-route.constants';
+import { giftPaymentRoutePaths } from '@/features/gift-payment/constants/gift-payment-route.constants';
 import { ownershipRoutePaths } from '@/features/ownership/constants/ownership-route.constants';
 import { profileRoutePaths } from '@/features/profile/constants/profile-route.constants';
 import { AccentColorPickerButton } from './AccentColorPickerButton/AccentColorPickerButton';
 import { GardenSharingButton } from './GardenSharingButton/GardenSharingButton';
 import { HeaderLogoButton } from './HeaderLogoButton/HeaderLogoButton';
+import { PresentButton } from './PresentButton/PresentButton';
 import { ProfileDropdown } from './ProfileDropdown/ProfileDropdown';
 import { VerificationButton } from './VerificationButton/VerificationButton';
 import { getHeaderNavClassName, headerClassNames } from './header.styles';
@@ -29,6 +31,10 @@ export const Header = (): ReactNode => {
   );
   const isApprovalsActive: boolean = useMemo(
     (): boolean => isPathActive(pathname, approvalRoutePaths.page),
+    [pathname],
+  );
+  const isPresentActive: boolean = useMemo(
+    (): boolean => isPathActive(pathname, giftPaymentRoutePaths.present),
     [pathname],
   );
   const isProfileActive: boolean = useMemo(
@@ -76,6 +82,12 @@ export const Header = (): ReactNode => {
             />
             <GardenSharingButton
               isActive={isApprovalsActive}
+              isMenuOpen={isMenuOpen}
+              isMobile={isMobile}
+              onNavigate={handleCloseMenu}
+            />
+            <PresentButton
+              isActive={isPresentActive}
               isMenuOpen={isMenuOpen}
               isMobile={isMobile}
               onNavigate={handleCloseMenu}

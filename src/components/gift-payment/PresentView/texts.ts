@@ -1,0 +1,14 @@
+import type { StaticTexts } from '@/types/static-texts.types';
+
+export const presentViewTexts = {
+  title: 'Send a gift',
+  hallOfGlory: 'Hall of Glory',
+  recipientEmailLabel: 'Recipient email',
+  recipientEmailPlaceholder: 'name@example.com',
+  pendingStatus: 'Gift payment pending confirmation.',
+  unavailableStatus: 'Gift payment confirmation is unavailable.',
+  deliveredStatus: 'Gift payment confirmed and invitation sent.',
+  invitationFailedStatus: 'Gift payment confirmed, but invitation delivery failed.',
+  confirmMockPayment: 'Confirm mock payment',
+  retryGiftInvitation: 'Retry gift invitation',
+} satisfies StaticTexts;

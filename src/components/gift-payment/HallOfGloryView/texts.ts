@@ -1,0 +1,25 @@
+import type { StaticTexts } from '@/types/static-texts.types';
+
+export const hallOfGloryTexts = {
+  title: 'Hall of Glory',
+  description: 'Every garden gift you have sent, gathered in one place.',
+  back: 'Back to sending a gift',
+  refresh: 'Refresh gift history',
+  loading: 'Loading gift history...',
+  loadError: 'Could not load gift history. Please try again.',
+  retry: 'Try again',
+  empty: 'Your hall is waiting for its first gift.',
+  recipient: 'Gifted to',
+  paymentPending: 'Payment pending',
+  paymentPaid: 'Paid',
+  paymentFailed: 'Payment failed',
+  paymentRefunded: 'Refunded',
+  invitationNotSent: 'Invitation not sent',
+  invitationSent: 'Invitation sent',
+  invitationFailed: 'Invitation delivery failed',
+  invitationNotRequired: 'No invitation required',
+  created: 'Created',
+  paid: 'Paid',
+  loadMore: 'Load more gifts',
+  loadingMore: 'Loading more gifts...',
+} as const satisfies StaticTexts;

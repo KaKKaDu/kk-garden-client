@@ -29,6 +29,10 @@ export const profileDropdownClassNames = {
     'gap-2 px-2.5 py-2.5',
     'rounded-lg text-sm',
   ),
+  deleteAccountAction: cn(
+    'bg-destructive/5 text-destructive',
+    'focus:bg-destructive/10 focus:text-destructive',
+  ),
   icon: cn('size-4'),
   trigger: cn(
     'aspect-square overflow-hidden',

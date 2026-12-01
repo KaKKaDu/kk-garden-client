@@ -34,5 +34,8 @@ export const paymentViewClassNames = {
   giftBadge: cn('text-primary', 'text-xs font-semibold tracking-wide'),
   giftTitle: cn('mt-1', 'text-lg font-semibold'),
   giftDescription: cn('mt-1', 'text-muted-foreground', 'text-sm'),
+  giftPayer: cn('mt-3', 'text-sm'),
+  giftPayerLabel: cn('font-medium'),
+  giftPayerEmail: cn('text-primary underline-offset-4 hover:underline'),
   ownerPaidBlock: cn('mt-8 p-5', 'border border-primary/30 bg-primary/5', 'rounded-2xl'),
 } as const;

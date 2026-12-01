@@ -12,4 +12,5 @@ export const headerProfileDropdownTexts = {
   logout: 'Log out',
   signingOut: 'Signing out...',
   logoutError: 'Could not log out. Please try again.',
+  deleteAccount: 'Delete account',
 } as const satisfies StaticTexts;

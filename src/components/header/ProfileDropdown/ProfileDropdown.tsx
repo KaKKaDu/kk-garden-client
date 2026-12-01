@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import Link from 'next/link';
-import { Check, Copy, LogOut, Pencil, UserRound } from 'lucide-react';
+import { Check, Copy, LogOut, Pencil, Trash2, UserRound } from 'lucide-react';
 import { CircleButton } from '@/components/ui/circle-button';
 import { Spinner } from '@/components/ui/spinner';
 import { ProjectStyleMenuIcon } from '../ProjectStyleMenuIcon/ProjectStyleMenuIcon';
@@ -215,6 +215,14 @@ export const ProfileDropdown = ({
         <DropdownMenuItem disabled={isSigningOut} onClick={handleSignOut}>
           {signOutIcon}
           {signOutLabel}
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem
+          className={classNames.deleteAccountAction}
+          render={<Link href={profileRoutePaths.deleteAccount} />}
+        >
+          <Trash2 aria-hidden="true" className={classNames.icon} />
+          {texts.deleteAccount}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

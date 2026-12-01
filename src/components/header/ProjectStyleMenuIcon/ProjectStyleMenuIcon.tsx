@@ -13,6 +13,7 @@ const iconPaths = {
   certificateLarge: '/certificate-large.svg',
   certificateFrame: '/certificate-frame.svg',
   list: '/list.svg',
+  gift: '/gift.svg',
 } as const;
 
 type ProjectStyleMenuIconName = keyof typeof iconPaths;

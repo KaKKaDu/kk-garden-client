@@ -154,6 +154,17 @@ export const PaymentView = (): ReactNode => {
                   <p className={classNames.giftBadge}>{texts.giftBadge}</p>
                   <h2 className={classNames.giftTitle}>{texts.giftTitle}</h2>
                   <p className={classNames.giftDescription}>{texts.giftDescription}</p>
+                  {paidPayment.payerEmail ? (
+                    <p className={classNames.giftPayer}>
+                      <span className={classNames.giftPayerLabel}>{texts.giftPayer}:</span>{' '}
+                      <a
+                        className={classNames.giftPayerEmail}
+                        href={`mailto:${paidPayment.payerEmail}`}
+                      >
+                        {paidPayment.payerEmail}
+                      </a>
+                    </p>
+                  ) : null}
                 </div>
               </div>
               <GoHomeButton align="left" spacing="compact" />

@@ -18,5 +18,6 @@ export const paymentViewTexts = {
   giftBadge: 'Gift payment',
   giftTitle: 'Your garden payment is taken care of.',
   giftDescription: 'This account has a paid gift entitlement. No payment is needed.',
+  giftPayer: 'Gifted by',
   ownerPaid: 'Payment has already been completed for this account.',
 } satisfies StaticTexts;
