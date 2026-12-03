@@ -5,6 +5,7 @@
 @import '../styles/component-input.css';
 @import '../styles/main-layout-ambient.css';
 @import '../styles/typography.css';
+@import '../styles/tooltip-trigger.css';
 
 @custom-variant dark (&:is(.dark *));
 

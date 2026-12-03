@@ -1,18 +1,58 @@
 'use client';
 
 import { Tooltip as TooltipPrimitive } from '@base-ui/react/tooltip';
+import { createContext, useCallback, useContext, useState } from 'react';
+import { useTouchLongPress, type TouchLongPressHandlers } from '@/hooks/use-touch-long-press';
 import { cn } from '@/utils/class-names.utils';
+
+const tooltipLongPressDelayMs = 500;
+const tooltipTouchHoldOpenMs = 1500;
+
+const TooltipLongPressContext = createContext<TouchLongPressHandlers | null>(null);
 
 function TooltipProvider({ delay = 0, ...props }: TooltipPrimitive.Provider.Props) {
   return <TooltipPrimitive.Provider data-slot="tooltip-provider" delay={delay} {...props} />;
 }
 
-function Tooltip({ ...props }: TooltipPrimitive.Root.Props) {
-  return <TooltipPrimitive.Root data-slot="tooltip" {...props} />;
+function Tooltip({
+  defaultOpen = false,
+  onOpenChange,
+  open,
+  ...props
+}: TooltipPrimitive.Root.Props) {
+  const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
+  const handleOpenChange = useCallback(
+    (nextOpen: boolean, eventDetails: TooltipPrimitive.Root.ChangeEventDetails) => {
+      setUncontrolledOpen(nextOpen);
+      onOpenChange?.(nextOpen, eventDetails);
+    },
+    [onOpenChange],
+  );
+  const openFromLongPress = useCallback(() => setUncontrolledOpen(true), []);
+  const closeAfterLongPress = useCallback(() => setUncontrolledOpen(false), []);
+  const longPressHandlers = useTouchLongPress({
+    delayMs: tooltipLongPressDelayMs,
+    holdOpenMs: tooltipTouchHoldOpenMs,
+    onLongPress: openFromLongPress,
+    onRelease: closeAfterLongPress,
+  });
+
+  return (
+    <TooltipLongPressContext.Provider value={longPressHandlers}>
+      <TooltipPrimitive.Root
+        data-slot="tooltip"
+        onOpenChange={handleOpenChange}
+        open={open ?? uncontrolledOpen}
+        {...props}
+      />
+    </TooltipLongPressContext.Provider>
+  );
 }
 
 function TooltipTrigger({ ...props }: TooltipPrimitive.Trigger.Props) {
-  return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />;
+  const longPressHandlers = useContext(TooltipLongPressContext);
+
+  return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...longPressHandlers} {...props} />;
 }
 
 function TooltipContent({
