@@ -14,6 +14,7 @@ const iconPaths = {
   certificateFrame: '/certificate-frame.svg',
   list: '/list.svg',
   gift: '/gift.svg',
+  trophy: '/trophy.svg',
 } as const;
 
 type ProjectStyleMenuIconName = keyof typeof iconPaths;
