@@ -2,6 +2,7 @@ import type { GardenGiftHistoryItem } from '@kk-garden/shared/schemas';
 import { CalendarCheck, CalendarPlus, Gift } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useMemo } from 'react';
+import { PixelRibbon } from '@/components/pixel-ribbon/PixelRibbon';
 import { giftHistoryItemClassNames as classNames } from './gift-history-item.styles';
 import { giftHistoryItemTexts as texts } from './texts';
 
@@ -91,14 +92,15 @@ export const GiftHistoryItem = ({ gift }: GiftHistoryItemProps): ReactNode => {
         aria-label={`${texts.recipient}: ${gift.recipientEmail}`}
         className={classNames.item}
       >
-        <div aria-hidden="true" className={classNames.ribbon} />
+        <div aria-hidden="true" className={classNames.ribbon}>
+          <PixelRibbon />
+        </div>
         <div className={classNames.itemHeader}>
           <div className={classNames.recipient}>
             <span className={classNames.giftIcon}>
               <Gift aria-hidden="true" />
             </span>
             <div className={classNames.recipientDetails}>
-              <p className={classNames.recipientLabel}>{texts.recipient}</p>
               <h2 className={classNames.recipientEmail}>{gift.recipientEmail}</h2>
             </div>
           </div>

@@ -6,10 +6,7 @@ export const giftHistoryItemClassNames = {
     'rounded-2xl border-2 border-primary/30 bg-gradient-to-br from-primary/10 via-card to-accent/20',
     'shadow-[var(--component-shadow-moderate)]',
   ),
-  ribbon: cn(
-    'pointer-events-none absolute inset-x-0 top-0 h-2',
-    'bg-gradient-to-r from-primary via-accent to-primary',
-  ),
+  ribbon: cn('pointer-events-none absolute inset-x-0 top-0'),
   itemHeader: cn('flex flex-col gap-3', 'sm:flex-row sm:items-start sm:justify-between'),
   recipient: cn('flex min-w-0 items-center gap-3'),
   giftIcon: cn(
@@ -17,8 +14,7 @@ export const giftHistoryItemClassNames = {
     'rounded-xl border border-primary/25 bg-primary/10 text-primary',
   ),
   recipientDetails: cn('min-w-0'),
-  recipientLabel: cn('text-xs font-medium uppercase tracking-wide text-muted-foreground'),
-  recipientEmail: cn('mt-1 break-all text-base font-semibold'),
+  recipientEmail: cn('break-all text-lg font-semibold'),
   badges: cn('flex flex-wrap gap-2'),
   badge: cn('rounded-full border px-2.5 py-1 text-xs font-medium'),
   paidBadge: cn('border-primary/30 bg-primary/10 text-primary'),

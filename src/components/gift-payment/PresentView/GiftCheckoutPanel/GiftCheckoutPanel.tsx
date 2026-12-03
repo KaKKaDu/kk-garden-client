@@ -4,6 +4,7 @@ import type { GardenPaymentResponse } from '@kk-garden/shared/schemas';
 import { AlertTriangle, Check, Clock, Gift, RotateCw } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useMemo } from 'react';
+import { PixelRibbon } from '@/components/pixel-ribbon/PixelRibbon';
 import { CircleButton } from '@/components/ui/circle-button';
 import { Spinner } from '@/components/ui/spinner';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
@@ -65,7 +66,9 @@ export const GiftCheckoutPanel = ({
 
   return (
     <section className={classNames.panel}>
-      <span aria-hidden="true" className={classNames.ribbon} />
+      <span aria-hidden="true" className={classNames.ribbon}>
+        <PixelRibbon />
+      </span>
       <span aria-hidden="true" className={classNames.glow} />
       <div className={classNames.content}>
         <p className={classNames.email}>{recipientEmail}</p>
