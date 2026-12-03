@@ -4,10 +4,6 @@ export const sharingListsClassNames = {
   root: cn('w-full space-y-5'),
   header: cn('flex items-center justify-end gap-3'),
   reloadButton: cn('shrink-0'),
-  iconButton: cn(
-    'size-10 rounded-full',
-    'aria-disabled:cursor-not-allowed aria-disabled:opacity-50',
-  ),
   section: cn('space-y-3'),
   sectionTitle: cn('flex items-center gap-2 text-sm font-semibold text-foreground'),
   pendingCount: cn(

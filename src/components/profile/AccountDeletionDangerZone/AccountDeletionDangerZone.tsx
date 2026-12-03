@@ -3,8 +3,8 @@
 import { Trash2 } from 'lucide-react';
 import type { ChangeEvent, FormEvent, ReactNode } from 'react';
 import { useCallback, useMemo, useState } from 'react';
+import { TextInput } from '@/components/text-input/TextInput';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { Spinner } from '@/components/ui/spinner';
 import { useAccountDeletion } from '@/features/account-deletion/hooks/use-account-deletion';
 import { accountDeletionConfirmation } from '@/features/account-deletion/constants/account-deletion.constants';
@@ -50,7 +50,7 @@ export const AccountDeletionDangerZone = (): ReactNode => {
           <label className={classNames.label} htmlFor="account-deletion-confirmation">
             {texts.confirmationLabel}
           </label>
-          <Input
+          <TextInput
             aria-describedby="account-deletion-confirmation-hint"
             aria-invalid={confirmation.length > 0 && !isConfirmationValid}
             autoComplete="off"
@@ -58,6 +58,7 @@ export const AccountDeletionDangerZone = (): ReactNode => {
             disabled={isDeleting}
             id="account-deletion-confirmation"
             onChange={handleConfirmationChange}
+            placeholder={texts.confirmationPlaceholder}
             value={confirmation}
           />
           <p className={classNames.hint} id="account-deletion-confirmation-hint">

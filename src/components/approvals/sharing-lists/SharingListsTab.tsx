@@ -1,17 +1,14 @@
 'use client';
 
 import type { GardenShareListEntry } from '@kk-garden/shared/schemas';
-import { Check, ChevronDown, Eye, RefreshCw, Trash2, X } from 'lucide-react';
+import { Check, ChevronDown, RefreshCw, Trash2, X } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useCallback, useMemo } from 'react';
-import Link from 'next/link';
-import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { UserPreviewCard } from '@/components/user-preview-card/UserPreviewCard';
-import { gardenViewRoutePaths } from '@/features/ownership/constants/garden-view-route.constants';
 import { getGardenSharingService } from '@/services/garden-sharing/garden-sharing.container';
-import { cn } from '@/utils/class-names.utils';
+import { IconActionButton } from './IconActionButton/IconActionButton';
+import { ViewGardenButton } from './ViewGardenButton/ViewGardenButton';
 import { sharingListsClassNames as classNames } from './sharing-lists-tab.styles';
 import { sharingListsTexts as texts } from './texts';
 import { useSharingListsTab, type SharingListsScope } from './use-sharing-lists-tab';
@@ -281,77 +278,3 @@ export const SharingListsTab = ({ scope }: SharingListsTabProps): ReactNode => {
     </section>
   );
 };
-
-type IconActionButtonProps = {
-  className?: string;
-  disabled: boolean;
-  icon: ReactNode;
-  isBusy: boolean;
-  label: string;
-  onClick: () => void;
-  variant?: 'default' | 'outline' | 'destructive';
-};
-
-const IconActionButton = ({
-  className,
-  disabled,
-  icon,
-  isBusy,
-  label,
-  onClick,
-  variant = 'default',
-}: IconActionButtonProps): ReactNode => {
-  const triggerClassName: string = useMemo(
-    (): string => cn(classNames.iconButton, className),
-    [className],
-  );
-  const buttonIcon: ReactNode = useMemo(
-    (): ReactNode => (isBusy ? <Spinner aria-hidden="true" /> : icon),
-    [icon, isBusy],
-  );
-
-  return (
-    <Tooltip>
-      <TooltipTrigger
-        render={
-          <Button
-            aria-disabled={disabled}
-            aria-label={label}
-            className={triggerClassName}
-            onClick={onClick}
-            size="icon"
-            type="button"
-            variant={variant}
-          />
-        }
-      >
-        {buttonIcon}
-      </TooltipTrigger>
-      <TooltipContent>{label}</TooltipContent>
-    </Tooltip>
-  );
-};
-
-type ViewGardenButtonProps = {
-  grantId: string;
-};
-
-const ViewGardenButton = ({ grantId }: ViewGardenButtonProps): ReactNode => (
-  <Tooltip>
-    <TooltipTrigger
-      render={
-        <Button
-          aria-label={texts.viewGarden}
-          className={classNames.iconButton}
-          nativeButton={false}
-          render={<Link href={gardenViewRoutePaths.viewByGrantId(grantId)} />}
-          size="icon"
-          variant="outline"
-        />
-      }
-    >
-      <Eye aria-hidden="true" />
-    </TooltipTrigger>
-    <TooltipContent>{texts.viewGarden}</TooltipContent>
-  </Tooltip>
-);

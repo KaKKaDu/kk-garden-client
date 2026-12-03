@@ -5,8 +5,8 @@ import type { ReactNode } from 'react';
 import { useCallback, useMemo } from 'react';
 import { GiftErrorChip } from '@/components/gift-payment/GiftErrorChip/GiftErrorChip';
 import { GiftCheckoutPanel } from './GiftCheckoutPanel/GiftCheckoutPanel';
+import { HallOfGloryRedirect } from './HallOfGloryRedirect/HallOfGloryRedirect';
 import { GiftRecipientForm } from './GiftRecipientForm/GiftRecipientForm';
-import { PresentHeading } from './PresentHeading/PresentHeading';
 import { useGiftCheckout } from '@/features/gift-payment/hooks/use-gift-checkout';
 import { presentViewClassNames as classNames } from './present-view.styles';
 
@@ -36,8 +36,8 @@ export const PresentView = (): ReactNode => {
 
   return (
     <main className={classNames.main}>
+      <HallOfGloryRedirect />
       <section className={classNames.section}>
-        <PresentHeading />
         <GiftRecipientForm
           hasGiftPayment={hasGiftPayment}
           isCreating={isCreating}

@@ -4,8 +4,8 @@ import { useCallback, useEffect, useMemo, useRef, type ChangeEvent, type ReactNo
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Check, CheckCircle2, Copy, Pencil, UserRound } from 'lucide-react';
 import { useForm } from 'react-hook-form';
+import { TextInput } from '@/components/text-input/TextInput';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { Spinner } from '@/components/ui/spinner';
 import { Textarea } from '@/components/ui/textarea';
 import {
@@ -186,11 +186,12 @@ export const ProfileEditForm = (): ReactNode => {
               <label className={classNames.label} htmlFor="profile-display-name">
                 {texts.displayName}
               </label>
-              <Input
+              <TextInput
                 aria-invalid={displayNameError !== undefined}
                 autoComplete="name"
                 disabled={isSubmitting}
                 id="profile-display-name"
+                placeholder={texts.displayNamePlaceholder}
                 {...register('displayName')}
               />
               {displayNameError !== undefined ? (

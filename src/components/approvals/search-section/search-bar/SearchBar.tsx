@@ -3,7 +3,7 @@
 import type { ChangeEvent, ReactNode } from 'react';
 import { useCallback, useMemo } from 'react';
 import { Search } from 'lucide-react';
-import { Input } from '@/components/ui/input';
+import { TextInput } from '@/components/text-input/TextInput';
 import { searchBarClassNames as classNames } from './search-bar.styles';
 import { searchBarTexts as texts } from './texts';
 
@@ -37,7 +37,7 @@ export const SearchBar = ({
       </label>
       <div className={classNames.field}>
         <Search aria-hidden="true" className={classNames.icon} />
-        <Input
+        <TextInput
           aria-describedby={describedBy}
           aria-invalid={hasError}
           autoComplete="off"

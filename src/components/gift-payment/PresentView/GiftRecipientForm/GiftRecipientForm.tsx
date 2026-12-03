@@ -10,8 +10,8 @@ import type { ReactNode } from 'react';
 import { useMemo } from 'react';
 import { useForm, type SubmitHandler } from 'react-hook-form';
 import { GiftErrorChip } from '@/components/gift-payment/GiftErrorChip/GiftErrorChip';
+import { TextInput } from '@/components/text-input/TextInput';
 import { CircleButton } from '@/components/ui/circle-button';
-import { Input } from '@/components/ui/input';
 import { Spinner } from '@/components/ui/spinner';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { giftRecipientFormClassNames as classNames } from './gift-recipient-form.styles';
@@ -48,15 +48,14 @@ export const GiftRecipientForm = ({
   );
 
   return (
-    <form aria-busy={isCreating} className={classNames.form} noValidate onSubmit={submitForm}>
+    <form aria-busy={isCreating} noValidate onSubmit={submitForm}>
       <div className={classNames.inputRow}>
-        <Input
+        <TextInput
           {...register('recipientEmail')}
           aria-label={texts.recipientEmailLabel}
           aria-describedby={emailError ? 'gift-recipient-email-error' : undefined}
           aria-invalid={emailError !== undefined}
           autoComplete="email"
-          className={classNames.input}
           disabled={isCreating || hasGiftPayment}
           id="gift-recipient-email"
           placeholder={texts.recipientEmailPlaceholder}

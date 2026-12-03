@@ -4,7 +4,7 @@ export const presentViewTexts = {
   title: 'Send a gift',
   hallOfGlory: 'Hall of Glory',
   recipientEmailLabel: 'Recipient email',
-  recipientEmailPlaceholder: 'name@example.com',
+  recipientEmailPlaceholder: "Gift recipient's email",
   pendingStatus: 'Gift payment pending confirmation.',
   unavailableStatus: 'Gift payment confirmation is unavailable.',
   deliveredStatus: 'Gift payment confirmed and invitation sent.',

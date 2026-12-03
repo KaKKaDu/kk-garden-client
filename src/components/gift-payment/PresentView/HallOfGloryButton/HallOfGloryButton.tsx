@@ -6,7 +6,7 @@ import { Trophy } from 'lucide-react';
 import { CircleButton } from '@/components/ui/circle-button';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { giftPaymentRoutePaths } from '@/features/gift-payment/constants/gift-payment-route.constants';
-import { presentHeadingClassNames as classNames } from '../PresentHeading/present-heading.styles';
+import { hallOfGloryButtonClassNames as classNames } from './hall-of-glory-button.styles';
 import { presentViewTexts as texts } from '../texts';
 
 export const HallOfGloryButton = (): ReactNode => (
@@ -20,7 +20,7 @@ export const HallOfGloryButton = (): ReactNode => (
         />
       }
     >
-      <Trophy aria-hidden="true" className={classNames.historyIcon} />
+      <Trophy aria-hidden="true" className={classNames.icon} />
     </TooltipTrigger>
     <TooltipContent>{texts.hallOfGlory}</TooltipContent>
   </Tooltip>

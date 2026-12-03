@@ -1,6 +1,7 @@
 export const profileEditFormTexts = {
   loading: 'Loading profile...',
   displayName: 'Name',
+  displayNamePlaceholder: 'How others will see you',
   displayNameRequired: 'A display name is required.',
   bio: 'Bio',
   bioHint: 'Up to 280 characters. Leave blank to clear your bio.',
