@@ -3,18 +3,21 @@
 import Link from 'next/link';
 import { useMemo, type ReactNode } from 'react';
 import { CircleButton } from '@/components/ui/circle-button';
-import { headerClassNames } from '../header.styles';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { ProjectStyleMenuIcon } from '../ProjectStyleMenuIcon/ProjectStyleMenuIcon';
 import { authRoutePaths } from '@/features/auth/constants/auth-route.constants';
-import { headerLogoButtonClassNames as classNames } from './header-logo-button.styles';
+import {
+  getHomeLinkClassName,
+  getMenuButtonClassName,
+  headerLogoButtonClassNames as classNames,
+} from './header-logo-button.styles';
 import { headerLogoButtonTexts as texts } from './texts';
-import { cn } from '@/utils/class-names.utils';
 
 type HeaderLogoButtonProps = {
   isActive: boolean;
   isMenuOpen: boolean;
-  onMenuToggle: () => void;
+  onMenuOpen: () => void;
+  onNavigate: () => void;
 };
 
 const LogoImage = (): ReactNode => <ProjectStyleMenuIcon className={classNames.logo} name="logo" />;
@@ -22,11 +25,16 @@ const LogoImage = (): ReactNode => <ProjectStyleMenuIcon className={classNames.l
 export const HeaderLogoButton = ({
   isActive,
   isMenuOpen,
-  onMenuToggle,
+  onMenuOpen,
+  onNavigate,
 }: HeaderLogoButtonProps): ReactNode => {
-  const menuLabel: string = useMemo(
-    (): string => (isMenuOpen ? texts.closeMenu : texts.openMenu),
+  const menuButtonClassName: string = useMemo(
+    (): string => getMenuButtonClassName(isMenuOpen),
     [isMenuOpen],
+  );
+  const homeLinkClassName: string = useMemo(
+    (): string => getHomeLinkClassName(isMenuOpen, isActive),
+    [isActive, isMenuOpen],
   );
 
   return (
@@ -36,9 +44,9 @@ export const HeaderLogoButton = ({
           render={
             <CircleButton
               aria-expanded={isMenuOpen}
-              aria-label={menuLabel}
-              className={classNames.mobile}
-              onClick={onMenuToggle}
+              aria-label={texts.openMenu}
+              className={menuButtonClassName}
+              onClick={onMenuOpen}
               type="button"
             />
           }
@@ -46,7 +54,7 @@ export const HeaderLogoButton = ({
           <LogoImage />
         </TooltipTrigger>
         <TooltipContent align="center" side="right">
-          {menuLabel}
+          {texts.openMenu}
         </TooltipContent>
       </Tooltip>
       <Tooltip>
@@ -55,11 +63,9 @@ export const HeaderLogoButton = ({
             <CircleButton
               aria-current={isActive ? 'page' : undefined}
               aria-label={texts.home}
-              className={cn(
-                classNames.desktop,
-                isActive ? headerClassNames.activeMenuItem : undefined,
-              )}
+              className={homeLinkClassName}
               nativeButton={false}
+              onClick={onNavigate}
               render={<Link href={authRoutePaths.main} />}
             />
           }

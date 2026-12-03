@@ -1,20 +1,24 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useCallback, useMemo, useState, type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
 import { approvalRoutePaths } from '@/features/approvals/constants/approval-route.constants';
 import { authRoutePaths } from '@/features/auth/constants/auth-route.constants';
 import { giftPaymentRoutePaths } from '@/features/gift-payment/constants/gift-payment-route.constants';
 import { ownershipRoutePaths } from '@/features/ownership/constants/ownership-route.constants';
 import { profileRoutePaths } from '@/features/profile/constants/profile-route.constants';
+import { useMediaQuery } from '@/hooks/use-media-query';
 import { AccentColorPickerButton } from './AccentColorPickerButton/AccentColorPickerButton';
 import { GardenSharingButton } from './GardenSharingButton/GardenSharingButton';
 import { HeaderLogoButton } from './HeaderLogoButton/HeaderLogoButton';
+import { MobileMenuCloseButton } from './MobileMenuCloseButton/MobileMenuCloseButton';
 import { PresentButton } from './PresentButton/PresentButton';
 import { ProfileDropdown } from './ProfileDropdown/ProfileDropdown';
 import { VerificationButton } from './VerificationButton/VerificationButton';
 import { getHeaderNavClassName, headerClassNames } from './header.styles';
 import { headerTexts as texts } from './texts';
+
+const mobileMediaQuery: string = '(max-width: 767px)';
 
 const isPathActive = (pathname: string, routePath: string): boolean =>
   routePath === '/'
@@ -24,7 +28,6 @@ const isPathActive = (pathname: string, routePath: string): boolean =>
 export const Header = (): ReactNode => {
   const pathname: string = usePathname() ?? '';
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
-  const [isMobile, setIsMobile] = useState<boolean | null>(null);
   const isHomeActive: boolean = useMemo(
     (): boolean => isPathActive(pathname, authRoutePaths.main),
     [pathname],
@@ -50,17 +53,8 @@ export const Header = (): ReactNode => {
     [isMenuOpen],
   );
   const handleCloseMenu = useCallback((): void => setIsMenuOpen(false), []);
-  const handleMenuToggle = useCallback((): void => setIsMenuOpen((open) => !open), []);
-
-  useEffect((): (() => void) => {
-    const mediaQuery: MediaQueryList = window.matchMedia('(max-width: 767px)');
-    const updateViewport = (): void => setIsMobile(mediaQuery.matches);
-
-    updateViewport();
-    mediaQuery.addEventListener('change', updateViewport);
-
-    return (): void => mediaQuery.removeEventListener('change', updateViewport);
-  }, []);
+  const handleOpenMenu = useCallback((): void => setIsMenuOpen(true), []);
+  const isMobile: boolean | null = useMediaQuery(mobileMediaQuery, handleCloseMenu);
 
   return (
     <>
@@ -75,10 +69,12 @@ export const Header = (): ReactNode => {
       <nav aria-label={texts.navigationLabel} className={navClassName}>
         <div className={headerClassNames.content}>
           <div className={headerClassNames.menu}>
+            <MobileMenuCloseButton isMenuOpen={isMenuOpen} onClose={handleCloseMenu} />
             <HeaderLogoButton
               isActive={isHomeActive}
               isMenuOpen={isMenuOpen}
-              onMenuToggle={handleMenuToggle}
+              onMenuOpen={handleOpenMenu}
+              onNavigate={handleCloseMenu}
             />
             <GardenSharingButton
               isActive={isApprovalsActive}
