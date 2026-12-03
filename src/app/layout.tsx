@@ -1,17 +1,11 @@
 import type { Metadata } from 'next';
 import { AccentThemeProvider } from '@/components/providers/AccentThemeProvider';
 import { TooltipProvider } from '@/components/ui/tooltip';
+import { getMetadataService } from '@/services/metadata/metadata.container';
 import { rootLayoutClassNames } from './root-layout.styles';
 import './globals.css';
 
-export const metadata: Metadata = {
-  title: '2k-garden',
-  description:
-    'A web application for managing and monitoring your unique digital space, providing real-time data and insights',
-  icons: {
-    icon: '/logo.svg',
-  },
-};
+export const metadata: Metadata = getMetadataService().formRootMeta();
 
 type RootLayoutProps = {
   children: React.ReactNode;

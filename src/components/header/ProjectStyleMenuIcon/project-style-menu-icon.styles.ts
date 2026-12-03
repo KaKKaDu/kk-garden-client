@@ -1,7 +1,11 @@
 import { cn } from '@/utils/class-names.utils';
 
 export const projectStyleMenuIconClassNames = {
-  root: cn('block border-0 pointer-events-none overflow-hidden', 'size-8'),
+  root: cn(
+    'block shrink-0 overflow-hidden pointer-events-none',
+    'size-8',
+    '[&>svg]:block [&>svg]:size-full',
+  ),
 } as const;
 
 export const getProjectStyleMenuIconClassName = (className?: string): string =>

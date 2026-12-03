@@ -11,6 +11,7 @@ export type EnvVariableFormatter = (value: string | null) => string | null;
 
 const clientEnvValues: Record<ClientEnvVariable, string | undefined> = {
   NEXT_PUBLIC_API_BASE_URL: process.env.NEXT_PUBLIC_API_BASE_URL,
+  NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
 };
 const parsedClientEnv = clientEnvSchema.safeParse(clientEnvValues);
 

@@ -79,6 +79,9 @@ the backend origin from `NEXT_PUBLIC_API_BASE_URL` through the container-managed
 `EnvService` and `ApiService` (typically `http://localhost:8090` for local
 development). Next.js inlines this `NEXT_PUBLIC_*` value into the client build,
 so configure it before building and never put secrets in it.
+`NEXT_PUBLIC_SITE_URL` is the client's own public origin (typically
+`http://localhost:3000` locally). The metadata service uses it for OpenGraph and
+Twitter URLs, `robots.txt` and `sitemap.xml`.
 The `dev`, `build`, and `start` scripts validate the configured environment
 first; run `npm run env-validate` to validate it independently.
 Authentication uses Better Auth's HTTP-only session cookie; Server Components
