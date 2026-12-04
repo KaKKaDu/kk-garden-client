@@ -6,6 +6,7 @@ export const giftHistoryItemTexts = {
   paymentPaid: 'Paid',
   paymentFailed: 'Payment failed',
   paymentRefunded: 'Refunded',
+  gardenDeleted: 'Garden deleted',
   invitationNotSent: 'Invitation not sent',
   invitationSent: 'Invitation sent',
   invitationFailed: 'Invitation delivery failed',

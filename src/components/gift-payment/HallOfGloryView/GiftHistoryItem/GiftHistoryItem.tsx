@@ -21,6 +21,8 @@ const getPaymentStatusText = (state: GardenGiftHistoryItem['state']): string => 
       return texts.paymentFailed;
     case 'refunded':
       return texts.paymentRefunded;
+    case 'garden_deleted':
+      return texts.gardenDeleted;
   }
 };
 
@@ -32,6 +34,7 @@ const getPaymentStatusClassName = (state: GardenGiftHistoryItem['state']): strin
       return classNames.pendingBadge;
     case 'failed':
     case 'refunded':
+    case 'garden_deleted':
       return classNames.inactiveBadge;
   }
 };
