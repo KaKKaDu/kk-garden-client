@@ -4,7 +4,8 @@ import type { Metadata, MetadataRoute } from 'next';
 import { headers } from 'next/headers';
 import type { Nullable } from '@kk-garden/shared/types';
 import { metadataTexts } from '@/metadata-texts';
-import type { EnvService, EnvValueResult } from '@/services/env/env.service';
+import type { EnvService } from '@/services/env/env.service';
+import type { EnvValueResult } from '@/services/env/env.types';
 import type { LoggerService } from '@/services/logger/logger.service';
 import {
   metadataImage,
