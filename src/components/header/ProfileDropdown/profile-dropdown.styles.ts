@@ -1,5 +1,4 @@
 import { cn } from '@/utils/class-names.utils';
-import { headerClassNames } from '../header.styles';
 
 export const profileDropdownClassNames = {
   profileIcon: cn('size-8'),
@@ -34,18 +33,4 @@ export const profileDropdownClassNames = {
     'focus:bg-destructive/10 focus:text-destructive',
   ),
   icon: cn('size-4'),
-  trigger: cn(
-    'aspect-square overflow-hidden',
-    'transition-[transform,opacity,box-shadow,border-color] duration-200 md:pointer-events-auto md:translate-x-0 md:opacity-100',
-  ),
 } as const;
-
-export const getProfileDropdownTriggerClassName = (
-  isMenuOpen: boolean,
-  isActive: boolean,
-): string =>
-  cn(
-    profileDropdownClassNames.trigger,
-    isMenuOpen ? 'translate-x-0 opacity-100' : '-translate-x-3 pointer-events-none opacity-0',
-    isActive ? headerClassNames.activeMenuItem : undefined,
-  );

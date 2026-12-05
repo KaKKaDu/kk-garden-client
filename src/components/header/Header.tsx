@@ -8,12 +8,10 @@ import { giftPaymentRoutePaths } from '@/features/gift-payment/constants/gift-pa
 import { ownershipRoutePaths } from '@/features/ownership/constants/ownership-route.constants';
 import { profileRoutePaths } from '@/features/profile/constants/profile-route.constants';
 import { AccentColorPickerButton } from './AccentColorPickerButton/AccentColorPickerButton';
-import { GardenSharingButton } from './GardenSharingButton/GardenSharingButton';
 import { HeaderLogoButton } from './HeaderLogoButton/HeaderLogoButton';
+import { HeaderNavLinkButton } from './HeaderNavLinkButton/HeaderNavLinkButton';
 import { MobileMenuCloseButton } from './MobileMenuCloseButton/MobileMenuCloseButton';
-import { PresentButton } from './PresentButton/PresentButton';
 import { ProfileDropdown } from './ProfileDropdown/ProfileDropdown';
-import { VerificationButton } from './VerificationButton/VerificationButton';
 import { getHeaderNavClassName, headerClassNames } from './header.styles';
 import { headerTexts as texts } from './texts';
 import { useMediaQuery } from './use-media-query';
@@ -76,22 +74,31 @@ export const Header = (): ReactNode => {
               onMenuOpen={handleOpenMenu}
               onNavigate={handleCloseMenu}
             />
-            <GardenSharingButton
+            <HeaderNavLinkButton
+              href={approvalRoutePaths.page}
+              iconName="list"
               isActive={isApprovalsActive}
               isMenuOpen={isMenuOpen}
               isMobile={isMobile}
+              label={texts.openApprovals}
               onNavigate={handleCloseMenu}
             />
-            <PresentButton
+            <HeaderNavLinkButton
+              href={giftPaymentRoutePaths.present}
+              iconName="gift"
               isActive={isPresentActive}
               isMenuOpen={isMenuOpen}
               isMobile={isMobile}
+              label={texts.openPresent}
               onNavigate={handleCloseMenu}
             />
-            <VerificationButton
+            <HeaderNavLinkButton
+              href={ownershipRoutePaths.verification}
+              iconName="certificate"
               isActive={isVerificationActive}
               isMenuOpen={isMenuOpen}
               isMobile={isMobile}
+              label={texts.openVerification}
               onNavigate={handleCloseMenu}
             />
             <AccentColorPickerButton isMenuOpen={isMenuOpen} isMobile={isMobile} />

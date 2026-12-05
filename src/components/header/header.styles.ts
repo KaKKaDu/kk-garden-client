@@ -10,7 +10,18 @@ export const headerClassNames = {
   content: cn('flex flex-col items-center', 'min-h-full px-3 py-3'),
   menu: cn('flex flex-col items-center', 'mt-0 gap-4', 'md:my-auto'),
   activeMenuItem: cn('border-primary bg-primary/20 ring-2 ring-primary/30'),
+  menuItem: cn(
+    'aspect-square overflow-hidden',
+    'transition-[transform,opacity,box-shadow,border-color] duration-200 md:pointer-events-auto md:translate-x-0 md:opacity-100',
+  ),
 } as const;
+
+export const getHeaderMenuItemClassName = (isMenuOpen: boolean, isActive: boolean): string =>
+  cn(
+    headerClassNames.menuItem,
+    isMenuOpen ? 'translate-x-0 opacity-100' : '-translate-x-3 pointer-events-none opacity-0',
+    isActive ? headerClassNames.activeMenuItem : undefined,
+  );
 
 export const getHeaderNavClassName = (isMenuOpen: boolean): string =>
   cn(

@@ -4,8 +4,8 @@ import Link from 'next/link';
 import { useMemo, type ReactNode } from 'react';
 import { CircleButton } from '@/components/ui/circle-button';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import { ProjectStyleMenuIcon } from '../ProjectStyleMenuIcon/ProjectStyleMenuIcon';
 import { authRoutePaths } from '@/features/auth/constants/auth-route.constants';
+import { ProjectStyleMenuIcon } from '../ProjectStyleMenuIcon/ProjectStyleMenuIcon';
 import {
   getHomeLinkClassName,
   getMenuButtonClassName,

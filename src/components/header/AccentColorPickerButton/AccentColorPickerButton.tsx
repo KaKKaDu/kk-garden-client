@@ -7,11 +7,9 @@ import { CircleButton } from '@/components/ui/circle-button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Spinner } from '@/components/ui/spinner';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { getHeaderMenuItemClassName } from '../header.styles';
 import { ProjectStyleMenuIcon } from '../ProjectStyleMenuIcon/ProjectStyleMenuIcon';
-import {
-  accentColorPickerButtonClassNames as classNames,
-  getAccentColorPickerTriggerClassName,
-} from './accent-color-picker-button.styles';
+import { accentColorPickerButtonClassNames as classNames } from './accent-color-picker-button.styles';
 import { accentColorPickerButtonTexts as texts } from './texts';
 import { useProfileAccent } from './use-profile-accent/use-profile-accent';
 
@@ -39,7 +37,7 @@ export const AccentColorPickerButton = ({
     saveAccent,
   } = useProfileAccent();
   const triggerClassName: string = useMemo(
-    (): string => getAccentColorPickerTriggerClassName(isMenuOpen),
+    (): string => getHeaderMenuItemClassName(isMenuOpen, false),
     [isMenuOpen],
   );
   const isMobileMenuClosed: boolean = useMemo(

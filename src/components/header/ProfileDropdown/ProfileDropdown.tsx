@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { Check, Copy, LogOut, Pencil, Trash2, UserRound } from 'lucide-react';
 import { CircleButton } from '@/components/ui/circle-button';
 import { Spinner } from '@/components/ui/spinner';
-import { ProjectStyleMenuIcon } from '../ProjectStyleMenuIcon/ProjectStyleMenuIcon';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import {
   DropdownMenu,
@@ -24,10 +23,9 @@ import { useCopyLookupCode } from '@/features/profile/hooks/use-copy-lookup-code
 import { useProfileStore } from '@/features/profile/store/profile.store';
 import { getProfileService } from '@/services/profile/profile.container';
 import type { ProfileResult } from '@/services/profile/profile.types';
-import {
-  getProfileDropdownTriggerClassName,
-  profileDropdownClassNames as classNames,
-} from './profile-dropdown.styles';
+import { getHeaderMenuItemClassName } from '../header.styles';
+import { ProjectStyleMenuIcon } from '../ProjectStyleMenuIcon/ProjectStyleMenuIcon';
+import { profileDropdownClassNames as classNames } from './profile-dropdown.styles';
 import { headerProfileDropdownTexts as texts } from './texts';
 
 type ProfileDropdownProps = {
@@ -92,7 +90,7 @@ export const ProfileDropdown = ({
     [isMenuOpen, isMobile],
   );
   const triggerClassName: string = useMemo(
-    (): string => getProfileDropdownTriggerClassName(isMenuOpen, isActive),
+    (): string => getHeaderMenuItemClassName(isMenuOpen, isActive),
     [isActive, isMenuOpen],
   );
   const hasLookupCode: boolean = useMemo((): boolean => lookupCode !== null, [lookupCode]);
