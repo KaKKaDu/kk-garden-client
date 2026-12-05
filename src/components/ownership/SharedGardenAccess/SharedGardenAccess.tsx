@@ -7,7 +7,7 @@ import { ArrowLeft, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import { GoHomeButton } from '@/components/navigation/go-home-button/GoHomeButton';
+import { GoHomeButton } from '@/components/navigation/GoHomeButton/GoHomeButton';
 import { AssignedGardenCertificateHeader } from '@/components/ownership/AssignedGardenView/certificate-header/AssignedGardenCertificateHeader';
 import { assignedGardenCertificateHeaderTexts as certificateTexts } from '@/components/ownership/AssignedGardenView/certificate-header/texts';
 import { AssignedGardenVisualisationPanel } from '@/components/ownership/AssignedGardenView/visualisation-panel/AssignedGardenVisualisationPanel';

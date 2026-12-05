@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { GoHomeButton } from '@/components/navigation/go-home-button/GoHomeButton';
+import { GoHomeButton } from '@/components/navigation/GoHomeButton/GoHomeButton';
 import { ownershipAccountBlockClassNames as classNames } from '../ownership-account-block.styles';
 import { assignedAccountBlockTexts as texts } from './texts';
 

@@ -1,5 +1,4 @@
-import type { ComponentProps, ReactElement } from 'react';
-import { useMemo } from 'react';
+import { useMemo, type ComponentProps, type ReactElement } from 'react';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/utils/class-names.utils';
 import { textInputClassNames as classNames } from './text-input.styles';

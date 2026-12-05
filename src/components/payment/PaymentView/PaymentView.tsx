@@ -6,7 +6,7 @@ import { useCallback, useMemo } from 'react';
 import { Gift } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
-import { GoHomeButton } from '@/components/navigation/go-home-button/GoHomeButton';
+import { GoHomeButton } from '@/components/navigation/GoHomeButton/GoHomeButton';
 import { usePayment } from '@/features/payment/hooks/use-payment';
 import { paymentViewClassNames as classNames } from './payment-view.styles';
 import { paymentViewTexts as texts } from './texts';

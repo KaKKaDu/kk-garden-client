@@ -10,7 +10,7 @@ import type { ReactNode } from 'react';
 import { useMemo } from 'react';
 import { useForm, type SubmitHandler } from 'react-hook-form';
 import { GiftErrorChip } from '@/components/gift-payment/GiftErrorChip/GiftErrorChip';
-import { TextInput } from '@/components/text-input/TextInput';
+import { TextInput } from '@/components/TextInput/TextInput';
 import { CircleButton } from '@/components/ui/circle-button';
 import { Spinner } from '@/components/ui/spinner';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';

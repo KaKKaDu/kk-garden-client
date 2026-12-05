@@ -3,8 +3,8 @@
 import { useMemo, type ReactNode } from 'react';
 import type { Nullable } from '@kk-garden/shared/types';
 import type { PixelIconName } from '@/features/pixel-icons/constants/pixel-icon.constants';
-import { usePixelIconMarkup } from '@/features/pixel-icons/hooks/use-pixel-icon-markup';
 import { getProjectStyleMenuIconClassName } from './project-style-menu-icon.styles';
+import { usePixelIconMarkup } from './use-pixel-icon-markup';
 
 type ProjectStyleMenuIconProps = {
   className?: string;

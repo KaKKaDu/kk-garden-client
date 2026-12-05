@@ -7,7 +7,6 @@ import { authRoutePaths } from '@/features/auth/constants/auth-route.constants';
 import { giftPaymentRoutePaths } from '@/features/gift-payment/constants/gift-payment-route.constants';
 import { ownershipRoutePaths } from '@/features/ownership/constants/ownership-route.constants';
 import { profileRoutePaths } from '@/features/profile/constants/profile-route.constants';
-import { useMediaQuery } from '@/hooks/use-media-query';
 import { AccentColorPickerButton } from './AccentColorPickerButton/AccentColorPickerButton';
 import { GardenSharingButton } from './GardenSharingButton/GardenSharingButton';
 import { HeaderLogoButton } from './HeaderLogoButton/HeaderLogoButton';
@@ -17,6 +16,7 @@ import { ProfileDropdown } from './ProfileDropdown/ProfileDropdown';
 import { VerificationButton } from './VerificationButton/VerificationButton';
 import { getHeaderNavClassName, headerClassNames } from './header.styles';
 import { headerTexts as texts } from './texts';
+import { useMediaQuery } from './use-media-query';
 
 const mobileMediaQuery: string = '(max-width: 767px)';
 

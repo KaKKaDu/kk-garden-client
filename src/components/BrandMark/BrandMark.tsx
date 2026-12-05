@@ -1,6 +1,5 @@
-import type { ReactElement } from 'react';
-import { useMemo } from 'react';
-import { ProjectStyleMenuIcon } from './header/ProjectStyleMenuIcon/ProjectStyleMenuIcon';
+import { useMemo, type ReactElement } from 'react';
+import { ProjectStyleMenuIcon } from '@/components/header/ProjectStyleMenuIcon/ProjectStyleMenuIcon';
 import { getBrandMarkClassName } from './brand-mark.styles';
 
 type BrandMarkProps = {

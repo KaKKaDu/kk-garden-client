@@ -1,7 +1,5 @@
 import type { PixelRibbonRect } from './pixel-ribbon.types';
 
-export const pixelRibbonTones = ['deep', 'dark', 'base', 'light', 'pale'] as const;
-
 export const pixelRibbonPixelSize: number = 2;
 export const pixelRibbonTileWidth: number = 8;
 export const pixelRibbonTileHeight: number = 6;

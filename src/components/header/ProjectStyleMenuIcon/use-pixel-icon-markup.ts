@@ -2,10 +2,13 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import type { Nullable } from '@kk-garden/shared/types';
+import {
+  pixelIconPaths,
+  type PixelIconName,
+} from '@/features/pixel-icons/constants/pixel-icon.constants';
 import { getLoggerService } from '@/services/logger/logger.container';
 import { getPixelIconService } from '@/services/pixel-icon/pixel-icon.container';
 import type { PixelIconMarkupResult } from '@/services/pixel-icon/pixel-icon.types';
-import { pixelIconPaths, type PixelIconName } from '../constants/pixel-icon.constants';
 
 type PixelIconMarkupState = {
   name: Nullable<PixelIconName>;

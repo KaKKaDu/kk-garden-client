@@ -3,7 +3,7 @@
 import type { ChangeEvent, ReactNode } from 'react';
 import { useCallback, useMemo } from 'react';
 import { Search } from 'lucide-react';
-import { TextInput } from '@/components/text-input/TextInput';
+import { TextInput } from '@/components/TextInput/TextInput';
 import { searchBarClassNames as classNames } from './search-bar.styles';
 import { searchBarTexts as texts } from './texts';
 

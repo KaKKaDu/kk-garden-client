@@ -2,8 +2,8 @@
 
 import { Tooltip as TooltipPrimitive } from '@base-ui/react/tooltip';
 import { createContext, useCallback, useContext, useState } from 'react';
-import { useTouchLongPress, type TouchLongPressHandlers } from '@/hooks/use-touch-long-press';
 import { cn } from '@/utils/class-names.utils';
+import { useTouchLongPress, type TouchLongPressHandlers } from './use-touch-long-press';
 
 const tooltipLongPressDelayMs = 500;
 const tooltipTouchHoldOpenMs = 1500;

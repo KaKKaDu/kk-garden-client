@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { BrandMark } from '@/components/BrandMark';
+import { BrandMark } from '@/components/BrandMark/BrandMark';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { EmailOtpSignInForm } from '../EmailOtpSignInForm/EmailOtpSignInForm';
 import { PasskeySignInButton } from '../PasskeySignInButton/PasskeySignInButton';

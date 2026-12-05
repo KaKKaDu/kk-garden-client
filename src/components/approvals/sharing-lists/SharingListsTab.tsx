@@ -5,7 +5,7 @@ import { Check, ChevronDown, RefreshCw, Trash2, X } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useCallback, useMemo } from 'react';
 import { Spinner } from '@/components/ui/spinner';
-import { UserPreviewCard } from '@/components/user-preview-card/UserPreviewCard';
+import { UserPreviewCard } from '@/components/UserPreviewCard/UserPreviewCard';
 import { getGardenSharingService } from '@/services/garden-sharing/garden-sharing.container';
 import { IconActionButton } from './IconActionButton/IconActionButton';
 import { ViewGardenButton } from './ViewGardenButton/ViewGardenButton';

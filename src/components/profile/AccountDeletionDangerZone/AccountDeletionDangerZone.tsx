@@ -3,7 +3,7 @@
 import { Trash2 } from 'lucide-react';
 import type { ChangeEvent, FormEvent, ReactNode } from 'react';
 import { useCallback, useMemo, useState } from 'react';
-import { TextInput } from '@/components/text-input/TextInput';
+import { TextInput } from '@/components/TextInput/TextInput';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import { useAccountDeletion } from '@/features/account-deletion/hooks/use-account-deletion';
