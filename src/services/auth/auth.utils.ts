@@ -19,7 +19,7 @@ type AuthOperation<Data extends object> = (
 
 let betterAuthClient: BetterAuthClient | null = null;
 
-const getBetterAuthClient = (apiService: ApiService): BetterAuthClient => {
+export const getBetterAuthClient = (apiService: ApiService): BetterAuthClient => {
   if (betterAuthClient !== null) {
     return betterAuthClient;
   }
@@ -43,8 +43,6 @@ const getBetterAuthClient = (apiService: ApiService): BetterAuthClient => {
 
   return betterAuthClient;
 };
-
-export { getBetterAuthClient };
 
 export const executeAuthOperation = async <Data extends object>(
   apiService: ApiService,

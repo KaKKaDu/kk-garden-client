@@ -8,11 +8,15 @@ import { Input } from '@/components/ui/input';
 import { Spinner } from '@/components/ui/spinner';
 import { useAuth } from '@/features/auth/hooks/use-auth';
 import { signInOtpLength } from '@/features/auth/constants/sign-in.constants';
-import { signInEmailSchema, signInOtpSchema } from '@/features/auth/schemas/sign-in.schemas';
-import type { SignInEmailValues, SignInOtpValues } from '@/features/auth/schemas/sign-in.schemas';
+import {
+  signInEmailSchema,
+  signInOtpSchema,
+  type SignInEmailValues,
+  type SignInOtpValues,
+} from '@/features/auth/schemas/sign-in.schemas';
 import { getAuthOperationErrorMessage } from '@/features/auth/utils/auth-result.utils';
 import type { SignInFeedbackMessage } from '@/features/auth/types/sign-in.types';
-import { SignInFeedback } from '../SignInFeedback';
+import { SignInFeedback } from '../SignInFeedback/SignInFeedback';
 import { emailOtpSignInFormClassNames as classNames } from './email-otp-sign-in-form.styles';
 import { emailOtpSignInTexts as texts } from './texts';
 

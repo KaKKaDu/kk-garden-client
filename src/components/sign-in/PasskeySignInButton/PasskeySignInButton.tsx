@@ -7,7 +7,7 @@ import { Spinner } from '@/components/ui/spinner';
 import { useAuth } from '@/features/auth/hooks/use-auth';
 import { getAuthOperationErrorMessage } from '@/features/auth/utils/auth-result.utils';
 import type { SignInFeedbackMessage } from '@/features/auth/types/sign-in.types';
-import { SignInFeedback } from '../SignInFeedback';
+import { SignInFeedback } from '../SignInFeedback/SignInFeedback';
 import { passkeySignInButtonClassNames as classNames } from './passkey-sign-in-button.styles';
 import { passkeySignInTexts as texts } from './texts';
 

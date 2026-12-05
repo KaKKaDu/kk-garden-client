@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { NoAuthOnly } from '@/components/auth/NoAuthOnly';
+import { NoAuthOnly } from '@/components/auth/NoAuthOnly/NoAuthOnly';
 
 type AuthLayoutProps = {
   children: ReactNode;

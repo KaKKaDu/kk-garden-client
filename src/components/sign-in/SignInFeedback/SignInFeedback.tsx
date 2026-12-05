@@ -1,7 +1,10 @@
-import type { ReactNode } from 'react';
-import { useMemo } from 'react';
-import type { SignInFeedbackProps } from '@/features/auth/types/sign-in.types';
+import { useMemo, type ReactNode } from 'react';
+import type { SignInFeedbackMessage } from '@/features/auth/types/sign-in.types';
 import { getSignInFeedbackClassName } from './sign-in-feedback.styles';
+
+type SignInFeedbackProps = {
+  feedback: SignInFeedbackMessage | null;
+};
 
 export const SignInFeedback = ({ feedback }: SignInFeedbackProps): ReactNode => {
   const isError: boolean = useMemo((): boolean => feedback?.kind === 'error', [feedback?.kind]);

@@ -8,10 +8,10 @@ import { useAuth } from '@/features/auth/hooks/use-auth';
 import type { SocialAuthProvider } from '@/services/auth/auth.types';
 import { getAuthOperationErrorMessage } from '@/features/auth/utils/auth-result.utils';
 import type { SignInFeedbackMessage } from '@/features/auth/types/sign-in.types';
-import { SignInFeedback } from '../SignInFeedback';
+import { SignInFeedback } from '../SignInFeedback/SignInFeedback';
 import { socialSignInTexts as texts } from './texts';
-import { GitHubIcon } from './GitHubIcon';
-import { GoogleIcon } from './GoogleIcon';
+import { GitHubIcon } from './GitHubIcon/GitHubIcon';
+import { GoogleIcon } from './GoogleIcon/GoogleIcon';
 import { socialSignInButtonsClassNames as classNames } from './social-sign-in-buttons.styles';
 
 export const SocialSignInButtons = (): ReactNode => {

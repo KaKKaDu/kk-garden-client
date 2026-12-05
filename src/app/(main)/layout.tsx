@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { AuthOnly } from '@/components/auth/AuthOnly';
+import { AuthOnly } from '@/components/auth/AuthOnly/AuthOnly';
 import { Header } from '@/components/header/Header';
 import { OwnershipCheckProvider } from '@/components/ownership/OwnershipCheckProvider';
 import { mainLayoutClassNames } from './main-layout.styles';

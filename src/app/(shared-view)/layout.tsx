@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { AuthOnly } from '@/components/auth/AuthOnly';
+import { AuthOnly } from '@/components/auth/AuthOnly/AuthOnly';
 
 type SharedViewLayoutProps = {
   children: ReactNode;
