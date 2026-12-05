@@ -25,4 +25,4 @@ export const assignmentFlowTexts = {
   empty: 'No visualisations are available right now.',
   slideLabel: (current: string, total: string): string => `Garden ${current} of ${total}`,
   visualisationLabel: (current: string): string => `Garden option ${current}`,
-} satisfies StaticTexts;
+} as const satisfies StaticTexts;

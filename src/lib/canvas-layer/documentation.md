@@ -8,7 +8,7 @@ files:
   - src/lib/canvas-layer/
 related:
   - shared/src/transformers/documentation.md
-  - client/src/features/assignment/documentation.md
+  - client/src/components/assignment/documentation.md
 ---
 
 # Drawing a garden in the browser

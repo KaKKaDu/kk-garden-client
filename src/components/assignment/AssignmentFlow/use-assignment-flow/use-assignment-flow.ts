@@ -1,23 +1,27 @@
 'use client';
 
-import { handleError } from '@kk-garden/shared/errors';
-import type { SuccessDataAny } from '@kk-garden/shared/errors';
+import { handleError, type SuccessDataAny } from '@kk-garden/shared/errors';
 import type {
   AssignRootRequest,
   AssignRootResponse,
   GenerateRootResponse,
 } from '@kk-garden/shared/schemas';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { authRoutePaths } from '@/features/auth/constants/auth-route.constants';
 import { useAuth } from '@/features/auth/hooks/use-auth';
-import { getLoggerService } from '@/services/logger/logger.container';
-import { getAssignmentService } from '@/services/assignment/assignment.container';
 import { useOwnershipStore } from '@/features/ownership/store/ownership.store';
+import { getAssignmentService } from '@/services/assignment/assignment.container';
+import { getLoggerService } from '@/services/logger/logger.container';
+import type { assignmentRetryActions } from './assignment-flow.constants';
+import { assignmentFlowHookTexts as texts } from './texts';
+
+const assignmentBatchSize: number = 3;
 
 type AssignmentVisualisation = GenerateRootResponse['generations'][number];
-type RetryAction = 'initial' | 'more' | 'assign';
+type RetryAction = (typeof assignmentRetryActions)[number];
 
-export type UseAssignmentFlowResult = {
+type UseAssignmentFlowResult = {
   constants: GenerateRootResponse['constants'] | null;
   currentIndex: number;
   error: string | null;
@@ -34,14 +38,6 @@ export type UseAssignmentFlowResult = {
   selectVisualisation: (visualisationId: string) => void;
   setCurrentIndex: (updater: (index: number) => number) => void;
 };
-
-const assignmentBatchSize: number = 3;
-const generationErrorMessage: string = 'Could not generate gardens. Please try again.';
-const assignmentErrorMessage: string = 'Could not assign this garden. Please try again.';
-const missingPendingIdMessage: string = 'The generation request did not return a pending ID.';
-const pendingIdMismatchMessage: string =
-  'The new gardens did not match the current selection session.';
-const invalidBatchMessage: string = 'The generation request did not return three gardens.';
 
 export const useAssignmentFlow = (): UseAssignmentFlowResult => {
   const router = useRouter();
@@ -81,21 +77,21 @@ export const useAssignmentFlow = (): UseAssignmentFlowResult => {
       const result: SuccessDataAny<GenerateRootResponse> =
         await getAssignmentService().generateBatch(assignmentBatchSize, existingPendingId);
       if (!result.success) {
-        throw result.errors[0] ?? new Error(generationErrorMessage);
+        throw result.errors[0] ?? new Error(texts.generationError);
       }
       if (result.data === undefined) {
-        throw new Error(generationErrorMessage);
+        throw new Error(texts.generationError);
       }
 
       const response: GenerateRootResponse = result.data;
       if (response.generations.length !== assignmentBatchSize) {
-        throw new Error(invalidBatchMessage);
+        throw new Error(texts.invalidBatch);
       }
       if (response.pendingId === undefined) {
-        throw new Error(missingPendingIdMessage);
+        throw new Error(texts.missingPendingId);
       }
       if (existingPendingId !== null && response.pendingId !== existingPendingId) {
-        throw new Error(pendingIdMismatchMessage);
+        throw new Error(texts.pendingIdMismatch);
       }
 
       if (isMounted.current) {
@@ -113,7 +109,7 @@ export const useAssignmentFlow = (): UseAssignmentFlowResult => {
       const failure: SuccessDataAny = handleError(requestError);
       getLoggerService().report('assignment.generateBatch', failure);
       if (isMounted.current) {
-        setError(failure.errors[0]?.message ?? generationErrorMessage);
+        setError(failure.errors[0]?.message ?? texts.generationError);
         setRetryAction(isInitialRequest ? 'initial' : 'more');
       }
     } finally {
@@ -131,7 +127,7 @@ export const useAssignmentFlow = (): UseAssignmentFlowResult => {
   const loadInitial = useCallback((): Promise<void> => requestBatch(null), [requestBatch]);
   const loadMore = useCallback(async (): Promise<void> => {
     if (pendingId === null) {
-      setError(missingPendingIdMessage);
+      setError(texts.missingPendingId);
       setRetryAction('initial');
       return;
     }
@@ -146,17 +142,17 @@ export const useAssignmentFlow = (): UseAssignmentFlowResult => {
 
   const assignSelected = useCallback(async (): Promise<void> => {
     if (selectedVisualisationId === null) {
-      setError('Select a garden before confirming assignment.');
+      setError(texts.selectionRequired);
       setRetryAction(null);
       return;
     }
     if (pendingId === null) {
-      setError(missingPendingIdMessage);
+      setError(texts.missingPendingId);
       setRetryAction('initial');
       return;
     }
     if (userId === null) {
-      setError(assignmentErrorMessage);
+      setError(texts.assignmentError);
       setRetryAction(null);
       return;
     }
@@ -173,19 +169,19 @@ export const useAssignmentFlow = (): UseAssignmentFlowResult => {
       const result: SuccessDataAny<AssignRootResponse> =
         await getAssignmentService().assignSelection(request);
       if (!result.success) {
-        throw result.errors[0] ?? new Error(assignmentErrorMessage);
+        throw result.errors[0] ?? new Error(texts.assignmentError);
       }
       if (result.data === undefined || !result.data.success) {
-        throw new Error(assignmentErrorMessage);
+        throw new Error(texts.assignmentError);
       }
 
       setAssigned(userId);
-      router.replace('/');
+      router.replace(authRoutePaths.main);
     } catch (assignmentError: unknown) {
       const failure: SuccessDataAny = handleError(assignmentError);
       getLoggerService().report('assignment.assignSelection', failure);
       if (isMounted.current) {
-        setError(failure.errors[0]?.message ?? assignmentErrorMessage);
+        setError(failure.errors[0]?.message ?? texts.assignmentError);
         setRetryAction('assign');
       }
     } finally {
