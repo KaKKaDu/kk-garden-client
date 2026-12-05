@@ -1,6 +1,6 @@
 'use client';
 
-import { Trash2 } from 'lucide-react';
+import { KeyRound, LogIn, Trash2 } from 'lucide-react';
 import type { ChangeEvent, FormEvent, ReactNode } from 'react';
 import { useCallback, useMemo, useState } from 'react';
 import { TextInput } from '@/components/text-input/TextInput/TextInput';
@@ -15,7 +15,8 @@ import {
 import { accountDeletionDangerZoneTexts as texts } from './texts';
 
 export const AccountDeletionDangerZone = (): ReactNode => {
-  const { error, isDeleting, deleteAccount } = useAccountDeletion();
+  const { error, isDeleting, isSigningOut, requiresFreshSignIn, deleteAccount, signInAgain } =
+    useAccountDeletion();
   const [confirmation, setConfirmation] = useState<string>('');
   const isConfirmationValid: boolean = useMemo(
     (): boolean => confirmation === accountDeletionConfirmation,
@@ -35,6 +36,9 @@ export const AccountDeletionDangerZone = (): ReactNode => {
     },
     [confirmation, deleteAccount],
   );
+  const handleSignInAgain = useCallback((): void => {
+    void signInAgain();
+  }, [signInAgain]);
 
   return (
     <section aria-labelledby="account-deletion-title" className={classNames.section}>
@@ -45,6 +49,10 @@ export const AccountDeletionDangerZone = (): ReactNode => {
         </h2>
       </div>
       <p className={classNames.description}>{texts.description}</p>
+      <p className={classNames.rule}>
+        <KeyRound aria-hidden="true" className={classNames.ruleIcon} />
+        {texts.freshSignInRule}
+      </p>
       <form aria-busy={isDeleting} className={classNames.form} onSubmit={handleSubmit}>
         <div className={classNames.field}>
           <label className={classNames.label} htmlFor="account-deletion-confirmation">
@@ -55,7 +63,7 @@ export const AccountDeletionDangerZone = (): ReactNode => {
             aria-invalid={confirmation.length > 0 && !isConfirmationValid}
             autoComplete="off"
             className={confirmationInputClassName}
-            disabled={isDeleting}
+            disabled={isDeleting || requiresFreshSignIn}
             id="account-deletion-confirmation"
             onChange={handleConfirmationChange}
             placeholder={texts.confirmationPlaceholder}
@@ -70,16 +78,32 @@ export const AccountDeletionDangerZone = (): ReactNode => {
             {error}
           </p>
         ) : null}
-        <Button
-          className={classNames.deleteButton}
-          disabled={!isConfirmationValid || isDeleting}
-          size="lg"
-          type="submit"
-          variant="destructive"
-        >
-          {isDeleting ? <Spinner aria-hidden="true" /> : <Trash2 aria-hidden="true" />}
-          {isDeleting ? texts.deleting : texts.deleteAccount}
-        </Button>
+        {requiresFreshSignIn ? (
+          <div className={classNames.freshSignIn} role="alert">
+            <p className={classNames.freshSignInMessage}>{texts.freshSignInRequired}</p>
+            <Button
+              className={classNames.signInAgainButton}
+              disabled={isSigningOut}
+              onClick={handleSignInAgain}
+              size="lg"
+              type="button"
+            >
+              {isSigningOut ? <Spinner aria-hidden="true" /> : <LogIn aria-hidden="true" />}
+              {isSigningOut ? texts.signingOut : texts.signInAgain}
+            </Button>
+          </div>
+        ) : (
+          <Button
+            className={classNames.deleteButton}
+            disabled={!isConfirmationValid || isDeleting}
+            size="lg"
+            type="submit"
+            variant="destructive"
+          >
+            {isDeleting ? <Spinner aria-hidden="true" /> : <Trash2 aria-hidden="true" />}
+            {isDeleting ? texts.deleting : texts.deleteAccount}
+          </Button>
+        )}
       </form>
     </section>
   );

@@ -1,6 +1,6 @@
 'use client';
 
-import { handleError, type SuccessDataAny } from '@kk-garden/shared/errors';
+import { AppError, handleError, type SuccessDataAny } from '@kk-garden/shared/errors';
 import {
   DeleteAccountRequestSchema,
   DeleteAccountResponseSchema,
@@ -52,11 +52,12 @@ export class AccountDeletionRepository {
 
       if (!response.ok) {
         const errorResponse = ErrorSchema.safeParse(responseBody);
-        throw new Error(
-          errorResponse.success
+        throw new AppError({
+          status: response.status,
+          message: errorResponse.success
             ? errorResponse.data.message
             : `The account deletion request failed (${response.status}).`,
-        );
+        });
       }
 
       const data: Data = schema.parse(responseBody);

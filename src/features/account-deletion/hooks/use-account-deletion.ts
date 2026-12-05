@@ -4,20 +4,32 @@ import { handleError, type SuccessDataAny } from '@kk-garden/shared/errors';
 import { DeleteAccountRequestSchema, type DeleteAccountRequest } from '@kk-garden/shared/schemas';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { authRoutePaths } from '@/features/auth/constants/auth-route.constants';
+import { useAuth } from '@/features/auth/hooks/use-auth';
+import { getAuthOperationErrorMessage } from '@/features/auth/utils/auth-result.utils';
+import type { SignOutData } from '@/services/auth/auth.types';
 import { getLoggerService } from '@/services/logger/logger.container';
 import { getAccountDeletionService } from '@/services/account-deletion/account-deletion.container';
 import type { AccountDeletionResult } from '@/services/account-deletion/account-deletion.types';
-import { accountDeletionErrorMessages } from '../constants/account-deletion.constants';
+import {
+  accountDeletionErrorMessages,
+  accountDeletionStaleSessionStatus,
+} from '../constants/account-deletion.constants';
 
 export type UseAccountDeletionResult = {
   error: string | null;
   isDeleting: boolean;
+  isSigningOut: boolean;
+  requiresFreshSignIn: boolean;
   deleteAccount: (confirmation: string) => Promise<void>;
+  signInAgain: () => Promise<void>;
 };
 
 export const useAccountDeletion = (): UseAccountDeletionResult => {
   const [error, setError] = useState<string | null>(null);
   const [isDeleting, setIsDeleting] = useState<boolean>(false);
+  const [isSigningOut, setIsSigningOut] = useState<boolean>(false);
+  const [requiresFreshSignIn, setRequiresFreshSignIn] = useState<boolean>(false);
+  const { signOut } = useAuth();
   const isMounted = useRef<boolean>(false);
   const isRequestInProgress = useRef<boolean>(false);
 
@@ -37,6 +49,7 @@ export const useAccountDeletion = (): UseAccountDeletionResult => {
     isRequestInProgress.current = true;
     setIsDeleting(true);
     setError(null);
+    setRequiresFreshSignIn(false);
 
     try {
       const request: DeleteAccountRequest = DeleteAccountRequestSchema.parse({ confirmation });
@@ -56,7 +69,14 @@ export const useAccountDeletion = (): UseAccountDeletionResult => {
       getLoggerService().report('account-deletion.deleteAccount', failure);
 
       if (isMounted.current) {
-        setError(failure.errors[0]?.message ?? accountDeletionErrorMessages.delete);
+        const isSessionStale: boolean =
+          failure.errors[0]?.status === accountDeletionStaleSessionStatus;
+        setRequiresFreshSignIn(isSessionStale);
+        setError(
+          isSessionStale
+            ? null
+            : (failure.errors[0]?.message ?? accountDeletionErrorMessages.delete),
+        );
       }
     } finally {
       isRequestInProgress.current = false;
@@ -67,8 +87,36 @@ export const useAccountDeletion = (): UseAccountDeletionResult => {
     }
   }, []);
 
+  const signInAgain = useCallback(async (): Promise<void> => {
+    setIsSigningOut(true);
+    setError(null);
+
+    const result: SuccessDataAny<SignOutData> = await signOut();
+    const errorMessage: string | null = getAuthOperationErrorMessage(
+      result,
+      accountDeletionErrorMessages.signOut,
+    );
+
+    if (errorMessage === null) {
+      window.location.replace(authRoutePaths.signIn);
+      return;
+    }
+
+    if (isMounted.current) {
+      setError(errorMessage);
+      setIsSigningOut(false);
+    }
+  }, [signOut]);
+
   return useMemo<UseAccountDeletionResult>(
-    () => ({ error, isDeleting, deleteAccount }),
-    [deleteAccount, error, isDeleting],
+    () => ({
+      error,
+      isDeleting,
+      isSigningOut,
+      requiresFreshSignIn,
+      deleteAccount,
+      signInAgain,
+    }),
+    [deleteAccount, error, isDeleting, isSigningOut, requiresFreshSignIn, signInAgain],
   );
 };
