@@ -1,9 +1,7 @@
-export const accountDeletionConfirmation = 'DELETE' as const;
+import type { StaticTexts } from '@/types/static-texts.types';
 
-export const accountDeletionStaleSessionStatus = 403 as const;
-
-export const accountDeletionErrorMessages = {
+export const accountDeletionHookTexts = {
   delete: 'Could not delete the account. Please try again.',
   invalidResponse: 'The server did not confirm account deletion.',
   signOut: 'Could not sign you out. Please try again.',
-} as const;
+} as const satisfies StaticTexts;

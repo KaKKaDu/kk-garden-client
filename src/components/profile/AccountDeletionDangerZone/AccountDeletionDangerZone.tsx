@@ -1,18 +1,24 @@
 'use client';
 
 import { KeyRound, LogIn, Trash2 } from 'lucide-react';
-import type { ChangeEvent, FormEvent, ReactNode } from 'react';
-import { useCallback, useMemo, useState } from 'react';
+import {
+  useCallback,
+  useMemo,
+  useState,
+  type ChangeEvent,
+  type FormEvent,
+  type ReactNode,
+} from 'react';
 import { TextInput } from '@/components/text-input/TextInput/TextInput';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
-import { useAccountDeletion } from '@/features/account-deletion/hooks/use-account-deletion';
-import { accountDeletionConfirmation } from '@/features/account-deletion/constants/account-deletion.constants';
+import { accountDeletionConfirmation } from './account-deletion-danger-zone.constants';
 import {
   accountDeletionDangerZoneClassNames as classNames,
   getConfirmationInputClassName,
 } from './account-deletion-danger-zone.styles';
 import { accountDeletionDangerZoneTexts as texts } from './texts';
+import { useAccountDeletion } from './use-account-deletion/use-account-deletion';
 
 export const AccountDeletionDangerZone = (): ReactNode => {
   const { error, isDeleting, isSigningOut, requiresFreshSignIn, deleteAccount, signInAgain } =

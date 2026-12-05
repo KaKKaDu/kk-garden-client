@@ -15,4 +15,4 @@ export const accountDeletionDangerZoneTexts = {
   confirmationHint: 'This permanently deletes the account and its assigned garden.',
   deleteAccount: 'Delete account permanently',
   deleting: 'Deleting account...',
-} satisfies StaticTexts;
+} as const satisfies StaticTexts;

@@ -10,12 +10,10 @@ import type { SignOutData } from '@/services/auth/auth.types';
 import { getLoggerService } from '@/services/logger/logger.container';
 import { getAccountDeletionService } from '@/services/account-deletion/account-deletion.container';
 import type { AccountDeletionResult } from '@/services/account-deletion/account-deletion.types';
-import {
-  accountDeletionErrorMessages,
-  accountDeletionStaleSessionStatus,
-} from '../constants/account-deletion.constants';
+import { accountDeletionStaleSessionStatus } from '../account-deletion-danger-zone.constants';
+import { accountDeletionHookTexts as texts } from './texts';
 
-export type UseAccountDeletionResult = {
+type UseAccountDeletionResult = {
   error: string | null;
   isDeleting: boolean;
   isSigningOut: boolean;
@@ -57,10 +55,10 @@ export const useAccountDeletion = (): UseAccountDeletionResult => {
         await getAccountDeletionService().deleteAccount(request);
 
       if (!result.success) {
-        throw result.errors[0] ?? new Error(accountDeletionErrorMessages.delete);
+        throw result.errors[0] ?? new Error(texts.delete);
       }
       if (result.data === undefined || result.data.success !== true) {
-        throw new Error(accountDeletionErrorMessages.invalidResponse);
+        throw new Error(texts.invalidResponse);
       }
 
       window.location.replace(authRoutePaths.signIn);
@@ -72,11 +70,7 @@ export const useAccountDeletion = (): UseAccountDeletionResult => {
         const isSessionStale: boolean =
           failure.errors[0]?.status === accountDeletionStaleSessionStatus;
         setRequiresFreshSignIn(isSessionStale);
-        setError(
-          isSessionStale
-            ? null
-            : (failure.errors[0]?.message ?? accountDeletionErrorMessages.delete),
-        );
+        setError(isSessionStale ? null : (failure.errors[0]?.message ?? texts.delete));
       }
     } finally {
       isRequestInProgress.current = false;
@@ -92,10 +86,7 @@ export const useAccountDeletion = (): UseAccountDeletionResult => {
     setError(null);
 
     const result: SuccessDataAny<SignOutData> = await signOut();
-    const errorMessage: string | null = getAuthOperationErrorMessage(
-      result,
-      accountDeletionErrorMessages.signOut,
-    );
+    const errorMessage: string | null = getAuthOperationErrorMessage(result, texts.signOut);
 
     if (errorMessage === null) {
       window.location.replace(authRoutePaths.signIn);
