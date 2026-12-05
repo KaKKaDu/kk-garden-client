@@ -6,12 +6,14 @@ import {
   ownershipVerificationPointKeys,
   type OwnershipVerificationPointKey,
 } from '@/features/ownership/constants/ownership-verification.constants';
-import { useOwnershipVerification } from '@/features/ownership/hooks/use-ownership-verification/use-ownership-verification';
-import type { UseOwnershipVerificationResult } from '@/features/ownership/types/ownership-verification.types';
-import { verificationCheckLabels } from '../VerificationCheckList/texts';
-import { verificationActionsTexts } from '../VerificationActions/texts';
-import type { VerificationCheckViewModel } from '../VerificationCheckList/verification-check-list.types';
-import type { VerificationViewModel } from './verification-view.types';
+import { verificationActionsTexts } from '../../VerificationActions/texts';
+import { verificationCheckLabels } from '../../VerificationCheckList/texts';
+import type { VerificationCheckViewModel } from '../../VerificationCheckList/verification-check-list.types';
+import {
+  useOwnershipVerification,
+  type UseOwnershipVerificationResult,
+} from '../use-ownership-verification/use-ownership-verification';
+import type { VerificationViewModel } from '../verification-view.types';
 
 export const useVerificationView = (): VerificationViewModel => {
   const ownershipVerification: UseOwnershipVerificationResult = useOwnershipVerification();

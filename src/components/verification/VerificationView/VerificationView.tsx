@@ -5,8 +5,8 @@ import { VerificationActions } from '../VerificationActions/VerificationActions'
 import { VerificationCheckList } from '../VerificationCheckList/VerificationCheckList';
 import { VerificationHeader } from '../VerificationHeader/VerificationHeader';
 import { VerificationScore } from '../VerificationScore/VerificationScore';
-import { useVerificationView } from './use-verification-view';
 import { verificationViewTexts as texts } from './texts';
+import { useVerificationView } from './use-verification-view/use-verification-view';
 import { verificationViewClassNames as classNames } from './verification-view.styles';
 import type { VerificationViewModel } from './verification-view.types';
 

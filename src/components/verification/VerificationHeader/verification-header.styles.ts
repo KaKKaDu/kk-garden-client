@@ -40,6 +40,7 @@ export const verificationHeaderClassNames = {
   ),
   certificateAction: cn('flex min-w-20 justify-center sm:justify-self-end'),
   icon: cn('size-20 sm:size-24'),
+  srOnly: cn('sr-only'),
 } as const;
 
 export const getVerificationCertificateClassName = (isWarning: boolean): string =>

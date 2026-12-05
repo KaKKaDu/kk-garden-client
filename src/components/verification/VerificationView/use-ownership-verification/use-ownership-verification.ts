@@ -7,8 +7,17 @@ import { useAuth } from '@/features/auth/hooks/use-auth';
 import { getLoggerService } from '@/services/logger/logger.container';
 import { getOwnershipCheckService } from '@/services/ownership-check/ownership-check.container';
 import type { OwnershipCheckResult } from '@/services/ownership-check/ownership-check.types';
-import type { UseOwnershipVerificationResult } from '../../types/ownership-verification.types';
+import { getResultData } from '@/utils/result-data.utils';
 import { ownershipVerificationHookTexts as texts } from './texts';
+
+export type UseOwnershipVerificationResult = {
+  canRunCheck: boolean;
+  error: string | null;
+  isAuthPending: boolean;
+  isChecking: boolean;
+  response: VerifyRootResponse | null;
+  runCheck: () => Promise<void>;
+};
 
 export const useOwnershipVerification = (): UseOwnershipVerificationResult => {
   const { isPending: isAuthPending, user } = useAuth();
@@ -32,15 +41,9 @@ export const useOwnershipVerification = (): UseOwnershipVerificationResult => {
       }
 
       const result: OwnershipCheckResult = await getOwnershipCheckService().checkOwnership();
+      const data: VerifyRootResponse = getResultData(result, texts.requestError);
 
-      if (!result.success) {
-        throw result.errors[0] ?? new Error(texts.requestError);
-      }
-      if (result.data === undefined) {
-        throw new Error(texts.requestError);
-      }
-
-      setResponse(result.data);
+      setResponse(data);
     } catch (verificationError: unknown) {
       const failure: SuccessDataAny = handleError(verificationError);
       getLoggerService().report('ownership.verifyGarden', failure);

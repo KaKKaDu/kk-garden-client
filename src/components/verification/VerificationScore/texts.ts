@@ -6,4 +6,4 @@ export const verificationScoreTexts = {
   warningTitle: 'Integrity check needs attention',
   warningDescription:
     'The integrity score is below 100%. Something may have been maliciously changed. Please contact the administrators.',
-} satisfies StaticTexts;
+} as const satisfies StaticTexts;

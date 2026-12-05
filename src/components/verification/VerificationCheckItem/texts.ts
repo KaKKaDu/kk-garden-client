@@ -1,5 +1,5 @@
-import type { OwnershipVerificationPointKey } from '@/features/ownership/constants/ownership-verification.constants';
 import type { OwnershipVerificationStatus } from '@kk-garden/shared/types';
+import type { OwnershipVerificationPointKey } from '@/features/ownership/constants/ownership-verification.constants';
 import type { StaticTexts } from '@/types/static-texts.types';
 
 export const verificationCheckItemTexts = {
@@ -9,7 +9,7 @@ export const verificationCheckItemTexts = {
     failed: 'Failed',
     blocked: 'Blocked',
   } satisfies Record<OwnershipVerificationStatus, string>,
-} satisfies StaticTexts;
+} as const satisfies StaticTexts;
 
 export const verificationCheckDescriptions: Record<OwnershipVerificationPointKey, string> = {
   userExists: 'Confirms that the account being checked still exists on the server.',

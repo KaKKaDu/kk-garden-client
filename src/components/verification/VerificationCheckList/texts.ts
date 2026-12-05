@@ -4,7 +4,7 @@ import type { StaticTexts } from '@/types/static-texts.types';
 export const verificationCheckListTexts = {
   sectionLabel: 'Verification details',
   title: 'Verification details',
-} satisfies StaticTexts;
+} as const satisfies StaticTexts;
 
 export const verificationCheckLabels: Record<OwnershipVerificationPointKey, string> = {
   userExists: 'Account record',

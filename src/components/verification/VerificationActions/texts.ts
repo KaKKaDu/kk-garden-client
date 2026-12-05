@@ -6,4 +6,4 @@ export const verificationActionsTexts = {
   check: 'Check',
   checkAgain: 'Check again',
   checking: 'Checking...',
-} satisfies StaticTexts;
+} as const satisfies StaticTexts;

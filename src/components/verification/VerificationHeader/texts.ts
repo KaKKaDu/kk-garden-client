@@ -6,4 +6,4 @@ export const verificationHeaderTexts = {
   profileCodeLabel: 'Profile code:',
   showBioFor: 'Show profile bio for',
   hideBioFor: 'Hide profile bio for',
-} satisfies StaticTexts;
+} as const satisfies StaticTexts;

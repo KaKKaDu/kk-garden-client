@@ -1,6 +1,5 @@
-import type { FocusEvent, ReactNode } from 'react';
-import { useCallback, useMemo, useState } from 'react';
 import { UserRound } from 'lucide-react';
+import { useCallback, useMemo, useState, type FocusEvent, type ReactNode } from 'react';
 import { ProjectStyleMenuIcon } from '@/components/header/ProjectStyleMenuIcon/ProjectStyleMenuIcon';
 import { useProfileStore } from '@/features/profile/store/profile.store';
 import {
@@ -65,7 +64,7 @@ export const VerificationHeader = ({ isWarning }: VerificationHeaderProps): Reac
   return (
     <header className={classNames.header}>
       <div className={getVerificationCertificateClassName(isWarning)}>
-        <h1 className="sr-only" id="verification-title">
+        <h1 className={classNames.srOnly} id="verification-title">
           {texts.certificateLabel}
         </h1>
         <div
