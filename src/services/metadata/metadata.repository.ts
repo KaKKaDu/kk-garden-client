@@ -13,11 +13,14 @@ import type { ApiService } from '@/services/api/api.service';
 import type { ApiUrlResult } from '@/services/api/api.types';
 import type { MetadataNameResult } from './metadata.types';
 
+const hasCookie = (cookieHeader: Nullable<string>): cookieHeader is string =>
+  !(cookieHeader === null || cookieHeader === undefined || cookieHeader.length === 0);
+
 export class MetadataRepository {
   public constructor(private readonly apiService: ApiService) {}
 
   public async getProfileName(cookieHeader: Nullable<string>): Promise<MetadataNameResult> {
-    if (cookieHeader === null || cookieHeader === undefined || cookieHeader.length === 0) {
+    if (!hasCookie(cookieHeader)) {
       return { success: true, data: { name: null } };
     }
 
@@ -41,7 +44,7 @@ export class MetadataRepository {
     grantId: string,
     cookieHeader: Nullable<string>,
   ): Promise<MetadataNameResult> {
-    if (cookieHeader === null || cookieHeader === undefined || cookieHeader.length === 0) {
+    if (!hasCookie(cookieHeader)) {
       return { success: true, data: { name: null } };
     }
 

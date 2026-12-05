@@ -3,7 +3,6 @@ import 'server-only';
 import type { Metadata, MetadataRoute } from 'next';
 import { headers } from 'next/headers';
 import type { Nullable } from '@kk-garden/shared/types';
-import { metadataTexts } from '@/metadata-texts';
 import type { EnvService } from '@/services/env/env.service';
 import type { EnvValueResult } from '@/services/env/env.types';
 import type { LoggerService } from '@/services/logger/logger.service';
@@ -21,6 +20,7 @@ import type {
   MetadataPageSlug,
   MetadataPageTexts,
 } from './metadata.types';
+import { metadataTexts } from './texts';
 
 export class MetadataService {
   public constructor(

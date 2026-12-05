@@ -1,6 +1,6 @@
 import type { SuccessDataAny } from '@kk-garden/shared/errors';
 import type { Nullable } from '@kk-garden/shared/types';
-import type { metadataTexts } from '@/metadata-texts';
+import type { metadataTexts } from './texts';
 
 export type MetadataPageSlug = keyof typeof metadataTexts.pages;
 
