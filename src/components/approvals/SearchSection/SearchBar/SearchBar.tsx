@@ -1,8 +1,7 @@
 'use client';
 
-import type { ChangeEvent, ReactNode } from 'react';
-import { useCallback, useMemo } from 'react';
 import { Search } from 'lucide-react';
+import { useCallback, useMemo, type ChangeEvent, type ReactNode } from 'react';
 import { TextInput } from '@/components/text-input/TextInput/TextInput';
 import { searchBarClassNames as classNames } from './search-bar.styles';
 import { searchBarTexts as texts } from './texts';

@@ -24,4 +24,4 @@ export const sharingListsTexts = {
   reject: 'Reject access application',
   accept: 'Accept access application',
   revokeAccess: 'Revoke garden access',
-} satisfies StaticTexts;
+} as const satisfies StaticTexts;

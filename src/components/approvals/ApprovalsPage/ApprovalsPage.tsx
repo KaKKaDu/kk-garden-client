@@ -2,8 +2,8 @@
 
 import type { ReactNode } from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { SharingListsTab } from './sharing-lists/SharingListsTab';
-import { SearchSection } from './search-section/SearchSection';
+import { SearchSection } from '../SearchSection/SearchSection';
+import { SharingListsTab } from '../SharingListsTab/SharingListsTab';
 import { approvalsPageClassNames as classNames } from './approvals-page.styles';
 import { approvalsPageTexts as texts } from './texts';
 

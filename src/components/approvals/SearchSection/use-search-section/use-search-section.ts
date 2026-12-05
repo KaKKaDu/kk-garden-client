@@ -11,21 +11,18 @@ import { useForm, useWatch } from 'react-hook-form';
 import { useProfileStore } from '@/features/profile/store/profile.store';
 import { getGardenSharingService } from '@/services/garden-sharing/garden-sharing.container';
 import type { GardenShareRequestResult } from '@/services/garden-sharing/garden-sharing.types';
-import { searchSectionTexts as texts } from './texts';
-import type { SearchRequestFeedback } from './search-section.types';
+import type { SearchRequestButtonIcon, SearchRequestFeedbackAny } from '../search-section.types';
+import { searchSectionTexts as texts } from '../texts';
 
-export type SearchRequestButtonIcon = 'spinner' | 'check' | 'clock' | 'send';
-
-export type UseSearchSectionResult = {
+type UseSearchSectionResult = {
   lookupCode: string;
   lookupCodeError: string | null;
   profileCard: GardenShareLookupResponse | null;
   lookupError: string | null;
   isSearchPending: boolean;
-  isLookupCodeValid: boolean;
   isSelfLookup: boolean;
   hasLookupInput: boolean;
-  requestFeedback: SearchRequestFeedback | null;
+  requestFeedback: SearchRequestFeedbackAny | null;
   requestButtonLabel: string;
   requestButtonIcon: SearchRequestButtonIcon;
   isRequestActionDisabled: boolean;
@@ -82,15 +79,15 @@ export const useSearchSection = (): UseSearchSectionResult => {
   const [profileCard, setProfileCard] = useState<GardenShareLookupResponse | null>(null);
   const [lookupError, setLookupError] = useState<string | null>(null);
   const [isSubmittingRequest, setIsSubmittingRequest] = useState<boolean>(false);
-  const [requestFeedback, setRequestFeedback] = useState<SearchRequestFeedback | null>(null);
+  const [requestFeedback, setRequestFeedback] = useState<SearchRequestFeedbackAny | null>(null);
   const lookupSequence = useRef<number>(0);
   const isRequestInProgress = useRef<boolean>(false);
   const isSearchPending: boolean = useMemo(
     (): boolean => isLookupCodeValid && profileCard === null && lookupError === null,
     [isLookupCodeValid, lookupError, profileCard],
   );
-  const visibleRequestFeedback: SearchRequestFeedback | null = useMemo(
-    (): SearchRequestFeedback | null =>
+  const visibleRequestFeedback: SearchRequestFeedbackAny | null = useMemo(
+    (): SearchRequestFeedbackAny | null =>
       requestFeedback?.lookupCode === validLookupCode ? requestFeedback : null,
     [requestFeedback, validLookupCode],
   );
@@ -272,7 +269,6 @@ export const useSearchSection = (): UseSearchSectionResult => {
       profileCard,
       lookupError,
       isSearchPending,
-      isLookupCodeValid,
       isSelfLookup,
       hasLookupInput,
       requestFeedback: visibleRequestFeedback,
@@ -289,7 +285,6 @@ export const useSearchSection = (): UseSearchSectionResult => {
       profileCard,
       lookupError,
       isSearchPending,
-      isLookupCodeValid,
       isSelfLookup,
       hasLookupInput,
       visibleRequestFeedback,

@@ -10,4 +10,4 @@ export const searchResultsTexts = {
   youCanAccessTheirGarden: "You can access this person's garden.",
   youCannotAccessTheirGarden: "You cannot access this person's garden.",
   youBadge: 'You',
-} satisfies StaticTexts;
+} as const satisfies StaticTexts;

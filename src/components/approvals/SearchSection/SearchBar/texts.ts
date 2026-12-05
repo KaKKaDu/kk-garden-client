@@ -5,4 +5,4 @@ export const searchBarTexts = {
   label: 'Lookup code',
   placeholder: 'Enter a 16-character code',
   help: 'Search updates automatically when the code is complete.',
-} satisfies StaticTexts;
+} as const satisfies StaticTexts;

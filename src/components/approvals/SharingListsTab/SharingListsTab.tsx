@@ -2,16 +2,16 @@
 
 import type { GardenShareListEntry } from '@kk-garden/shared/schemas';
 import { Check, ChevronDown, RefreshCw, Trash2, X } from 'lucide-react';
-import type { ReactNode } from 'react';
-import { useCallback, useMemo } from 'react';
+import { useCallback, useMemo, type ReactNode } from 'react';
 import { Spinner } from '@/components/ui/spinner';
 import { UserPreviewCard } from '@/components/user-preview-card/UserPreviewCard/UserPreviewCard';
 import { getGardenSharingService } from '@/services/garden-sharing/garden-sharing.container';
 import { IconActionButton } from './IconActionButton/IconActionButton';
 import { ViewGardenButton } from './ViewGardenButton/ViewGardenButton';
 import { sharingListsClassNames as classNames } from './sharing-lists-tab.styles';
+import type { SharingListsScope } from './sharing-lists-tab.types';
 import { sharingListsTexts as texts } from './texts';
-import { useSharingListsTab, type SharingListsScope } from './use-sharing-lists-tab';
+import { useSharingListsTab } from './use-sharing-lists-tab/use-sharing-lists-tab';
 
 type SharingListsTabProps = {
   scope: SharingListsScope;

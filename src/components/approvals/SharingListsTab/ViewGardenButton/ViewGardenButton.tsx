@@ -1,6 +1,6 @@
 import { Eye } from 'lucide-react';
-import type { ReactNode } from 'react';
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { gardenViewRoutePaths } from '@/features/ownership/constants/garden-view-route.constants';

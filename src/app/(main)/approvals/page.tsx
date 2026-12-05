@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import { ApprovalsPage } from '@/components/approvals/ApprovalsPage';
+import { ApprovalsPage } from '@/components/approvals/ApprovalsPage/ApprovalsPage';
 import { RequestTimeMarker } from '@/components/metadata/RequestTimeMarker/RequestTimeMarker';
 import { getMetadataService } from '@/services/metadata/metadata.container';
 

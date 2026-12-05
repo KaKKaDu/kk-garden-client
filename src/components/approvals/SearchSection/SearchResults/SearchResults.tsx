@@ -1,13 +1,11 @@
 'use client';
 
 import type { GardenShareLookupResponse } from '@kk-garden/shared/schemas';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
-import type { ReactNode } from 'react';
-import { useMemo } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { Spinner } from '@/components/ui/spinner';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { UserPreviewCard } from '@/components/user-preview-card/UserPreviewCard/UserPreviewCard';
-import type { SearchRequestFeedback } from '../search-section.types';
+import type { SearchRequestFeedbackAny } from '../search-section.types';
+import { AccessIndicator } from './AccessIndicator/AccessIndicator';
 import { searchResultsClassNames as classNames } from './search-results.styles';
 import { searchResultsTexts as texts } from './texts';
 
@@ -18,7 +16,7 @@ type SearchResultsProps = {
   isSelf: boolean;
   profile: GardenShareLookupResponse | null;
   requestAction: ReactNode;
-  requestFeedback: SearchRequestFeedback | null;
+  requestFeedback: SearchRequestFeedbackAny | null;
 };
 
 export const SearchResults = ({
@@ -118,38 +116,5 @@ export const SearchResults = ({
       ) : null}
       {isEmpty ? <p className={classNames.empty}>{emptyMessage}</p> : null}
     </section>
-  );
-};
-
-type AccessIndicatorProps = {
-  direction: 'incoming' | 'outgoing';
-  granted: boolean;
-  label: string;
-};
-
-const AccessIndicator = ({ direction, granted, label }: AccessIndicatorProps): ReactNode => {
-  const ArrowIcon = direction === 'incoming' ? ArrowLeft : ArrowRight;
-  const indicatorClassName = !granted
-    ? classNames.indicatorInactive
-    : direction === 'incoming'
-      ? classNames.incomingIndicator
-      : classNames.outgoingIndicator;
-
-  return (
-    <Tooltip>
-      <TooltipTrigger
-        render={
-          <span
-            aria-label={label}
-            className={`${classNames.indicator} ${indicatorClassName}`}
-            role="img"
-            tabIndex={0}
-          />
-        }
-      >
-        <ArrowIcon aria-hidden="true" className={classNames.indicatorIcon} />
-      </TooltipTrigger>
-      <TooltipContent>{label}</TooltipContent>
-    </Tooltip>
   );
 };

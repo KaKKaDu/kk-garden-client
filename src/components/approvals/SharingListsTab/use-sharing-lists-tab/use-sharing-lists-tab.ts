@@ -7,16 +7,15 @@ import type {
   GardenShareActionResult,
   GardenShareListResult,
 } from '@/services/garden-sharing/garden-sharing.types';
-import { sharingListsTexts as texts } from './texts';
+import type { SharingListKind, SharingListsScope } from '../sharing-lists-tab.types';
+import { sharingListsTexts as texts } from '../texts';
 
-export type SharingListsScope = 'accessible-gardens' | 'my-viewers';
-export type SharingListKind = 'requests' | 'grants';
-export type SharingListsAction = (
+type SharingListsAction = (
   actionKey: string,
   action: () => Promise<GardenShareActionResult>,
 ) => Promise<void>;
 
-export type UseSharingListsTabResult = {
+type UseSharingListsTabResult = {
   requests: GardenShareListResponse | null;
   grants: GardenShareListResponse | null;
   isRefreshing: boolean;

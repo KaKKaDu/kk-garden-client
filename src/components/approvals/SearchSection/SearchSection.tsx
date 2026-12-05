@@ -1,16 +1,16 @@
 'use client';
 
 import { Check, Clock, Send } from 'lucide-react';
-import type { ReactNode } from 'react';
-import { useMemo } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import { SearchBar } from './search-bar/SearchBar';
-import { SearchResults } from './search-results/SearchResults';
+import { SearchBar } from './SearchBar/SearchBar';
+import { SearchResults } from './SearchResults/SearchResults';
 import { searchSectionClassNames as classNames } from './search-section.styles';
+import type { SearchRequestButtonIcon } from './search-section.types';
 import { searchSectionTexts as texts } from './texts';
-import { useSearchSection, type SearchRequestButtonIcon } from './use-search-section';
+import { useSearchSection } from './use-search-section/use-search-section';
 
 export const SearchSection = (): ReactNode => {
   const {

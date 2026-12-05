@@ -5,4 +5,4 @@ export const approvalsPageTexts = {
   searchTab: 'Find by code',
   sharedWithMeTab: 'Shared with me',
   sharedByMeTab: 'My viewers',
-} satisfies StaticTexts;
+} as const satisfies StaticTexts;

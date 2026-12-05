@@ -11,4 +11,4 @@ export const searchSectionTexts = {
   alreadyHasAccess: 'You already have access to this garden.',
   requestPending: 'Your garden access request is pending.',
   requestSentButton: 'Your garden access request was sent.',
-} satisfies StaticTexts;
+} as const satisfies StaticTexts;
