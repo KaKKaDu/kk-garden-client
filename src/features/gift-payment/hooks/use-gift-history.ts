@@ -47,8 +47,10 @@ export const useGiftHistory = (): UseGiftHistoryResult => {
     setError(null);
 
     try {
-      const result: GiftPaymentHistoryResult =
-        await getGiftPaymentService().listGiftHistory({ page: 1, pageSize });
+      const result: GiftPaymentHistoryResult = await getGiftPaymentService().listGiftHistory({
+        page: 1,
+        pageSize,
+      });
       if (!isMounted.current || requestSequence.current !== sequence) {
         return;
       }
@@ -97,11 +99,10 @@ export const useGiftHistory = (): UseGiftHistoryResult => {
     setError(null);
 
     try {
-      const result: GiftPaymentHistoryResult =
-        await getGiftPaymentService().listGiftHistory({
-          page: history.page + 1,
-          pageSize,
-        });
+      const result: GiftPaymentHistoryResult = await getGiftPaymentService().listGiftHistory({
+        page: history.page + 1,
+        pageSize,
+      });
       if (!isMounted.current || requestSequence.current !== sequence) {
         return;
       }

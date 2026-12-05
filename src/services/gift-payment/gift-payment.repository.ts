@@ -57,12 +57,9 @@ export class GiftPaymentRepository {
   public listGiftHistory(query: GardenGiftHistoryQuery): Promise<GiftPaymentHistoryResult> {
     try {
       const validatedQuery: GardenGiftHistoryQuery = GardenGiftHistoryQuerySchema.parse(query);
-      return this.request(
-        '/payments/gifts',
-        'GET',
-        GardenGiftHistoryResponseSchema,
-        { query: validatedQuery },
-      );
+      return this.request('/payments/gifts', 'GET', GardenGiftHistoryResponseSchema, {
+        query: validatedQuery,
+      });
     } catch (error: unknown) {
       return Promise.resolve(handleError<GardenGiftHistoryResponse>(error));
     }
@@ -87,9 +84,7 @@ export class GiftPaymentRepository {
 
       const url: URL = new URL(urlResult.data);
       if (options.query !== undefined) {
-        const query: GardenGiftHistoryQuery = GardenGiftHistoryQuerySchema.parse(
-          options.query,
-        );
+        const query: GardenGiftHistoryQuery = GardenGiftHistoryQuerySchema.parse(options.query);
         url.search = new URLSearchParams({
           page: String(query.page),
           pageSize: String(query.pageSize),

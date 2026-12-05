@@ -5,10 +5,7 @@ import type {
   GardenGiftHistoryQuery,
 } from '@kk-garden/shared/schemas';
 import type { GiftPaymentRepository } from './gift-payment.repository';
-import type {
-  GiftPaymentHistoryResult,
-  GiftPaymentResult,
-} from './gift-payment.types';
+import type { GiftPaymentHistoryResult, GiftPaymentResult } from './gift-payment.types';
 
 export class GiftPaymentService {
   public constructor(private readonly giftPaymentRepository: GiftPaymentRepository) {}

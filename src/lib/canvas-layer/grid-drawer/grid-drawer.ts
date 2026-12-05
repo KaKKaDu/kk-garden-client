@@ -1,7 +1,7 @@
-import type {GridDrawerElement, Nullable, SpritesheetPath} from "@kk-garden/shared/types";
+import type { GridDrawerElement, Nullable, SpritesheetPath } from '@kk-garden/shared/types';
 import type { CanvasContext } from '@/lib/canvas-layer/context/canvas-context';
-import {GridConstants} from "@kk-garden/shared/constants";
-import {getSpritesheetAsset} from "@kk-garden/shared/assets";
+import { GridConstants } from '@kk-garden/shared/constants';
+import { getSpritesheetAsset } from '@kk-garden/shared/assets';
 
 type ElementLayerMapTuple = [number, GridDrawerElement[]];
 
@@ -13,11 +13,11 @@ export class GridDrawer {
   constructor(context: CanvasContext, constants: GridConstants) {
     this.ctx = context;
     this.consts = constants;
-  };
+  }
 
   private getImage = async (path: SpritesheetPath): Promise<HTMLImageElement> => {
     const retrieveImage: Nullable<HTMLImageElement> = this.images.get(path);
-    if(retrieveImage) {
+    if (retrieveImage) {
       return retrieveImage;
     } else {
       return new Promise((resolve) => {
@@ -26,10 +26,10 @@ export class GridDrawer {
         img.onload = () => {
           this.images.set(path, img);
           return resolve(img);
-        }
+        };
       });
     }
-  }
+  };
 
   public async drawElement(element: GridDrawerElement, erase: boolean = false): Promise<void> {
     const img: HTMLImageElement = await this.getImage(element.spritesheetPath);
@@ -40,30 +40,44 @@ export class GridDrawer {
       y: row * this.consts.cellSize + (element.innerCoordinates?.y || 0),
     };
     this.ctx.useContext((context: CanvasRenderingContext2D): void => {
-      if(erase) {
-        context.clearRect(canvasX, canvasY, element.sizes?.width || srcWidth, element.sizes?.height || srcHeight);
+      if (erase) {
+        context.clearRect(
+          canvasX,
+          canvasY,
+          element.sizes?.width || srcWidth,
+          element.sizes?.height || srcHeight,
+        );
       }
-      context.drawImage(img, srcX, srcY, srcWidth, srcHeight, canvasX, canvasY, element.sizes?.width || srcWidth, element.sizes?.height || srcHeight);
+      context.drawImage(
+        img,
+        srcX,
+        srcY,
+        srcWidth,
+        srcHeight,
+        canvasX,
+        canvasY,
+        element.sizes?.width || srcWidth,
+        element.sizes?.height || srcHeight,
+      );
     });
-  };
+  }
 
   public async drawElements(elements: GridDrawerElement[]): Promise<void> {
     const elementLayers: Map<number, GridDrawerElement[]> = new Map<number, GridDrawerElement[]>();
-    for(const el of elements) {
+    for (const el of elements) {
       const { index } = el;
-      if(!elementLayers.has(index)) {
+      if (!elementLayers.has(index)) {
         elementLayers.set(index, [el]);
       } else {
         elementLayers.get(index)?.push(el);
       }
     }
-    const sortedLayers: ElementLayerMapTuple[] = Array.from(elementLayers.entries())
-      .sort((a: ElementLayerMapTuple, b: ElementLayerMapTuple) => a[0] - b[0]);
+    const sortedLayers: ElementLayerMapTuple[] = Array.from(elementLayers.entries()).sort(
+      (a: ElementLayerMapTuple, b: ElementLayerMapTuple) => a[0] - b[0],
+    );
 
     for (const [, layerElements] of sortedLayers) {
-      await Promise.all(
-        layerElements.map(el => this.drawElement(el))
-      );
+      await Promise.all(layerElements.map((el) => this.drawElement(el)));
     }
-  };
+  }
 }
