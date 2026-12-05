@@ -1,6 +1,6 @@
-import { createAccentThemePalette } from './theme.utils';
 import { handleError } from '@kk-garden/shared/errors';
 import type { ThemeApplyResult, ThemeColorMap, ThemePaletteResult } from './theme.types';
+import { createAccentThemePalette } from './theme.utils';
 
 export class ThemeService {
   private static readonly themeStyleElementId: string = 'kk-garden-accent-theme';

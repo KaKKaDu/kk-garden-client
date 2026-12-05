@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import { AccentThemeProvider } from '@/components/providers/AccentThemeProvider';
+import { AccentThemeProvider } from '@/components/providers/AccentThemeProvider/AccentThemeProvider';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { getMetadataService } from '@/services/metadata/metadata.container';
 import { rootLayoutClassNames } from './root-layout.styles';

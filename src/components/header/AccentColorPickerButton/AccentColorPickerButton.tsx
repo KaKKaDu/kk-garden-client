@@ -7,13 +7,13 @@ import { CircleButton } from '@/components/ui/circle-button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Spinner } from '@/components/ui/spinner';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import { useProfileAccent } from '@/features/profile/hooks/use-profile-accent/use-profile-accent';
 import { ProjectStyleMenuIcon } from '../ProjectStyleMenuIcon/ProjectStyleMenuIcon';
 import {
   accentColorPickerButtonClassNames as classNames,
   getAccentColorPickerTriggerClassName,
 } from './accent-color-picker-button.styles';
 import { accentColorPickerButtonTexts as texts } from './texts';
+import { useProfileAccent } from './use-profile-accent/use-profile-accent';
 
 type AccentColorPickerButtonProps = {
   isMenuOpen: boolean;
