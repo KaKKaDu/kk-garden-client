@@ -9,7 +9,6 @@ files:
   - src/components/sign-in/
   - src/features/auth/
   - src/services/auth/
-  - src/services/auth-session/
 related:
   - server/src/lib/auth/documentation.md
   - client/src/services/api/documentation.md
@@ -80,4 +79,3 @@ the `status` role, so screen readers announce it.
 
 - The page guards run in the browser. They decide what the user sees, but the protection of data is on the server,
   which checks the session on every request.
-- `src/services/auth-session/` can read the session on the Next.js server, but nothing uses it yet.
