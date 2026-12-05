@@ -1,14 +1,13 @@
 'use client';
 
 import type { GardenPaymentResponse } from '@kk-garden/shared/schemas';
-import type { ReactNode } from 'react';
-import { useCallback, useMemo } from 'react';
-import { GiftErrorChip } from '@/components/gift-payment/GiftErrorChip/GiftErrorChip';
+import { useCallback, useMemo, type ReactNode } from 'react';
 import { GiftCheckoutPanel } from './GiftCheckoutPanel/GiftCheckoutPanel';
-import { HallOfGloryRedirect } from './HallOfGloryRedirect/HallOfGloryRedirect';
+import { GiftErrorChip } from './GiftErrorChip/GiftErrorChip';
 import { GiftRecipientForm } from './GiftRecipientForm/GiftRecipientForm';
-import { useGiftCheckout } from '@/features/gift-payment/hooks/use-gift-checkout';
+import { HallOfGloryRedirect } from './HallOfGloryRedirect/HallOfGloryRedirect';
 import { presentViewClassNames as classNames } from './present-view.styles';
+import { useGiftCheckout } from './use-gift-checkout/use-gift-checkout';
 
 export const PresentView = (): ReactNode => {
   const {

@@ -1,15 +1,13 @@
 'use client';
 
-import type { ReactNode } from 'react';
-import { useCallback, useMemo } from 'react';
+import { useCallback, useMemo, type ReactNode } from 'react';
 import { Spinner } from '@/components/ui/spinner';
-import { useGiftHistory } from '@/features/gift-payment/hooks/use-gift-history';
-import { GiftHistoryError } from '../GiftHistoryError/GiftHistoryError';
-import { GiftHistoryList } from '../GiftHistoryList/GiftHistoryList';
-import { HallOfGloryHeader } from '../HallOfGloryHeader/HallOfGloryHeader';
-import { hallOfGloryHeaderTexts } from '../HallOfGloryHeader/texts';
+import { GiftHistoryError } from './GiftHistoryError/GiftHistoryError';
+import { GiftHistoryList } from './GiftHistoryList/GiftHistoryList';
+import { HallOfGloryHeader } from './HallOfGloryHeader/HallOfGloryHeader';
 import { hallOfGloryViewClassNames as classNames } from './hall-of-glory-view.styles';
 import { hallOfGloryTexts as texts } from './texts';
+import { useGiftHistory } from './use-gift-history/use-gift-history';
 
 export const HallOfGloryView = (): ReactNode => {
   const { error, history, isLoading, isLoadingMore, loadHistory, loadMore } = useGiftHistory();
@@ -27,7 +25,7 @@ export const HallOfGloryView = (): ReactNode => {
 
   return (
     <main className={classNames.main}>
-      <section aria-label={hallOfGloryHeaderTexts.sectionLabel} className={classNames.section}>
+      <section aria-label={texts.sectionLabel} className={classNames.section}>
         <HallOfGloryHeader
           isLoading={isLoading}
           isLoadingMore={isLoadingMore}

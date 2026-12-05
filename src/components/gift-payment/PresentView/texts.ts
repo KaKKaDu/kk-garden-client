@@ -11,4 +11,4 @@ export const presentViewTexts = {
   invitationFailedStatus: 'Gift payment confirmed, but invitation delivery failed.',
   confirmMockPayment: 'Confirm mock payment',
   retryGiftInvitation: 'Retry gift invitation',
-} satisfies StaticTexts;
+} as const satisfies StaticTexts;

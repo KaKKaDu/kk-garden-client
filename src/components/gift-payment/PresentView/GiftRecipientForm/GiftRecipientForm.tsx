@@ -6,16 +6,15 @@ import {
   type CreateGardenGiftPaymentRequest,
 } from '@kk-garden/shared/schemas';
 import { Gift } from 'lucide-react';
-import type { ReactNode } from 'react';
-import { useMemo } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { useForm, type SubmitHandler } from 'react-hook-form';
-import { GiftErrorChip } from '@/components/gift-payment/GiftErrorChip/GiftErrorChip';
 import { TextInput } from '@/components/text-input/TextInput/TextInput';
 import { CircleButton } from '@/components/ui/circle-button';
 import { Spinner } from '@/components/ui/spinner';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import { giftRecipientFormClassNames as classNames } from './gift-recipient-form.styles';
+import { GiftErrorChip } from '../GiftErrorChip/GiftErrorChip';
 import { presentViewTexts as texts } from '../texts';
+import { giftRecipientFormClassNames as classNames } from './gift-recipient-form.styles';
 
 type GiftRecipientFormProps = {
   hasGiftPayment: boolean;

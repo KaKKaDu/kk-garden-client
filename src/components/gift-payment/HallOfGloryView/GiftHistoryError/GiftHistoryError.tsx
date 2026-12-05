@@ -18,7 +18,12 @@ export const GiftHistoryError = ({
     <div className={classNames.error} role="alert">
       <p className={classNames.errorText}>{error}</p>
       {showRetry ? (
-        <Button className="mt-3" onClick={onRetry} type="button" variant="outline">
+        <Button
+          className={classNames.retryButton}
+          onClick={onRetry}
+          type="button"
+          variant="outline"
+        >
           {texts.retry}
         </Button>
       ) : null}

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import { HallOfGloryView } from '@/components/gift-payment/HallOfGloryView/HallOfGloryView/HallOfGloryView';
+import { HallOfGloryView } from '@/components/gift-payment/HallOfGloryView/HallOfGloryView';
 import { RequestTimeMarker } from '@/components/metadata/RequestTimeMarker/RequestTimeMarker';
 import { getMetadataService } from '@/services/metadata/metadata.container';
 

@@ -1,7 +1,6 @@
 import type { GardenGiftHistoryItem } from '@kk-garden/shared/schemas';
 import { CalendarCheck, CalendarPlus, Gift } from 'lucide-react';
-import type { ReactNode } from 'react';
-import { useMemo } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { PixelRibbon } from '@/components/pixel-ribbon/PixelRibbon/PixelRibbon';
 import { giftHistoryItemClassNames as classNames } from './gift-history-item.styles';
 import { giftHistoryItemTexts as texts } from './texts';

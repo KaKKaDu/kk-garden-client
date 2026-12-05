@@ -6,9 +6,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { getLoggerService } from '@/services/logger/logger.container';
 import { getGiftPaymentService } from '@/services/gift-payment/gift-payment.container';
 import type { GiftPaymentHistoryResult } from '@/services/gift-payment/gift-payment.types';
-import { giftPaymentErrorMessages } from '../constants/gift-payment.constants';
+import { giftHistoryHookTexts as texts } from './texts';
 
-export type UseGiftHistoryResult = {
+type UseGiftHistoryResult = {
   error: string | null;
   history: GardenGiftHistoryResponse | null;
   isLoading: boolean;
@@ -21,9 +21,9 @@ const pageSize: number = 50;
 
 const getHistoryError = (result: GiftPaymentHistoryResult): string | null => {
   if (!result.success) {
-    return result.errors[0]?.message ?? giftPaymentErrorMessages.history;
+    return result.errors[0]?.message ?? texts.history;
   }
-  return result.data === undefined ? giftPaymentErrorMessages.history : null;
+  return result.data === undefined ? texts.history : null;
 };
 
 export const useGiftHistory = (): UseGiftHistoryResult => {
@@ -61,7 +61,7 @@ export const useGiftHistory = (): UseGiftHistoryResult => {
         return;
       }
       if (!result.success || result.data === undefined) {
-        setError(giftPaymentErrorMessages.history);
+        setError(texts.history);
         return;
       }
       setHistory(result.data);
@@ -69,7 +69,7 @@ export const useGiftHistory = (): UseGiftHistoryResult => {
       const failure = handleError(loadError);
       getLoggerService().report('gift-payment.listHistory', failure);
       if (isMounted.current && requestSequence.current === sequence) {
-        setError(failure.errors[0]?.message ?? giftPaymentErrorMessages.history);
+        setError(failure.errors[0]?.message ?? texts.history);
       }
     } finally {
       if (requestSequence.current === sequence) {
@@ -113,7 +113,7 @@ export const useGiftHistory = (): UseGiftHistoryResult => {
         return;
       }
       if (!result.success || result.data === undefined) {
-        setError(giftPaymentErrorMessages.history);
+        setError(texts.history);
         return;
       }
       const nextPage: GardenGiftHistoryResponse = result.data;
@@ -126,7 +126,7 @@ export const useGiftHistory = (): UseGiftHistoryResult => {
       const failure = handleError(loadError);
       getLoggerService().report('gift-payment.loadMoreHistory', failure);
       if (isMounted.current && requestSequence.current === sequence) {
-        setError(failure.errors[0]?.message ?? giftPaymentErrorMessages.history);
+        setError(failure.errors[0]?.message ?? texts.history);
       }
     } finally {
       if (requestSequence.current === sequence) {

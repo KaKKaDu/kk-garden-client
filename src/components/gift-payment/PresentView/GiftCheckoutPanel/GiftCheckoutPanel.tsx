@@ -2,14 +2,13 @@
 
 import type { GardenPaymentResponse } from '@kk-garden/shared/schemas';
 import { AlertTriangle, Check, Clock, Gift, RotateCw } from 'lucide-react';
-import type { ReactNode } from 'react';
-import { useMemo } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { PixelRibbon } from '@/components/pixel-ribbon/PixelRibbon/PixelRibbon';
 import { CircleButton } from '@/components/ui/circle-button';
 import { Spinner } from '@/components/ui/spinner';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import { giftCheckoutPanelClassNames as classNames } from './gift-checkout-panel.styles';
 import { presentViewTexts as texts } from '../texts';
+import { giftCheckoutPanelClassNames as classNames } from './gift-checkout-panel.styles';
 
 type GiftCheckoutPanelProps = {
   giftPayment: GardenPaymentResponse;

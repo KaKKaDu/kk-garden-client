@@ -10,12 +10,13 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { getLoggerService } from '@/services/logger/logger.container';
 import { getGiftPaymentService } from '@/services/gift-payment/gift-payment.container';
 import type { GiftPaymentResult } from '@/services/gift-payment/gift-payment.types';
-import { giftPaymentErrorMessages } from '../constants/gift-payment.constants';
-import { getGiftPaymentResultData } from '../utils/gift-payment-result.utils';
+import type { giftPaymentActions, giftPaymentStates } from './gift-checkout.constants';
+import { giftCheckoutHookTexts as texts } from './texts';
 
-type GiftPaymentAction = 'confirm' | 'retry';
+type GiftPaymentAction = (typeof giftPaymentActions)[number];
+type GiftPaymentState = (typeof giftPaymentStates)[number];
 
-export type UseGiftCheckoutResult = {
+type UseGiftCheckoutResult = {
   error: string | null;
   giftPayment: GardenPaymentResponse | null;
   isCreating: boolean;
@@ -25,6 +26,24 @@ export type UseGiftCheckoutResult = {
   createGiftPayment: (request: CreateGardenGiftPaymentRequest) => Promise<void>;
   confirmGiftPayment: () => Promise<void>;
   retryGiftInvitation: () => Promise<void>;
+};
+
+const getGiftPaymentResultData = (
+  result: GiftPaymentResult,
+  fallbackMessage: string,
+  expectedState: GiftPaymentState,
+): GardenPaymentResponse => {
+  if (!result.success) {
+    throw result.errors[0] ?? new Error(fallbackMessage);
+  }
+  if (result.data === undefined) {
+    throw new Error(fallbackMessage);
+  }
+  if (!result.data.payment.isGift || result.data.payment.state !== expectedState) {
+    throw new Error(fallbackMessage);
+  }
+
+  return result.data;
 };
 
 export const useGiftCheckout = (): UseGiftCheckoutResult => {
@@ -62,7 +81,7 @@ export const useGiftCheckout = (): UseGiftCheckoutResult => {
           await getGiftPaymentService().createGiftPayment(validatedRequest);
         const data: GardenPaymentResponse = getGiftPaymentResultData(
           result,
-          giftPaymentErrorMessages.invalidResponse,
+          texts.invalidResponse,
           'pending',
         );
 
@@ -75,7 +94,7 @@ export const useGiftCheckout = (): UseGiftCheckoutResult => {
         getLoggerService().report('gift-payment.createGiftPayment', failure);
 
         if (isMounted.current) {
-          setError(failure.errors[0]?.message ?? giftPaymentErrorMessages.create);
+          setError(failure.errors[0]?.message ?? texts.create);
         }
       } finally {
         isRequestInProgress.current = false;
@@ -101,11 +120,7 @@ export const useGiftCheckout = (): UseGiftCheckoutResult => {
             currentPayment.invitationEmailStatus !== 'sent';
 
       if (!isAvailable) {
-        setError(
-          action === 'confirm'
-            ? giftPaymentErrorMessages.confirmUnavailable
-            : giftPaymentErrorMessages.retryUnavailable,
-        );
+        setError(action === 'confirm' ? texts.confirmUnavailable : texts.retryUnavailable);
         return;
       }
       if (isRequestInProgress.current || currentPayment === undefined) {
@@ -126,9 +141,8 @@ export const useGiftCheckout = (): UseGiftCheckoutResult => {
           action === 'confirm'
             ? await service.confirmMockGiftPayment(currentPayment.paymentId)
             : await service.retryGiftInvitation(currentPayment.paymentId);
-        const expectedState: 'pending' | 'paid' = 'paid';
-        const fallbackMessage: string =
-          action === 'confirm' ? giftPaymentErrorMessages.confirm : giftPaymentErrorMessages.retry;
+        const expectedState: GiftPaymentState = 'paid';
+        const fallbackMessage: string = action === 'confirm' ? texts.confirm : texts.retry;
         const data: GardenPaymentResponse = getGiftPaymentResultData(
           result,
           fallbackMessage,
@@ -144,8 +158,7 @@ export const useGiftCheckout = (): UseGiftCheckoutResult => {
           action === 'confirm'
             ? 'gift-payment.confirmMockGiftPayment'
             : 'gift-payment.retryGiftInvitation';
-        const fallbackMessage: string =
-          action === 'confirm' ? giftPaymentErrorMessages.confirm : giftPaymentErrorMessages.retry;
+        const fallbackMessage: string = action === 'confirm' ? texts.confirm : texts.retry;
         getLoggerService().report(operationName, failure);
 
         if (isMounted.current) {
