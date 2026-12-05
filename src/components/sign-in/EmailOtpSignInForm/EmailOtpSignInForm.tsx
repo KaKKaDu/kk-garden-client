@@ -15,7 +15,7 @@ import {
   type SignInOtpValues,
 } from '@/features/auth/schemas/sign-in.schemas';
 import { getAuthOperationErrorMessage } from '@/features/auth/utils/auth-result.utils';
-import type { SignInFeedbackMessage } from '@/features/auth/types/sign-in.types';
+import type { FeedbackMessage } from '@/types/feedback-message.types';
 import { SignInFeedback } from '../SignInFeedback/SignInFeedback';
 import { emailOtpSignInFormClassNames as classNames } from './email-otp-sign-in-form.styles';
 import { emailOtpSignInTexts as texts } from './texts';
@@ -25,7 +25,7 @@ export const EmailOtpSignInForm = (): ReactNode => {
   const [email, setEmail] = useState<string>('');
   const [isCodeRequested, setIsCodeRequested] = useState<boolean>(false);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
-  const [feedback, setFeedback] = useState<SignInFeedbackMessage | null>(null);
+  const [feedback, setFeedback] = useState<FeedbackMessage | null>(null);
   const {
     formState: { errors: emailErrors },
     handleSubmit: handleSubmitEmail,

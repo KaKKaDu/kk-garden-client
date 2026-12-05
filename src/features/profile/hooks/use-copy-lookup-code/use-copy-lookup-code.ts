@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { getLoggerService } from '@/services/logger/logger.container';
+import { getErrorMessage } from '@/utils/error-message.utils';
 
 type CopyLookupCodeStatus = 'copied' | 'error' | null;
 
@@ -37,7 +38,7 @@ export const useCopyLookupCode = (lookupCode: string | null): UseCopyLookupCodeR
       setStatus('copied');
     } catch (error: unknown) {
       getLoggerService().error(
-        `profile.copyLookupCode: ${error instanceof Error ? error.message : 'Clipboard write failed.'}`,
+        `profile.copyLookupCode: ${getErrorMessage(error, 'Clipboard write failed.')}`,
       );
       setStatus('error');
     }

@@ -12,14 +12,14 @@ import {
   profileEditSchema,
   type ProfileEditValues,
 } from '@/features/profile/schemas/profile-edit.schema';
-import { useEditProfile } from '@/features/profile/hooks/use-edit-profile/use-edit-profile';
-import { profileEditFormTexts as texts } from '@/features/profile/hooks/use-edit-profile/texts';
 import { useCopyLookupCode } from '@/features/profile/hooks/use-copy-lookup-code/use-copy-lookup-code';
 import {
   getProfileFeedbackClassName,
   profileEditFormClassNames as classNames,
   profileFieldErrorClassName,
 } from './profile-edit-form.styles';
+import { profileEditFormTexts as texts } from './texts';
+import { useEditProfile } from './use-edit-profile/use-edit-profile';
 
 export const ProfileEditForm = (): ReactNode => {
   const {

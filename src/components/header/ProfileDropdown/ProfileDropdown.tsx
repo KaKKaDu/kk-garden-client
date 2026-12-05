@@ -23,6 +23,7 @@ import { useCopyLookupCode } from '@/features/profile/hooks/use-copy-lookup-code
 import { useProfileStore } from '@/features/profile/store/profile.store';
 import { getProfileService } from '@/services/profile/profile.container';
 import type { ProfileResult } from '@/services/profile/profile.types';
+import { getErrorMessage } from '@/utils/error-message.utils';
 import { getHeaderMenuItemClassName } from '../header.styles';
 import { ProjectStyleMenuIcon } from '../ProjectStyleMenuIcon/ProjectStyleMenuIcon';
 import { profileDropdownClassNames as classNames } from './profile-dropdown.styles';
@@ -138,7 +139,7 @@ export const ProfileDropdown = ({
       setProfile(null);
       window.location.assign(authRoutePaths.signIn);
     } catch (error: unknown) {
-      setLogoutError(error instanceof Error ? error.message : texts.logoutError);
+      setLogoutError(getErrorMessage(error, texts.logoutError));
     } finally {
       setIsSigningOut(false);
     }

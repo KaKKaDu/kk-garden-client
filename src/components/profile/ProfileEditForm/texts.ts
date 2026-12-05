@@ -1,3 +1,5 @@
+import type { StaticTexts } from '@/types/static-texts.types';
+
 export const profileEditFormTexts = {
   loading: 'Loading profile...',
   displayName: 'Name',
@@ -21,4 +23,4 @@ export const profileEditFormTexts = {
   avatarPartialError: 'Your profile details were saved, but the image could not be updated.',
   saved: 'Profile updated.',
   profileError: 'Could not load your profile.',
-} as const;
+} as const satisfies StaticTexts;

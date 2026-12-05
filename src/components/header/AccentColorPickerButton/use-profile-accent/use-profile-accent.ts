@@ -8,12 +8,9 @@ import { getLoggerService } from '@/services/logger/logger.container';
 import { getProfileService } from '@/services/profile/profile.container';
 import { getThemeService } from '@/services/theme/theme.container';
 import type { ProfileUpdateResult } from '@/services/profile/profile.types';
+import type { FeedbackMessage } from '@/types/feedback-message.types';
+import { getErrorMessage } from '@/utils/error-message.utils';
 import { profileAccentTexts as texts } from './texts';
-
-type ProfileAccentFeedback = {
-  kind: 'error' | 'success';
-  message: string;
-};
 
 type AccentPreview = {
   baseHex: string;
@@ -22,7 +19,7 @@ type AccentPreview = {
 
 type UseProfileAccentResult = {
   accentHex: string;
-  feedback: ProfileAccentFeedback | null;
+  feedback: FeedbackMessage | null;
   hasChanges: boolean;
   hasCustomAccent: boolean;
   isConfigured: boolean;
@@ -32,9 +29,6 @@ type UseProfileAccentResult = {
   resetAccent: () => Promise<boolean>;
   saveAccent: () => Promise<boolean>;
 };
-
-const getErrorMessage = (error: unknown, fallbackMessage: string): string =>
-  error instanceof Error ? error.message : fallbackMessage;
 
 export const useProfileAccent = (): UseProfileAccentResult => {
   const profile = useProfileStore((state) => state.profile);
@@ -60,7 +54,7 @@ export const useProfileAccent = (): UseProfileAccentResult => {
     (): boolean => accentHex.toLowerCase() !== currentAccentHex.toLowerCase(),
     [accentHex, currentAccentHex],
   );
-  const [feedback, setFeedback] = useState<ProfileAccentFeedback | null>(null);
+  const [feedback, setFeedback] = useState<FeedbackMessage | null>(null);
   const [isSaving, setIsSaving] = useState<boolean>(false);
 
   const previewAccent = useCallback(

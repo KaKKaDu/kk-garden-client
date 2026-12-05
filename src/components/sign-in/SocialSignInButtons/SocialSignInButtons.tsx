@@ -7,7 +7,7 @@ import { authRoutePaths } from '@/features/auth/constants/auth-route.constants';
 import { useAuth } from '@/features/auth/hooks/use-auth';
 import type { SocialAuthProvider } from '@/services/auth/auth.types';
 import { getAuthOperationErrorMessage } from '@/features/auth/utils/auth-result.utils';
-import type { SignInFeedbackMessage } from '@/features/auth/types/sign-in.types';
+import type { FeedbackMessage } from '@/types/feedback-message.types';
 import { SignInFeedback } from '../SignInFeedback/SignInFeedback';
 import { socialSignInTexts as texts } from './texts';
 import { GitHubIcon } from './GitHubIcon/GitHubIcon';
@@ -17,7 +17,7 @@ import { socialSignInButtonsClassNames as classNames } from './social-sign-in-bu
 export const SocialSignInButtons = (): ReactNode => {
   const { signInWithSocial } = useAuth();
   const [pendingProvider, setPendingProvider] = useState<SocialAuthProvider | null>(null);
-  const [feedback, setFeedback] = useState<SignInFeedbackMessage | null>(null);
+  const [feedback, setFeedback] = useState<FeedbackMessage | null>(null);
   const isSubmitting: boolean = useMemo((): boolean => pendingProvider !== null, [pendingProvider]);
   const googleButtonLabel: string = useMemo(
     (): string =>

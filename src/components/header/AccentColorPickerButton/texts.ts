@@ -1,3 +1,5 @@
+import type { StaticTexts } from '@/types/static-texts.types';
+
 export const accentColorPickerButtonTexts = {
   openPicker: 'Choose profile accent colour',
   profileRequired: 'Set up your profile to choose an accent colour',
@@ -11,4 +13,4 @@ export const accentColorPickerButtonTexts = {
   cancel: 'Cancel',
   save: 'Save',
   saving: 'Saving...',
-} as const;
+} as const satisfies StaticTexts;

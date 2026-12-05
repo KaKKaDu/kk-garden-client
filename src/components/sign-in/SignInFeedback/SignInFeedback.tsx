@@ -1,9 +1,9 @@
 import { useMemo, type ReactNode } from 'react';
-import type { SignInFeedbackMessage } from '@/features/auth/types/sign-in.types';
+import type { FeedbackMessage } from '@/types/feedback-message.types';
 import { getSignInFeedbackClassName } from './sign-in-feedback.styles';
 
 type SignInFeedbackProps = {
-  feedback: SignInFeedbackMessage | null;
+  feedback: FeedbackMessage | null;
 };
 
 export const SignInFeedback = ({ feedback }: SignInFeedbackProps): ReactNode => {

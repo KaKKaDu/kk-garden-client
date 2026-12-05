@@ -9,17 +9,14 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useProfileStore } from '@/features/profile/store/profile.store';
 import { getLoggerService } from '@/services/logger/logger.container';
 import { getProfileService } from '@/services/profile/profile.container';
+import type { ProfileEditValues } from '@/features/profile/schemas/profile-edit.schema';
 import type { ProfileResult } from '@/services/profile/profile.types';
-import type { ProfileEditValues } from '../../schemas/profile-edit.schema';
-import { profileEditFormTexts as texts } from './texts';
-
-type Feedback = {
-  kind: 'error' | 'success';
-  message: string;
-};
+import type { FeedbackMessage } from '@/types/feedback-message.types';
+import { getErrorMessage } from '@/utils/error-message.utils';
+import { profileEditFormTexts as texts } from '../texts';
 
 type UseEditProfileResult = {
-  feedback: Feedback | null;
+  feedback: FeedbackMessage | null;
   hasLoadedProfile: boolean;
   isSubmitting: boolean;
   profileLoadError: string | null;
@@ -44,9 +41,6 @@ const getResultData = <Data extends object>(
   return result.data;
 };
 
-const getErrorMessage = (error: unknown, fallbackMessage: string): string =>
-  error instanceof Error ? error.message : fallbackMessage;
-
 export const useEditProfile = (): UseEditProfileResult => {
   const profile = useProfileStore((state) => state.profile);
   const setProfile = useProfileStore((state) => state.setProfile);
@@ -54,7 +48,7 @@ export const useEditProfile = (): UseEditProfileResult => {
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
-  const [feedback, setFeedback] = useState<Feedback | null>(null);
+  const [feedback, setFeedback] = useState<FeedbackMessage | null>(null);
   const [profileLoadError, setProfileLoadError] = useState<string | null>(null);
 
   useEffect(() => {
