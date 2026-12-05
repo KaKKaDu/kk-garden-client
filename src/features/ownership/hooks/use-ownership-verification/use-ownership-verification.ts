@@ -31,7 +31,7 @@ export const useOwnershipVerification = (): UseOwnershipVerificationResult => {
         throw new Error(texts.accountUnavailable);
       }
 
-      const result: OwnershipCheckResult = await getOwnershipCheckService().checkOwnership(userId);
+      const result: OwnershipCheckResult = await getOwnershipCheckService().checkOwnership();
 
       if (!result.success) {
         throw result.errors[0] ?? new Error(texts.requestError);

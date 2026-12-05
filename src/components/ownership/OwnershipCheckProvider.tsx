@@ -37,7 +37,7 @@ export const OwnershipCheckProvider = ({ children }: OwnershipCheckProviderProps
 
     const checkOwnership = async (): Promise<void> => {
       try {
-        const result = await getOwnershipCheckService().checkOwnership(userId);
+        const result = await getOwnershipCheckService().checkOwnership();
 
         if (!result.success) {
           throw result.errors[0] ?? new Error(defaultCheckError);
