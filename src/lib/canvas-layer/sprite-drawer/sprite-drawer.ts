@@ -1,4 +1,4 @@
-import type { GridDrawer } from '@/lib/canvas-layer/grid-drawer/grid-drawer';
+import { AnimatedSprite } from '@kk-garden/shared/sets';
 import type {
   Cell,
   Coordinates,
@@ -6,7 +6,7 @@ import type {
   SpriteData,
   SpritesheetElement,
 } from '@kk-garden/shared/types';
-import { AnimatedSprite } from '@kk-garden/shared/sets';
+import type { GridDrawer } from '@/lib/canvas-layer/grid-drawer/grid-drawer';
 
 type ActiveSpriteState = {
   frames: GridDrawerElement[];
@@ -27,8 +27,20 @@ export class SpriteDrawer {
     SpriteManager
   >([]);
 
-  constructor(gridDrawer: GridDrawer) {
+  public constructor(gridDrawer: GridDrawer) {
     this.drawer = gridDrawer;
+  }
+
+  public drawSprites(data: SpriteData[]): void {
+    data.forEach((spriteData: SpriteData) => {
+      const { sprite, cell, coordinates } = spriteData;
+      const manager: SpriteManager = this.createSprite(sprite, cell, coordinates);
+      manager.draw();
+    });
+  }
+
+  public clear(): void {
+    Array.from(this.spriteMap.values()).forEach((manager: SpriteManager) => manager.clear());
   }
 
   private createSprite(
@@ -78,17 +90,5 @@ export class SpriteDrawer {
       },
     };
     return manager;
-  }
-
-  drawSprites(data: SpriteData[]): void {
-    data.forEach((spriteData: SpriteData) => {
-      const { sprite, cell, coordinates } = spriteData;
-      const manager: SpriteManager = this.createSprite(sprite, cell, coordinates);
-      manager.draw();
-    });
-  }
-
-  clear(): void {
-    Array.from(this.spriteMap.values()).forEach((manager: SpriteManager) => manager.clear());
   }
 }

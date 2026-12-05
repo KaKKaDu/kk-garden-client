@@ -1,13 +1,13 @@
 'use client';
 
-import type { ReactNode } from 'react';
-import { useEffect, useRef, useState } from 'react';
-import type { GardenDrawDataDto, GardenGridConstantsDto } from '@kk-garden/shared/types';
 import { GridConstants } from '@kk-garden/shared/constants';
 import { gardenDrawDataTransformer } from '@kk-garden/shared/transformers';
+import type { GardenDrawDataDto, GardenGridConstantsDto } from '@kk-garden/shared/types';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { GardenPlugin } from '@/lib/canvas-layer/garden-plugin/garden-plugin';
 import { cn } from '@/utils/class-names.utils';
 import { gardenVisualisationClassNames as classNames } from './garden-visualisation.styles';
+import { gardenVisualisationTexts as texts } from './texts';
 
 export type GardenVisualisationProps = {
   ariaLabel?: string;
@@ -18,7 +18,7 @@ export type GardenVisualisationProps = {
 };
 
 export const GardenVisualisation = ({
-  ariaLabel = 'Garden visualisation',
+  ariaLabel = texts.label,
   className,
   constants,
   data,
@@ -91,7 +91,7 @@ export const GardenVisualisation = ({
     >
       {hasRenderError && (
         <p className={classNames.error} role="alert">
-          This garden visualisation could not be displayed.
+          {texts.renderError}
         </p>
       )}
     </div>

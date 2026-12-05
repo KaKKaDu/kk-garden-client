@@ -1,9 +1,9 @@
-import { gardenPluginCanvasStyles } from '@/lib/canvas-layer/garden-plugin/styles/canvas-styles';
-import { CanvasContext } from '@/lib/canvas-layer/context/canvas-context';
-import { GridDrawer } from '@/lib/canvas-layer/grid-drawer/grid-drawer';
-import { SpriteDrawer } from '@/lib/canvas-layer/sprite-drawer/sprite-drawer';
 import type { GridConstants } from '@kk-garden/shared/constants';
 import type { GardenDrawData, Nullable } from '@kk-garden/shared/types';
+import { CanvasContext } from '@/lib/canvas-layer/context/canvas-context';
+import { gardenPluginCanvasStyles } from '@/lib/canvas-layer/garden-plugin/styles/canvas-styles';
+import { GridDrawer } from '@/lib/canvas-layer/grid-drawer/grid-drawer';
+import { SpriteDrawer } from '@/lib/canvas-layer/sprite-drawer/sprite-drawer';
 
 type GardenCanvasContexts = {
   tile: CanvasContext;
@@ -15,7 +15,6 @@ export class GardenPlugin {
   private readonly gridConstants: GridConstants;
   private readonly largeGridConstants: GridConstants;
   private readonly size: number;
-  private readonly seeds: number[] = [];
   private ctxs: Map<number, Partial<GardenCanvasContexts>> = new Map<
     number,
     Partial<GardenCanvasContexts>
@@ -24,7 +23,11 @@ export class GardenPlugin {
   private styles: Map<number, HTMLStyleElement> = new Map<number, HTMLStyleElement>();
   private terminates: Map<number, () => void> = new Map<number, () => void>();
 
-  constructor(size: number, gridConstants: GridConstants, largeGridConstants: GridConstants) {
+  public constructor(
+    size: number,
+    gridConstants: GridConstants,
+    largeGridConstants: GridConstants,
+  ) {
     this.gridConstants = gridConstants;
     this.largeGridConstants = largeGridConstants;
     this.size = size;
@@ -73,24 +76,11 @@ export class GardenPlugin {
     this.ctxs.set(seed, { tile: tileCtx, object: objectCtx, smallObject: smallObjectCtx });
     this.containers.set(seed, canvasContainer);
     this.styles.set(seed, style);
-    this.seeds.push(seed);
 
     container.appendChild(canvasContainer);
 
     return seed;
   }
-
-  private validateCtxs = (seed: number): Nullable<GardenCanvasContexts> => {
-    const ctxs: Nullable<Partial<GardenCanvasContexts>> = this.ctxs.get(seed);
-    if (!ctxs) {
-      return null;
-    }
-    const { tile, object, smallObject } = ctxs;
-    if (!tile || !object || !smallObject) {
-      return null;
-    }
-    return { tile, object, smallObject };
-  };
 
   public async draw(seed: number, data: GardenDrawData): Promise<void> {
     const ctxs: Nullable<GardenCanvasContexts> = this.validateCtxs(seed);
@@ -136,4 +126,16 @@ export class GardenPlugin {
       terminate();
     }
   }
+
+  private validateCtxs = (seed: number): Nullable<GardenCanvasContexts> => {
+    const ctxs: Nullable<Partial<GardenCanvasContexts>> = this.ctxs.get(seed);
+    if (!ctxs) {
+      return null;
+    }
+    const { tile, object, smallObject } = ctxs;
+    if (!tile || !object || !smallObject) {
+      return null;
+    }
+    return { tile, object, smallObject };
+  };
 }

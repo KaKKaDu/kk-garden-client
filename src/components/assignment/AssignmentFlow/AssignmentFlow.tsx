@@ -6,7 +6,7 @@ import { Check, ChevronLeft, ChevronRight, Plus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import { GardenVisualisation } from '@/components/visualisation/GardenVisualisation';
+import { GardenVisualisation } from '@/components/visualisation/GardenVisualisation/GardenVisualisation';
 import { useAssignmentFlow } from '@/features/assignment/hooks/use-assignment-flow';
 import { assignmentFlowClassNames as classNames } from './assignment-flow.styles';
 import { assignmentFlowTexts as texts } from './texts';

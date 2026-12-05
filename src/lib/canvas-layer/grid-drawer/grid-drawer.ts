@@ -1,7 +1,7 @@
+import { getSpritesheetAsset } from '@kk-garden/shared/assets';
+import { GridConstants } from '@kk-garden/shared/constants';
 import type { GridDrawerElement, Nullable, SpritesheetPath } from '@kk-garden/shared/types';
 import type { CanvasContext } from '@/lib/canvas-layer/context/canvas-context';
-import { GridConstants } from '@kk-garden/shared/constants';
-import { getSpritesheetAsset } from '@kk-garden/shared/assets';
 
 type ElementLayerMapTuple = [number, GridDrawerElement[]];
 
@@ -10,26 +10,10 @@ export class GridDrawer {
   private images = new Map<SpritesheetPath, HTMLImageElement>();
   private readonly consts: GridConstants;
 
-  constructor(context: CanvasContext, constants: GridConstants) {
+  public constructor(context: CanvasContext, constants: GridConstants) {
     this.ctx = context;
     this.consts = constants;
   }
-
-  private getImage = async (path: SpritesheetPath): Promise<HTMLImageElement> => {
-    const retrieveImage: Nullable<HTMLImageElement> = this.images.get(path);
-    if (retrieveImage) {
-      return retrieveImage;
-    } else {
-      return new Promise((resolve) => {
-        const img = new Image();
-        img.src = getSpritesheetAsset(path);
-        img.onload = () => {
-          this.images.set(path, img);
-          return resolve(img);
-        };
-      });
-    }
-  };
 
   public async drawElement(element: GridDrawerElement, erase: boolean = false): Promise<void> {
     const img: HTMLImageElement = await this.getImage(element.spritesheetPath);
@@ -80,4 +64,20 @@ export class GridDrawer {
       await Promise.all(layerElements.map((el) => this.drawElement(el)));
     }
   }
+
+  private getImage = async (path: SpritesheetPath): Promise<HTMLImageElement> => {
+    const retrieveImage: Nullable<HTMLImageElement> = this.images.get(path);
+    if (retrieveImage) {
+      return retrieveImage;
+    } else {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.src = getSpritesheetAsset(path);
+        img.onload = () => {
+          this.images.set(path, img);
+          return resolve(img);
+        };
+      });
+    }
+  };
 }

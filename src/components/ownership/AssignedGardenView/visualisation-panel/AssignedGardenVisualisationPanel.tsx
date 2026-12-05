@@ -7,7 +7,7 @@ import { Expand, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import { GardenVisualisation } from '@/components/visualisation/GardenVisualisation';
+import { GardenVisualisation } from '@/components/visualisation/GardenVisualisation/GardenVisualisation';
 import { assignedGardenVisualisationPanelClassNames as classNames } from './assigned-garden-visualisation-panel.styles';
 import { assignedGardenVisualisationPanelTexts as texts } from './texts';
 
