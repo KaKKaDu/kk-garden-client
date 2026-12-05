@@ -1,8 +1,9 @@
 import { create } from 'zustand';
+import type { OwnershipStatus } from '@/features/ownership/constants/ownership-status.constants';
 import type { OwnershipCheckData } from '@/services/ownership-check/ownership-check.types';
 
 type OwnershipStore = {
-  status: 'idle' | 'loading' | 'assigned' | 'not-assigned' | 'error';
+  status: OwnershipStatus;
   userId: string | null;
   check: OwnershipCheckData | null;
   error: string | null;

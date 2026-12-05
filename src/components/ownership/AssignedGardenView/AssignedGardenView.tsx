@@ -1,15 +1,14 @@
 'use client';
 
-import type { ReactNode } from 'react';
-import { useCallback, useMemo } from 'react';
+import { useCallback, useMemo, type ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
-import { useOwnedGarden } from '@/features/ownership/hooks/use-owned-garden';
-import { AssignedGardenCertificateHeader } from './certificate-header/AssignedGardenCertificateHeader';
-import { assignedGardenCertificateHeaderTexts as certificateTexts } from './certificate-header/texts';
-import { AssignedGardenVisualisationPanel } from './visualisation-panel/AssignedGardenVisualisationPanel';
+import { AssignedGardenCertificateHeader } from '../AssignedGardenCertificateHeader/AssignedGardenCertificateHeader';
+import { assignedGardenCertificateHeaderTexts as certificateTexts } from '../AssignedGardenCertificateHeader/texts';
+import { AssignedGardenVisualisationPanel } from '../AssignedGardenVisualisationPanel/AssignedGardenVisualisationPanel';
 import { assignedGardenViewClassNames as classNames } from './assigned-garden-view.styles';
 import { assignedGardenViewTexts as texts } from './texts';
+import { useOwnedGarden } from './use-owned-garden/use-owned-garden';
 
 export const AssignedGardenView = (): ReactNode => {
   const { constants, error, isLoading, garden, retry } = useOwnedGarden();

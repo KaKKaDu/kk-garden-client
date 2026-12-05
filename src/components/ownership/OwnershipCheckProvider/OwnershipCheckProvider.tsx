@@ -1,18 +1,18 @@
 'use client';
 
 import { handleError } from '@kk-garden/shared/errors';
-import type { ReactNode } from 'react';
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, type ReactNode } from 'react';
 import { useAuth } from '@/features/auth/hooks/use-auth';
 import { useOwnershipStore } from '@/features/ownership/store/ownership.store';
 import { getLoggerService } from '@/services/logger/logger.container';
 import { getOwnershipCheckService } from '@/services/ownership-check/ownership-check.container';
+import { getErrorMessage } from '@/utils/error-message.utils';
+import { getResultData } from '@/utils/result-data.utils';
+import { ownershipCheckProviderTexts as texts } from './texts';
 
 type OwnershipCheckProviderProps = {
   children: ReactNode;
 };
-
-const defaultCheckError = 'Could not check account ownership.';
 
 export const OwnershipCheckProvider = ({ children }: OwnershipCheckProviderProps): ReactNode => {
   const { isAuthenticated, isPending, user } = useAuth();
@@ -38,22 +38,15 @@ export const OwnershipCheckProvider = ({ children }: OwnershipCheckProviderProps
     const checkOwnership = async (): Promise<void> => {
       try {
         const result = await getOwnershipCheckService().checkOwnership();
-
-        if (!result.success) {
-          throw result.errors[0] ?? new Error(defaultCheckError);
-        }
-
-        if (result.data === undefined) {
-          throw new Error(defaultCheckError);
-        }
+        const check = getResultData(result, texts.checkError);
 
         if (active) {
-          setCheck(userId, result.data.data);
+          setCheck(userId, check.data);
         }
       } catch (error: unknown) {
         if (active) {
           getLoggerService().report('ownership.check', handleError(error));
-          setError(userId, error instanceof Error ? error.message : defaultCheckError);
+          setError(userId, getErrorMessage(error, texts.checkError));
         }
       }
     };

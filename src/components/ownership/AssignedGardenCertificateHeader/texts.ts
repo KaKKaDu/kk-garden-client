@@ -5,4 +5,4 @@ export const assignedGardenCertificateHeaderTexts = {
   belongsTo: 'This garden belongs to',
   defaultProfileName: 'your profile',
   profileCode: 'Profile code',
-} satisfies StaticTexts;
+} as const satisfies StaticTexts;

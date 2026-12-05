@@ -4,4 +4,4 @@ export const assignedGardenViewTexts = {
   loading: 'Loading your garden...',
   retry: 'Try again',
   visualisationLabel: 'Your assigned garden',
-} satisfies StaticTexts;
+} as const satisfies StaticTexts;

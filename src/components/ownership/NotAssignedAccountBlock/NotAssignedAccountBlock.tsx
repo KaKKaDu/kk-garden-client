@@ -1,14 +1,13 @@
 'use client';
 
-import Link from 'next/link';
-import type { ReactNode } from 'react';
-import { useMemo } from 'react';
 import { ArrowRight } from 'lucide-react';
+import Link from 'next/link';
+import { useMemo, type ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
-import { usePayment } from '@/features/payment/hooks/use-payment/use-payment';
-import { paymentRoutePaths } from '@/features/payment/constants/payment-route.constants';
 import { ownershipRoutePaths } from '@/features/ownership/constants/ownership-route.constants';
+import { paymentRoutePaths } from '@/features/payment/constants/payment-route.constants';
+import { usePayment } from '@/features/payment/hooks/use-payment/use-payment';
 import { ownershipAccountBlockClassNames as classNames } from '../ownership-account-block.styles';
 import { notAssignedAccountBlockTexts as texts } from './texts';
 

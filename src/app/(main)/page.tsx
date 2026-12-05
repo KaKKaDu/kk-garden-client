@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import { AssignedAccountOnly } from '@/components/ownership/AssignedAccountOnly';
+import { OwnershipStatusOnly } from '@/components/ownership/OwnershipStatusOnly/OwnershipStatusOnly';
 import { AssignedGardenView } from '@/components/ownership/AssignedGardenView/AssignedGardenView';
-import { NotAssignedAccountOnly } from '@/components/ownership/NotAssignedAccountOnly';
 import { NotAssignedAccountBlock } from '@/components/ownership/NotAssignedAccountBlock/NotAssignedAccountBlock';
 import { RequestTimeMarker } from '@/components/metadata/RequestTimeMarker/RequestTimeMarker';
 import { getMetadataService } from '@/services/metadata/metadata.container';
@@ -16,12 +15,12 @@ export default function Home(): ReactNode {
   return (
     <>
       <main className={mainPageClassNames.main}>
-        <NotAssignedAccountOnly>
+        <OwnershipStatusOnly status="not-assigned">
           <NotAssignedAccountBlock />
-        </NotAssignedAccountOnly>
-        <AssignedAccountOnly>
+        </OwnershipStatusOnly>
+        <OwnershipStatusOnly status="assigned">
           <AssignedGardenView />
-        </AssignedAccountOnly>
+        </OwnershipStatusOnly>
       </main>
       <RequestTimeMarker />
     </>

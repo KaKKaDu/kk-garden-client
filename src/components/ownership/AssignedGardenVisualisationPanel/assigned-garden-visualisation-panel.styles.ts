@@ -38,4 +38,5 @@ export const assignedGardenVisualisationPanelClassNames = {
     'absolute inset-3 z-10 grid place-items-center rounded-2xl bg-accent/80 backdrop-blur-sm sm:inset-6',
   ),
   expandedLoadingSpinner: cn('size-6 text-primary'),
+  srOnly: cn('sr-only'),
 } as const;

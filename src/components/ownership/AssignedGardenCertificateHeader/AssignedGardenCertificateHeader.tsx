@@ -1,9 +1,8 @@
 'use client';
 
-import type { ReactNode, FocusEvent } from 'react';
-import { useCallback, useMemo, useState } from 'react';
 import type { GardenProfileResponse } from '@kk-garden/shared/schemas';
 import { UserRound } from 'lucide-react';
+import { useCallback, useMemo, useState, type FocusEvent, type ReactNode } from 'react';
 import { ProjectStyleMenuIcon } from '@/components/header/ProjectStyleMenuIcon/ProjectStyleMenuIcon';
 import { useProfileStore } from '@/features/profile/store/profile.store';
 import {

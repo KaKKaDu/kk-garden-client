@@ -1,9 +1,8 @@
 'use client';
 
 import type { GardenDrawDataDto, GardenGridConstantsDto } from '@kk-garden/shared/types';
-import type { ReactNode } from 'react';
-import { useCallback, useEffect, useRef, useState } from 'react';
 import { Expand, X } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
@@ -97,7 +96,7 @@ export const AssignedGardenVisualisationPanel = ({
           ref={dialogRef}
         >
           <div className={classNames.expandedDialogContent}>
-            <h2 className="sr-only" id="expanded-garden-visualisation-title">
+            <h2 className={classNames.srOnly} id="expanded-garden-visualisation-title">
               {texts.expandedVisualisationTitle}
             </h2>
             <Button
@@ -122,7 +121,7 @@ export const AssignedGardenVisualisationPanel = ({
               {isZoomLoading ? (
                 <div aria-live="polite" className={classNames.expandedLoading} role="status">
                   <Spinner aria-hidden="true" className={classNames.expandedLoadingSpinner} />
-                  <span className="sr-only">{texts.loadingExpandedVisualisation}</span>
+                  <span className={classNames.srOnly}>{texts.loadingExpandedVisualisation}</span>
                 </div>
               ) : null}
             </div>

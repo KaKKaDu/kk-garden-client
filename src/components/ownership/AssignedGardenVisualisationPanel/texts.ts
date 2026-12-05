@@ -5,4 +5,4 @@ export const assignedGardenVisualisationPanelTexts = {
   expandedVisualisationTitle: 'Your garden, expanded',
   closeExpandedVisualisation: 'Close full-screen garden view',
   loadingExpandedVisualisation: 'Preparing your garden...',
-} satisfies StaticTexts;
+} as const satisfies StaticTexts;

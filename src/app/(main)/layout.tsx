@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { AuthOnly } from '@/components/auth/AuthOnly/AuthOnly';
 import { Header } from '@/components/header/Header';
-import { OwnershipCheckProvider } from '@/components/ownership/OwnershipCheckProvider';
+import { OwnershipCheckProvider } from '@/components/ownership/OwnershipCheckProvider/OwnershipCheckProvider';
 import { mainLayoutClassNames } from './main-layout.styles';
 
 type MainLayoutProps = {
