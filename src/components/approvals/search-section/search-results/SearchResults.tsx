@@ -6,7 +6,7 @@ import type { ReactNode } from 'react';
 import { useMemo } from 'react';
 import { Spinner } from '@/components/ui/spinner';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import { UserPreviewCard } from '@/components/UserPreviewCard/UserPreviewCard';
+import { UserPreviewCard } from '@/components/user-preview-card/UserPreviewCard/UserPreviewCard';
 import type { SearchRequestFeedback } from '../search-section.types';
 import { searchResultsClassNames as classNames } from './search-results.styles';
 import { searchResultsTexts as texts } from './texts';

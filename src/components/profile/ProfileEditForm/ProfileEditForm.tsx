@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, type ChangeEvent, type ReactNo
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Check, CheckCircle2, Copy, Pencil, UserRound } from 'lucide-react';
 import { useForm } from 'react-hook-form';
-import { TextInput } from '@/components/TextInput/TextInput';
+import { TextInput } from '@/components/text-input/TextInput/TextInput';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import { Textarea } from '@/components/ui/textarea';

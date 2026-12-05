@@ -5,12 +5,12 @@ chapter: implementation
 order: 440
 files:
   - src/components/ui/
-  - src/components/BrandMark/
+  - src/components/brand-mark/
   - src/components/header/ProjectStyleMenuIcon/
   - src/components/navigation/GoHomeButton/
-  - src/components/PixelRibbon/
-  - src/components/TextInput/
-  - src/components/UserPreviewCard/
+  - src/components/pixel-ribbon/
+  - src/components/text-input/
+  - src/components/user-preview-card/
   - src/features/pixel-icons/
   - src/services/pixel-icon/
 related:
