@@ -11,13 +11,13 @@ import { GoHomeButton } from '@/components/navigation/GoHomeButton/GoHomeButton'
 import { AssignedGardenCertificateHeader } from '@/components/ownership/AssignedGardenCertificateHeader/AssignedGardenCertificateHeader';
 import { assignedGardenCertificateHeaderTexts as certificateTexts } from '@/components/ownership/AssignedGardenCertificateHeader/texts';
 import { AssignedGardenVisualisationPanel } from '@/components/ownership/AssignedGardenVisualisationPanel/AssignedGardenVisualisationPanel';
-import { useSharedGarden } from '@/features/ownership/hooks/use-shared-garden';
 import { authRoutePaths } from '@/features/auth/constants/auth-route.constants';
 import { useProfileStore } from '@/features/profile/store/profile.store';
 import { getLoggerService } from '@/services/logger/logger.container';
 import { getThemeService } from '@/services/theme/theme.container';
 import { sharedGardenAccessClassNames as classNames } from './shared-garden-access.styles';
 import { sharedGardenAccessTexts as texts } from './texts';
+import { useSharedGarden } from './use-shared-garden/use-shared-garden';
 
 type SharedGardenAccessProps = {
   grantId: string;

@@ -1,12 +1,12 @@
 'use client';
 
 import type { GardenViewResponse } from '@kk-garden/shared/schemas';
-import { handleError } from '@kk-garden/shared/errors';
+import { handleError, type AppError } from '@kk-garden/shared/errors';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { getLoggerService } from '@/services/logger/logger.container';
 import { getGardenSharingService } from '@/services/garden-sharing/garden-sharing.container';
-
-type SharedGardenViewStatus = 'loading' | 'denied' | 'error' | 'success';
+import type { SharedGardenViewStatus } from './shared-garden.constants';
+import { sharedGardenHookTexts as texts } from './texts';
 
 export type SharedGardenViewState<Status extends SharedGardenViewStatus = SharedGardenViewStatus> =
   Status extends 'success'
@@ -18,7 +18,8 @@ export type UseSharedGardenResult = {
   retry: () => Promise<void>;
 };
 
-const loadErrorMessage: string = 'Could not load this shared garden. Please try again.';
+const isAccessDenied = (errors: AppError[]): boolean =>
+  errors[0]?.status === 400 || errors[0]?.status === 404;
 
 export const useSharedGarden = (grantId: string): UseSharedGardenResult => {
   const sourceKey: string = useMemo((): string => grantId, [grantId]);
@@ -40,7 +41,7 @@ export const useSharedGarden = (grantId: string): UseSharedGardenResult => {
         }
 
         if (!result.success) {
-          if (result.errors[0]?.status === 400 || result.errors[0]?.status === 404) {
+          if (isAccessDenied(result.errors)) {
             setState({ sourceKey, requestId, status: 'denied' });
             return;
           }
@@ -51,7 +52,7 @@ export const useSharedGarden = (grantId: string): UseSharedGardenResult => {
         }
 
         if (result.data === undefined) {
-          throw new Error(loadErrorMessage);
+          throw new Error(texts.loadError);
         }
 
         setState({ sourceKey, requestId, status: 'success', garden: result.data });
@@ -61,7 +62,7 @@ export const useSharedGarden = (grantId: string): UseSharedGardenResult => {
           return;
         }
 
-        if (failure.errors[0]?.status === 400 || failure.errors[0]?.status === 404) {
+        if (isAccessDenied(failure.errors)) {
           setState({ sourceKey, requestId, status: 'denied' });
           return;
         }

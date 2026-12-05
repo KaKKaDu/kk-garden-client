@@ -10,4 +10,4 @@ export const sharedGardenAccessTexts = {
   retry: 'Try again',
   returnToMain: 'Return to the main site',
   visualisationLabel: 'Shared garden visualisation',
-} satisfies StaticTexts;
+} as const satisfies StaticTexts;
