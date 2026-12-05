@@ -6,7 +6,7 @@ import { useMemo } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
-import { usePayment } from '@/features/payment/hooks/use-payment';
+import { usePayment } from '@/features/payment/hooks/use-payment/use-payment';
 import { paymentRoutePaths } from '@/features/payment/constants/payment-route.constants';
 import { ownershipRoutePaths } from '@/features/ownership/constants/ownership-route.constants';
 import { ownershipAccountBlockClassNames as classNames } from '../ownership-account-block.styles';

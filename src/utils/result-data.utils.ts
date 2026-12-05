@@ -1,6 +1,6 @@
 import type { SuccessDataAny } from '@kk-garden/shared/errors';
 
-export const getPaymentResultData = <Data extends object>(
+export const getResultData = <Data extends object>(
   result: SuccessDataAny<Data>,
   fallbackMessage: string,
 ): Data => {
@@ -14,6 +14,3 @@ export const getPaymentResultData = <Data extends object>(
 
   return result.data;
 };
-
-export const getPaymentErrorMessage = (error: unknown, fallbackMessage: string): string =>
-  error instanceof Error ? error.message : fallbackMessage;

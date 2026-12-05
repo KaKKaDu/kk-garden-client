@@ -1,6 +1,6 @@
 'use client';
 
-import { handleError, type SuccessDataAny } from '@kk-garden/shared/errors';
+import { handleError } from '@kk-garden/shared/errors';
 import {
   ProfileAvatarUploadRequestSchema,
   type ProfileOwnerResponse,
@@ -13,6 +13,7 @@ import type { ProfileEditValues } from '@/features/profile/schemas/profile-edit.
 import type { ProfileResult } from '@/services/profile/profile.types';
 import type { FeedbackMessage } from '@/types/feedback-message.types';
 import { getErrorMessage } from '@/utils/error-message.utils';
+import { getResultData } from '@/utils/result-data.utils';
 import { profileEditFormTexts as texts } from '../texts';
 
 type UseEditProfileResult = {
@@ -24,21 +25,6 @@ type UseEditProfileResult = {
   previewUrl: string | null;
   saveProfile: (values: ProfileEditValues) => Promise<void>;
   selectAvatarFile: (file: File | null) => void;
-};
-
-const getResultData = <Data extends object>(
-  result: SuccessDataAny<Data>,
-  fallbackMessage: string,
-): Data => {
-  if (!result.success) {
-    throw result.errors[0] ?? new Error(fallbackMessage);
-  }
-
-  if (result.data === undefined) {
-    throw new Error(fallbackMessage);
-  }
-
-  return result.data;
 };
 
 export const useEditProfile = (): UseEditProfileResult => {

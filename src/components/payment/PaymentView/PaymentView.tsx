@@ -1,13 +1,11 @@
 'use client';
 
-import type { ReactNode } from 'react';
-import type { FormEvent } from 'react';
-import { useCallback, useMemo } from 'react';
+import { useCallback, useMemo, type FormEvent, type ReactNode } from 'react';
 import { Gift } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import { GoHomeButton } from '@/components/navigation/GoHomeButton/GoHomeButton';
-import { usePayment } from '@/features/payment/hooks/use-payment';
+import { usePayment } from '@/features/payment/hooks/use-payment/use-payment';
 import { paymentViewClassNames as classNames } from './payment-view.styles';
 import { paymentViewTexts as texts } from './texts';
 
@@ -77,7 +75,7 @@ export const PaymentView = (): ReactNode => {
   return (
     <main className={classNames.main}>
       <section className={classNames.section}>
-        <p className={classNames.eyebrow}>Garden access</p>
+        <p className={classNames.eyebrow}>{texts.eyebrow}</p>
         <h1 className={classNames.title}>{texts.title}</h1>
         <p className={classNames.description}>{texts.description}</p>
 

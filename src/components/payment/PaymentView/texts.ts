@@ -1,6 +1,7 @@
 import type { StaticTexts } from '@/types/static-texts.types';
 
 export const paymentViewTexts = {
+  eyebrow: 'Garden access',
   title: 'Payment',
   description: 'A one-time payment is required before garden ownership can be assigned.',
   loading: 'Checking payment status...',
@@ -20,4 +21,4 @@ export const paymentViewTexts = {
   giftDescription: 'This account has a paid gift entitlement. No payment is needed.',
   giftPayer: 'Gifted by',
   ownerPaid: 'Payment has already been completed for this account.',
-} satisfies StaticTexts;
+} as const satisfies StaticTexts;
