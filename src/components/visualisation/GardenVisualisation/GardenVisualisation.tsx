@@ -1,10 +1,12 @@
 'use client';
 
 import { GridConstants } from '@kk-garden/shared/constants';
+import { handleError } from '@kk-garden/shared/errors';
 import { gardenDrawDataTransformer } from '@kk-garden/shared/transformers';
 import type { GardenDrawDataDto, GardenGridConstantsDto } from '@kk-garden/shared/types';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { GardenPlugin } from '@/lib/canvas-layer/garden-plugin/garden-plugin';
+import { getLoggerService } from '@/services/logger/logger.container';
 import { cn } from '@/utils/class-names.utils';
 import { gardenVisualisationClassNames as classNames } from './garden-visualisation.styles';
 import { gardenVisualisationTexts as texts } from './texts';
@@ -40,7 +42,7 @@ export const GardenVisualisation = ({
     let seed: number | null = null;
 
     const reportError = (error: unknown): void => {
-      console.error('Failed to render garden visualisation.', error);
+      getLoggerService().report('visualisation.draw', handleError(error));
       if (!isDisposed) {
         setHasRenderError(true);
       }
@@ -68,7 +70,7 @@ export const GardenVisualisation = ({
       isDisposed = true;
       if (plugin !== null && seed !== null) {
         void plugin.terminate(seed).catch((error: unknown): void => {
-          console.error('Failed to clean up garden visualisation.', error);
+          getLoggerService().report('visualisation.terminate', handleError(error));
         });
       }
     };

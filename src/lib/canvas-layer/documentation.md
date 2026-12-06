@@ -32,8 +32,8 @@ server, and an optional size in pixels, 512 by default.
 3. When the component closes, or its data changes, the plugin removes its canvases and its `<style>` element and
    stops the animations. This works at any moment, also while the garden is still loading.
 
-If anything fails, the component logs the error and shows "This garden visualisation could not be displayed." in place
-of the picture. Otherwise the picture has the `img` role and a label, so screen readers can name it.
+If anything fails, the component reports the error through the logger service and shows "This garden visualisation
+could not be displayed." in place of the picture. Otherwise the picture has the `img` role and a label, so screen readers can name it.
 
 ### The layers
 

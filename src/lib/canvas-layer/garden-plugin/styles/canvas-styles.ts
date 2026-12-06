@@ -4,8 +4,6 @@ export const gardenPluginCanvasStyles = (size: number, seed: number): string => 
   width: 100%;
   max-width: ${size}px;
   aspect-ratio: 1/1;
-  // border: solid 12px rgba(235,235,235,0.6);
-  // border-radius: 16px;
   background: rgba(235,235,235,0.6);
   box-shadow: 0 0 20px rgba(0,0,0,0.2);
 }
