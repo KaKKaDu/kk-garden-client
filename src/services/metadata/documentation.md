@@ -65,6 +65,11 @@ the system for less motion, the circles stop moving and stay faint.
 5. `RequestTimeMarker` waits for `connection()` inside a `Suspense` boundary. With `cacheComponents` turned on, Next.js
    would otherwise try to render the page once at build time. The marker tells it that the page depends on the request,
    which the personalised metadata needs.
+6. `next.config.ts` sets `experimental.instantInsights.validationLevel` to `'manual-warning'`. The dev server's
+   instant navigation check then runs only for segments that export `instant`, and no segment does. That check lets
+   `connection()` finish, so it does not see the marker and reported every named title as "uncached data in
+   `generateMetadata()`". It only runs in development, so production pages are the same as before. The static shell
+   check still runs and still accepts the marker.
 
 ## Why it was done this way
 
