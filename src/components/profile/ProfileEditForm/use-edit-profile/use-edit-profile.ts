@@ -3,6 +3,7 @@
 import { handleError } from '@kk-garden/shared/errors';
 import {
   ProfileAvatarUploadRequestSchema,
+  type ProfileAvatarUploadRequest,
   type ProfileOwnerResponse,
 } from '@kk-garden/shared/schemas';
 import { useCallback, useEffect, useMemo, useState } from 'react';
@@ -85,15 +86,20 @@ export const useEditProfile = (): UseEditProfileResult => {
 
   const saveProfile = useCallback(
     async ({ displayName, bio }: ProfileEditValues): Promise<void> => {
-      if (
-        selectedFile !== null &&
-        !ProfileAvatarUploadRequestSchema.safeParse({
+      let avatarMetadata: ProfileAvatarUploadRequest | null = null;
+
+      if (selectedFile !== null) {
+        const avatarMetadataResult = ProfileAvatarUploadRequestSchema.safeParse({
           contentType: selectedFile.type,
           byteSize: selectedFile.size,
-        }).success
-      ) {
-        setFeedback({ kind: 'error', message: texts.avatarInvalid });
-        return;
+        });
+
+        if (!avatarMetadataResult.success) {
+          setFeedback({ kind: 'error', message: texts.avatarInvalid });
+          return;
+        }
+
+        avatarMetadata = avatarMetadataResult.data;
       }
 
       setIsSubmitting(true);
@@ -110,8 +116,8 @@ export const useEditProfile = (): UseEditProfileResult => {
         setProfile(updatedProfile);
         profileSaved = true;
 
-        if (selectedFile !== null) {
-          const avatarResult = await getProfileService().uploadAvatar(selectedFile);
+        if (selectedFile !== null && avatarMetadata !== null) {
+          const avatarResult = await getProfileService().uploadAvatar(selectedFile, avatarMetadata);
           const avatar = getResultData(avatarResult, texts.avatarPartialError);
 
           if (updatedProfile.configured) {

@@ -1,9 +1,9 @@
 'use client';
 
 import { handleError } from '@kk-garden/shared/errors';
-import {
-  ProfileAvatarUploadRequestSchema,
-  type ProfileAvatarFinalizeResponse,
+import type {
+  ProfileAvatarFinalizeResponse,
+  ProfileAvatarUploadRequest,
 } from '@kk-garden/shared/schemas';
 import type { ProfileRepository } from './profile.repository';
 import type {
@@ -24,17 +24,11 @@ export class ProfileService {
     return this.profileRepository.updateProfile(fields);
   }
 
-  public async uploadAvatar(file: File): Promise<ProfileAvatarFinalizeResult> {
-    const metadataResult = ProfileAvatarUploadRequestSchema.safeParse({
-      contentType: file.type,
-      byteSize: file.size,
-    });
-
-    if (!metadataResult.success) {
-      return handleError<ProfileAvatarFinalizeResponse>(metadataResult.error);
-    }
-
-    const uploadResult = await this.profileRepository.requestAvatarUpload(metadataResult.data);
+  public async uploadAvatar(
+    file: File,
+    metadata: ProfileAvatarUploadRequest,
+  ): Promise<ProfileAvatarFinalizeResult> {
+    const uploadResult = await this.profileRepository.requestAvatarUpload(metadata);
 
     if (!uploadResult.success) {
       return { success: false, errors: uploadResult.errors };

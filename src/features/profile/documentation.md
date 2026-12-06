@@ -43,12 +43,15 @@ While the profile loads, the page shows a spinner. If loading fails, it shows an
    empty or 1 to 280 characters. An empty bio is sent as `null`, which clears it.
    The field errors are the schema's own messages: the shared wording for the name and the client schema's wording
    for the bio. The form has no second copy of them.
-2. The hook sends `PATCH /profile` with the name and the bio, and puts the answer in the store.
-3. If the user picked a new image, the upload runs after the text is saved, in three steps:
+2. If the user picked a new image, the hook checks its type and size once with the shared upload schema. A wrong
+   file stops the save with a message before anything is sent, and the checked values are passed to
+   `ProfileService.uploadAvatar`.
+3. The hook sends `PATCH /profile` with the name and the bio, and puts the answer in the store.
+4. If the user picked a new image, the upload runs after the text is saved, in three steps:
    1. `POST /profile/avatar/upload` with the file type and size. The server answers with a one-time upload address.
    2. The browser sends the file straight to that address with `PUT`.
    3. `POST /profile/avatar/finalize` tells the server the upload is complete, and the new image goes into the store.
-4. The form shows one message: "Profile updated.", a written error, or a note that the text was saved but the image
+5. The form shows one message: "Profile updated.", a written error, or a note that the text was saved but the image
    was not. The technical error goes to the logger only.
 
 Before the upload, the browser shows a preview of the chosen file from a temporary object address. The hook releases
