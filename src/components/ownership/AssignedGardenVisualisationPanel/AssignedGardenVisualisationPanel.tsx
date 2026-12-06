@@ -15,12 +15,16 @@ const zoomLoadingDurationMs: number = 1000;
 type AssignedGardenVisualisationPanelProps = {
   constants: GardenGridConstantsDto;
   data: GardenDrawDataDto;
+  expandedLoadingText?: string;
+  expandedTitle?: string;
   visualisationLabel: string;
 };
 
 export const AssignedGardenVisualisationPanel = ({
   constants,
   data,
+  expandedLoadingText = texts.loadingExpandedVisualisation,
+  expandedTitle = texts.expandedVisualisationTitle,
   visualisationLabel,
 }: AssignedGardenVisualisationPanelProps): ReactNode => {
   const [isExpanded, setIsExpanded] = useState<boolean>(false);
@@ -97,7 +101,7 @@ export const AssignedGardenVisualisationPanel = ({
         >
           <div className={classNames.expandedDialogContent}>
             <h2 className={classNames.srOnly} id="expanded-garden-visualisation-title">
-              {texts.expandedVisualisationTitle}
+              {expandedTitle}
             </h2>
             <Button
               aria-label={texts.closeExpandedVisualisation}
@@ -121,7 +125,7 @@ export const AssignedGardenVisualisationPanel = ({
               {isZoomLoading ? (
                 <div aria-live="polite" className={classNames.expandedLoading} role="status">
                   <Spinner aria-hidden="true" className={classNames.expandedLoadingSpinner} />
-                  <span className={classNames.srOnly}>{texts.loadingExpandedVisualisation}</span>
+                  <span className={classNames.srOnly}>{expandedLoadingText}</span>
                 </div>
               ) : null}
             </div>

@@ -136,6 +136,8 @@ export const SharedGardenAccess = ({ grantId }: SharedGardenAccessProps): ReactN
               <AssignedGardenVisualisationPanel
                 constants={state.garden.constants}
                 data={state.garden.garden.data}
+                expandedLoadingText={texts.expandedLoading}
+                expandedTitle={texts.expandedTitle}
                 visualisationLabel={texts.visualisationLabel}
               />
             </article>

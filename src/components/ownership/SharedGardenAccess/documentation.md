@@ -55,7 +55,9 @@ it takes on the owner's accent colour while it is open.
 The successful state reuses the two parts of the owner's own certificate:
 
 - `AssignedGardenCertificateHeader` gets the owner's profile from the answer instead of the signed-in user's.
-- `AssignedGardenVisualisationPanel` draws the garden, with a full-screen view on click.
+- `AssignedGardenVisualisationPanel` draws the garden, with a full-screen view on click. The page passes neutral
+  texts for the full-screen dialog's title and loading message, "Garden, expanded" and "Preparing the garden...",
+  because the panel's own texts speak to the owner.
 
 ### The owner's colour
 
