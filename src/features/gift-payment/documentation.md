@@ -61,7 +61,8 @@ ignored, so a slow answer can never replace a newer list.
 ### Talking to the server
 
 `GiftPaymentRepository` checks the request with the shared schemas, sends it with the session cookie and checks the
-answer. When the server refuses, it shows the server's own message from the shared error schema, for example that the
+answer. The address is checked twice on purpose: by the form, to show the user a message, and by the repository,
+right before sending. The history query is checked once, in `listGiftHistory`. When the server refuses, it shows the server's own message from the shared error schema, for example that the
 recipient already has a garden.
 
 ## Why it was done this way

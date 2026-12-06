@@ -84,10 +84,9 @@ export class GiftPaymentRepository {
 
       const url: URL = new URL(urlResult.data);
       if (options.query !== undefined) {
-        const query: GardenGiftHistoryQuery = GardenGiftHistoryQuerySchema.parse(options.query);
         url.search = new URLSearchParams({
-          page: String(query.page),
-          pageSize: String(query.pageSize),
+          page: String(options.query.page),
+          pageSize: String(options.query.pageSize),
         }).toString();
       }
 

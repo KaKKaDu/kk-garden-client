@@ -1,10 +1,9 @@
 'use client';
 
 import { handleError, type SuccessDataAny } from '@kk-garden/shared/errors';
-import {
-  CreateGardenGiftPaymentRequestSchema,
-  type CreateGardenGiftPaymentRequest,
-  type GardenPaymentResponse,
+import type {
+  CreateGardenGiftPaymentRequest,
+  GardenPaymentResponse,
 } from '@kk-garden/shared/schemas';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { getLoggerService } from '@/services/logger/logger.container';
@@ -75,10 +74,7 @@ export const useGiftCheckout = (): UseGiftCheckoutResult => {
       setError(null);
 
       try {
-        const validatedRequest: CreateGardenGiftPaymentRequest =
-          CreateGardenGiftPaymentRequestSchema.parse(request);
-        const result: GiftPaymentResult =
-          await getGiftPaymentService().createGiftPayment(validatedRequest);
+        const result: GiftPaymentResult = await getGiftPaymentService().createGiftPayment(request);
         const data: GardenPaymentResponse = getGiftPaymentResultData(
           result,
           texts.invalidResponse,
@@ -87,7 +83,7 @@ export const useGiftCheckout = (): UseGiftCheckoutResult => {
 
         if (isMounted.current) {
           setGiftPayment(data);
-          setRecipientEmail(validatedRequest.recipientEmail);
+          setRecipientEmail(request.recipientEmail);
         }
       } catch (createError: unknown) {
         const failure: SuccessDataAny = handleError(createError);
