@@ -12,7 +12,8 @@
     "shared": "npm install @kk-garden/shared@latest",
     "typescript": "tsc --noEmit --project tsconfig.check.json",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
   },
   "simple-git-hooks": {
     "pre-commit": "npm run check && npm run env-validate && git add ."
@@ -38,8 +39,13 @@
     "zustand": "^5.0.16"
   },
   "devDependencies": {
+    "@jest/globals": "^30.5.2",
     "@next/env": "16.4.3",
+    "@swc/core": "^1.16.30",
+    "@swc/jest": "^0.2.39",
     "@tailwindcss/turbopack": "^4",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
@@ -47,6 +53,8 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.3",
     "eslint-config-prettier": "^10.1.8",
+    "jest": "^30.5.2",
+    "jest-environment-jsdom": "^30.5.2",
     "ora": "^9.4.0",
     "prettier": "^3.9.10",
     "shadcn": "^4.23.0",
