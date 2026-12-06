@@ -10,22 +10,21 @@ import { sharedGardenHookTexts as texts } from './texts';
 
 export type SharedGardenViewState<Status extends SharedGardenViewStatus = SharedGardenViewStatus> =
   Status extends 'success'
-    ? { sourceKey: string; requestId: number; status: Status; garden: GardenViewResponse }
-    : { sourceKey: string; requestId: number; status: Status };
+    ? { grantId: string; requestId: number; status: Status; garden: GardenViewResponse }
+    : { grantId: string; requestId: number; status: Status };
 
 export type UseSharedGardenResult = {
   state: SharedGardenViewState;
-  retry: () => Promise<void>;
+  retry: () => void;
 };
 
 const isAccessDenied = (errors: AppError[]): boolean =>
   errors[0]?.status === 400 || errors[0]?.status === 404;
 
 export const useSharedGarden = (grantId: string): UseSharedGardenResult => {
-  const sourceKey: string = useMemo((): string => grantId, [grantId]);
   const [requestId, setRequestId] = useState<number>(0);
   const [state, setState] = useState<SharedGardenViewState>({
-    sourceKey,
+    grantId,
     requestId: 0,
     status: 'loading',
   });
@@ -42,12 +41,12 @@ export const useSharedGarden = (grantId: string): UseSharedGardenResult => {
 
         if (!result.success) {
           if (isAccessDenied(result.errors)) {
-            setState({ sourceKey, requestId, status: 'denied' });
+            setState({ grantId, requestId, status: 'denied' });
             return;
           }
 
           getLoggerService().report('sharing.loadGardenView', result);
-          setState({ sourceKey, requestId, status: 'error' });
+          setState({ grantId, requestId, status: 'error' });
           return;
         }
 
@@ -55,7 +54,7 @@ export const useSharedGarden = (grantId: string): UseSharedGardenResult => {
           throw new Error(texts.loadError);
         }
 
-        setState({ sourceKey, requestId, status: 'success', garden: result.data });
+        setState({ grantId, requestId, status: 'success', garden: result.data });
       } catch (error: unknown) {
         const failure = handleError(error);
         if (!active) {
@@ -63,12 +62,12 @@ export const useSharedGarden = (grantId: string): UseSharedGardenResult => {
         }
 
         if (isAccessDenied(failure.errors)) {
-          setState({ sourceKey, requestId, status: 'denied' });
+          setState({ grantId, requestId, status: 'denied' });
           return;
         }
 
         getLoggerService().report('sharing.loadGardenView', failure);
-        setState({ sourceKey, requestId, status: 'error' });
+        setState({ grantId, requestId, status: 'error' });
       }
     };
 
@@ -77,18 +76,17 @@ export const useSharedGarden = (grantId: string): UseSharedGardenResult => {
     return (): void => {
       active = false;
     };
-  }, [grantId, requestId, sourceKey]);
+  }, [grantId, requestId]);
 
   const currentState: SharedGardenViewState = useMemo(
     (): SharedGardenViewState =>
-      state.sourceKey === sourceKey && state.requestId === requestId
+      state.grantId === grantId && state.requestId === requestId
         ? state
-        : { sourceKey, requestId, status: 'loading' },
-    [requestId, sourceKey, state],
+        : { grantId, requestId, status: 'loading' },
+    [grantId, requestId, state],
   );
-  const retry = useCallback((): Promise<void> => {
+  const retry = useCallback((): void => {
     setRequestId((currentRequestId: number): number => currentRequestId + 1);
-    return Promise.resolve();
   }, []);
 
   return useMemo<UseSharedGardenResult>(

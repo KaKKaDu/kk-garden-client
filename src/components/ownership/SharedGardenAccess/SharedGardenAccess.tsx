@@ -1,7 +1,7 @@
 'use client';
 
 import { DEFAULT_PROFILE_ACCENT_HEX } from '@kk-garden/shared/constants';
-import { useCallback, useEffect, useMemo, type ReactNode } from 'react';
+import { useEffect, useMemo, type ReactNode } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -33,10 +33,6 @@ export const SharedGardenAccess = ({ grantId }: SharedGardenAccessProps): ReactN
       state.status === 'success' ? state.garden.profile.accent.effectiveHex : null,
     [state],
   );
-
-  const handleRetry = useCallback((): void => {
-    void retry();
-  }, [retry]);
 
   useEffect((): (() => void) | void => {
     if (ownerAccentHex === null) {
@@ -114,7 +110,7 @@ export const SharedGardenAccess = ({ grantId }: SharedGardenAccessProps): ReactN
                     <Button
                       aria-label={texts.retry}
                       className={classNames.retryButton}
-                      onClick={handleRetry}
+                      onClick={retry}
                       size="icon-lg"
                       variant="outline"
                     />
