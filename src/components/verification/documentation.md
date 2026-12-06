@@ -7,6 +7,7 @@ files:
   - src/app/(main)/verification/page.tsx
   - src/components/verification/
   - src/features/ownership/constants/ownership-verification.constants.ts
+  - src/hooks/use-profile-reveal/
 related:
   - shared/src/schemas/routes/verify/documentation.md
   - server/src/services/crypto/documentation.md
@@ -51,7 +52,8 @@ an integrity certificate with a score, a pass or warning notice and the detail o
 | `VerificationActions`   | The button, the account status and any request error.                                                                                          |
 
 The certificate turns red in the warning state and loses its seal icon. If the user has written a bio, clicking the
-picture reveals it.
+picture reveals it. The reveal state comes from `useProfileReveal`, the same hook the garden certificate header
+uses; this header reveals only when a bio exists.
 
 A user without a garden sees a note that no ownership record was found and that some checks may be blocked.
 

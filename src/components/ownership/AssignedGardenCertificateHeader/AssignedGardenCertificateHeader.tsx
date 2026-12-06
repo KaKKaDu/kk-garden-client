@@ -2,9 +2,10 @@
 
 import type { GardenProfileResponse } from '@kk-garden/shared/schemas';
 import { UserRound } from 'lucide-react';
-import { useCallback, useMemo, useState, type FocusEvent, type ReactNode } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { ProjectStyleMenuIcon } from '@/components/header/ProjectStyleMenuIcon/ProjectStyleMenuIcon';
 import { useProfileStore } from '@/features/profile/store/profile.store';
+import { useProfileReveal } from '@/hooks/use-profile-reveal/use-profile-reveal';
 import {
   certificateAvatarFramePosition,
   assignedGardenCertificateHeaderClassNames as classNames,
@@ -22,9 +23,14 @@ export const AssignedGardenCertificateHeader = ({
   profileOverride,
 }: AssignedGardenCertificateHeaderProps): ReactNode => {
   const signedInProfile = useProfileStore((state) => state.profile);
-  const [isPointerOverProfile, setIsPointerOverProfile] = useState<boolean>(false);
-  const [isProfileFocused, setIsProfileFocused] = useState<boolean>(false);
-  const [isProfilePinned, setIsProfilePinned] = useState<boolean>(false);
+  const {
+    isRevealed: isProfileExpanded,
+    handleBlur,
+    handleFocus,
+    handlePointerEnter,
+    handlePointerLeave,
+    handleToggle,
+  } = useProfileReveal();
   const profileName: string = useMemo(
     (): string =>
       profileOverride?.displayName ??
@@ -56,10 +62,6 @@ export const AssignedGardenCertificateHeader = ({
         : (signedInProfile?.lookupCode ?? null),
     [profileOverride, signedInProfile?.lookupCode],
   );
-  const isProfileExpanded: boolean = useMemo(
-    (): boolean => isPointerOverProfile || isProfileFocused || isProfilePinned,
-    [isPointerOverProfile, isProfileFocused, isProfilePinned],
-  );
   const profileRevealFrameClassName: string = useMemo(
     (): string => getProfileRevealFrameClassName(isProfileExpanded),
     [isProfileExpanded],
@@ -73,38 +75,17 @@ export const AssignedGardenCertificateHeader = ({
     [isProfileExpanded],
   );
 
-  const handleProfilePointerEnter = useCallback((): void => {
-    setIsPointerOverProfile(true);
-  }, [setIsPointerOverProfile]);
-  const handleProfilePointerLeave = useCallback((): void => {
-    setIsPointerOverProfile(false);
-  }, [setIsPointerOverProfile]);
-  const handleProfileFocus = useCallback((): void => {
-    setIsProfileFocused(true);
-  }, [setIsProfileFocused]);
-  const handleProfileBlur = useCallback(
-    (event: FocusEvent<HTMLButtonElement>): void => {
-      if (!event.currentTarget.contains(event.relatedTarget)) {
-        setIsProfileFocused(false);
-      }
-    },
-    [setIsProfileFocused],
-  );
-  const handleProfileToggle = useCallback((): void => {
-    setIsProfilePinned((isPinned: boolean): boolean => !isPinned);
-  }, [setIsProfilePinned]);
-
   return (
     <header className={classNames.root}>
       <button
         aria-controls={profileBio !== null ? 'assigned-garden-profile-bio' : undefined}
         aria-expanded={isProfileExpanded}
         className={classNames.profileRevealButton}
-        onBlur={handleProfileBlur}
-        onClick={handleProfileToggle}
-        onFocus={handleProfileFocus}
-        onPointerEnter={handleProfilePointerEnter}
-        onPointerLeave={handleProfilePointerLeave}
+        onBlur={handleBlur}
+        onClick={handleToggle}
+        onFocus={handleFocus}
+        onPointerEnter={handlePointerEnter}
+        onPointerLeave={handlePointerLeave}
         type="button"
       >
         <span className={profileRevealFrameClassName}>

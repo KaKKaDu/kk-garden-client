@@ -19,6 +19,7 @@ files:
   - src/features/ownership/constants/ownership-route.constants.ts
   - src/features/ownership/constants/ownership-status.constants.ts
   - src/features/ownership/store/
+  - src/hooks/use-profile-reveal/
   - src/services/owned-garden/
   - src/services/ownership-check/
 related:
@@ -78,7 +79,9 @@ payment is paid. `AssignedAccountBlock` tells the user that they already have a 
 1. `useOwnedGarden` sends `GET /garden`. The answer must hold exactly one garden.
 2. `AssignedGardenView` shows it as a certificate card:
    - `AssignedGardenCertificateHeader` shows "This garden belongs to", the owner's picture inside a pixel-art frame,
-     the name and the profile code. Hovering, focusing or clicking it enlarges the picture and reveals the bio.
+     the name and the profile code. Hovering, focusing or clicking it enlarges the picture and reveals the bio. The
+     hover, focus and pinned state comes from the shared `useProfileReveal` hook, which the verification header also
+     uses.
    - `AssignedGardenVisualisationPanel` draws the garden at 640 pixels. A click opens a full-screen dialog with the
      garden drawn at 1200 pixels, behind a spinner for the first second while it draws.
 3. If loading fails, the page shows the error and a **Try again** button.

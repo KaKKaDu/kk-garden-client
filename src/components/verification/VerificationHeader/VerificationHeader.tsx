@@ -1,7 +1,8 @@
 import { UserRound } from 'lucide-react';
-import { useCallback, useMemo, useState, type FocusEvent, type ReactNode } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { ProjectStyleMenuIcon } from '@/components/header/ProjectStyleMenuIcon/ProjectStyleMenuIcon';
 import { useProfileStore } from '@/features/profile/store/profile.store';
+import { useProfileReveal } from '@/hooks/use-profile-reveal/use-profile-reveal';
 import {
   getVerificationCertificateClassName,
   getVerificationProfileBioClassName,
@@ -16,17 +17,21 @@ type VerificationHeaderProps = {
 
 export const VerificationHeader = ({ isWarning }: VerificationHeaderProps): ReactNode => {
   const profile = useProfileStore((state) => state.profile);
-  const [isPointerOverProfile, setIsPointerOverProfile] = useState<boolean>(false);
-  const [isProfileFocused, setIsProfileFocused] = useState<boolean>(false);
-  const [isProfilePinned, setIsProfilePinned] = useState<boolean>(false);
+  const {
+    isRevealed,
+    handleBlur,
+    handleFocus,
+    handlePointerEnter,
+    handlePointerLeave,
+    handleToggle,
+  } = useProfileReveal();
   const profileBio: string | null = useMemo(
     (): string | null => (profile?.configured === true ? (profile.bio ?? null) : null),
     [profile],
   );
   const isProfileExpanded: boolean = useMemo(
-    (): boolean =>
-      profileBio !== null && (isPointerOverProfile || isProfileFocused || isProfilePinned),
-    [isPointerOverProfile, isProfileFocused, isProfilePinned, profileBio],
+    (): boolean => profileBio !== null && isRevealed,
+    [isRevealed, profileBio],
   );
   const profileNameClassName: string = useMemo(
     (): string => getVerificationProfileNameClassName(isProfileExpanded),
@@ -36,23 +41,6 @@ export const VerificationHeader = ({ isWarning }: VerificationHeaderProps): Reac
     (): string => getVerificationProfileBioClassName(isProfileExpanded),
     [isProfileExpanded],
   );
-  const handleProfilePointerEnter = useCallback((): void => {
-    setIsPointerOverProfile(true);
-  }, []);
-  const handleProfilePointerLeave = useCallback((): void => {
-    setIsPointerOverProfile(false);
-  }, []);
-  const handleProfileFocus = useCallback((): void => {
-    setIsProfileFocused(true);
-  }, []);
-  const handleProfileBlur = useCallback((event: FocusEvent<HTMLDivElement>): void => {
-    if (!event.currentTarget.contains(event.relatedTarget)) {
-      setIsProfileFocused(false);
-    }
-  }, []);
-  const handleProfileToggle = useCallback((): void => {
-    setIsProfilePinned((isPinned: boolean): boolean => !isPinned);
-  }, []);
   const avatarContent: ReactNode =
     profile?.configured === true && profile.avatar?.url ? (
       // eslint-disable-next-line @next/next/no-img-element
@@ -69,10 +57,10 @@ export const VerificationHeader = ({ isWarning }: VerificationHeaderProps): Reac
         </h1>
         <div
           className={classNames.profileContent}
-          onBlur={handleProfileBlur}
-          onFocus={handleProfileFocus}
-          onPointerEnter={handleProfilePointerEnter}
-          onPointerLeave={handleProfilePointerLeave}
+          onBlur={handleBlur}
+          onFocus={handleFocus}
+          onPointerEnter={handlePointerEnter}
+          onPointerLeave={handlePointerLeave}
         >
           {profileBio !== null ? (
             <button
@@ -80,7 +68,7 @@ export const VerificationHeader = ({ isWarning }: VerificationHeaderProps): Reac
               aria-expanded={isProfileExpanded}
               aria-label={`${isProfileExpanded ? texts.hideBioFor : texts.showBioFor} ${profile?.configured === true ? profile.displayName : ''}`}
               className={classNames.avatarButton}
-              onClick={handleProfileToggle}
+              onClick={handleToggle}
               type="button"
             >
               <span className={classNames.avatar}>{avatarContent}</span>
