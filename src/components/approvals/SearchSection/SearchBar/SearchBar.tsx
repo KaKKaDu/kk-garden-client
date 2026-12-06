@@ -1,5 +1,6 @@
 'use client';
 
+import { PROFILE_LOOKUP_CODE_LENGTH } from '@kk-garden/shared/constants';
 import { Search } from 'lucide-react';
 import { useCallback, useMemo, type ChangeEvent, type ReactNode } from 'react';
 import { TextInput } from '@/components/text-input/TextInput/TextInput';
@@ -43,7 +44,7 @@ export const SearchBar = ({
           autoCapitalize="characters"
           className={classNames.input}
           id="approvals-lookup-code"
-          maxLength={16}
+          maxLength={PROFILE_LOOKUP_CODE_LENGTH}
           onChange={handleChange}
           placeholder={texts.placeholder}
           spellCheck={false}

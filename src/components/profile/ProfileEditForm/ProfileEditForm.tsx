@@ -18,6 +18,7 @@ import {
   profileEditFormClassNames as classNames,
   profileFieldErrorClassName,
 } from './profile-edit-form.styles';
+import { profileAvatarAccept } from '@/features/profile/constants/profile-avatar.constants';
 import { profileEditFormTexts as texts } from './texts';
 import { useEditProfile } from './use-edit-profile/use-edit-profile';
 
@@ -124,7 +125,7 @@ export const ProfileEditForm = (): ReactNode => {
         <form className={classNames.form} onSubmit={submitProfile}>
           <div className={classNames.avatarColumn}>
             <input
-              accept="image/jpeg,image/png,image/webp"
+              accept={profileAvatarAccept}
               aria-label={texts.avatar}
               className={classNames.hiddenInput}
               disabled={isSubmitting}

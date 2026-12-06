@@ -54,6 +54,9 @@ While the profile loads, the page shows a spinner. If loading fails, it shows an
 5. The form shows one message: "Profile updated.", a written error, or a note that the text was saved but the image
    was not. The technical error goes to the logger only.
 
+The file picker's `accept` list and the hint text are built in `profile-avatar.constants.ts` from the shared
+`PROFILE_AVATAR_CONTENT_TYPES` and `PROFILE_AVATAR_MAX_BYTE_SIZE`, so they follow the shared upload rule.
+
 Before the upload, the browser shows a preview of the chosen file from a temporary object address. The hook releases
 that address when the preview changes or the form closes.
 
@@ -89,5 +92,4 @@ an error under the code. The main menu's profile dropdown uses the same hook.
 
 ## Limits
 
-- The image rules, JPEG, PNG or WebP up to 5 MB, come from the shared schema, but the file picker's list of types and
-  the hint text repeat them by hand.
+- The bio message is written in the client schema. It matches the shared schema's wording, but it is a separate copy.

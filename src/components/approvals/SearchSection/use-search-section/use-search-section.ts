@@ -1,5 +1,6 @@
 'use client';
 
+import { PROFILE_LOOKUP_CODE_LENGTH } from '@kk-garden/shared/constants';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   ProfileLookupCardRequestSchema,
@@ -69,7 +70,7 @@ export const useSearchSection = (): UseSearchSectionResult => {
     [lookupCode],
   );
   const lookupCodeError: string | null = useMemo((): string | null => {
-    if (!hasLookupInput || lookupCode.length < 16 || isLookupCodeValid) {
+    if (!hasLookupInput || lookupCode.length < PROFILE_LOOKUP_CODE_LENGTH || isLookupCodeValid) {
       return null;
     }
 

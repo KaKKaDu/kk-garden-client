@@ -1,3 +1,7 @@
+import {
+  profileAvatarMaxSizeLabel,
+  profileAvatarTypeList,
+} from '@/features/profile/constants/profile-avatar.constants';
 import type { StaticTexts } from '@/types/static-texts.types';
 
 export const profileEditFormTexts = {
@@ -13,8 +17,8 @@ export const profileEditFormTexts = {
   lookupCodeCopyError: 'Could not copy lookup code.',
   avatar: 'Profile image',
   changeAvatar: 'Change image',
-  avatarHint: 'Choose a JPEG, PNG, or WebP image up to 5 MB.',
-  avatarInvalid: 'Choose a JPEG, PNG, or WebP image up to 5 MB.',
+  avatarHint: `Choose a ${profileAvatarTypeList} image up to ${profileAvatarMaxSizeLabel}.`,
+  avatarInvalid: `Choose a ${profileAvatarTypeList} image up to ${profileAvatarMaxSizeLabel}.`,
   save: 'Save changes',
   saving: 'Saving...',
   saveError: 'Could not save your profile.',

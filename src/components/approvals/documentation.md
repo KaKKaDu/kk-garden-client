@@ -28,7 +28,8 @@ their garden.
 ### Finding a person
 
 1. The user types a 16-character profile code. The field turns the letters to capitals and shows an error once 16
-   characters are typed and the code is still invalid.
+   characters are typed and the code is still invalid. The length, the field's `maxLength` and the texts come from
+   the shared `PROFILE_LOOKUP_CODE_LENGTH`, so they follow the shared rule.
 2. When the code passes the shared `ProfileLookupCardRequestSchema`, `useSearchSection` waits 350 ms and sends
    `POST /sharing/lookup`. Typing again cancels the waiting lookup, and each lookup gets a number, so a late answer for
    an old code is ignored.
