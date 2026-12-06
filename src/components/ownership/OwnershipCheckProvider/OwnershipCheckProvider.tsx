@@ -19,6 +19,7 @@ export const OwnershipCheckProvider = ({ children }: OwnershipCheckProviderProps
   const setLoading = useOwnershipStore((state) => state.setLoading);
   const setCheck = useOwnershipStore((state) => state.setCheck);
   const reset = useOwnershipStore((state) => state.reset);
+  const checkRequest: number = useOwnershipStore((state) => state.checkRequest);
   const userId: string | null = useMemo((): string | null => user?.id ?? null, [user?.id]);
 
   useEffect(() => {
@@ -55,7 +56,7 @@ export const OwnershipCheckProvider = ({ children }: OwnershipCheckProviderProps
     return (): void => {
       active = false;
     };
-  }, [isAuthenticated, isPending, reset, setCheck, setError, setLoading, userId]);
+  }, [checkRequest, isAuthenticated, isPending, reset, setCheck, setError, setLoading, userId]);
 
   return children;
 };

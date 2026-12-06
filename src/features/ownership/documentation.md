@@ -11,6 +11,8 @@ files:
   - src/components/ownership/AssignedGardenView/
   - src/components/ownership/AssignedGardenVisualisationPanel/
   - src/components/ownership/NotAssignedAccountBlock/
+  - src/components/ownership/OwnershipCheckError/
+  - src/components/ownership/OwnershipCheckLoading/
   - src/components/ownership/OwnershipCheckProvider/
   - src/components/ownership/OwnershipStatusOnly/
   - src/components/ownership/ownership-account-block.styles.ts
@@ -41,26 +43,32 @@ uses it to show the choice of gardens only to users who do not have one yet.
    `POST /verify` through `OwnershipCheckService`, which checks the signed-in user's own garden.
 2. The answer goes into `useOwnershipStore`, a zustand store:
 
-| Status         | Meaning                                            |
-| -------------- | -------------------------------------------------- |
-| `idle`         | Nobody is signed in, or the check has not started. |
-| `loading`      | The check is running.                              |
-| `assigned`     | The server found an ownership record for the user. |
-| `not-assigned` | The user has no garden.                            |
-| `error`        | The check failed. The store keeps the message.     |
+| Status         | Meaning                                              |
+| -------------- | ---------------------------------------------------- |
+| `idle`         | Nobody is signed in, or the check has not started.   |
+| `loading`      | The check is running.                                |
+| `assigned`     | The server found an ownership record for the user.   |
+| `not-assigned` | The user has no garden.                              |
+| `error`        | The check failed. The store keeps a written message. |
 
 3. The store also keeps the user ID the status belongs to. When the user signs out, the provider resets it.
-4. After a successful assignment, the assignment page sets `assigned` directly, without a new check.
+   The full check answer is not kept, because only the status is used.
+4. `retryCheck` raises the store's `checkRequest` number. The provider runs the check again whenever that number
+   changes.
+5. After a successful assignment, the assignment page sets `assigned` directly, without a new check.
 
 ### Showing content by status
 
 `OwnershipStatusOnly` shows its children only when the store has the given status **and** the stored user ID matches
-the signed-in user. The home page and the assignment page use it twice each:
+the signed-in user. The home page and the assignment page use it as follows:
 
-| Page      | `not-assigned`            | `assigned`             |
-| --------- | ------------------------- | ---------------------- |
-| Home      | `NotAssignedAccountBlock` | `AssignedGardenView`   |
-| `/assign` | The garden choice         | `AssignedAccountBlock` |
+| Page      | `loading`               | `error`               | `not-assigned`            | `assigned`             |
+| --------- | ----------------------- | --------------------- | ------------------------- | ---------------------- |
+| Home      | `OwnershipCheckLoading` | `OwnershipCheckError` | `NotAssignedAccountBlock` | `AssignedGardenView`   |
+| `/assign` | Nothing                 | Nothing               | The garden choice         | `AssignedAccountBlock` |
+
+`OwnershipCheckLoading` shows a spinner. `OwnershipCheckError` shows the stored message and a **Try again** button
+that calls `retryCheck`.
 
 `NotAssignedAccountBlock` loads the user's payment and links to the payment page, or to the assignment page once the
 payment is paid. `AssignedAccountBlock` tells the user that they already have a garden and links home.
@@ -97,6 +105,5 @@ The header and the panel are also used by the shared garden page, which passes a
 
 ## Limits
 
-- While the check runs, or after it fails, neither branch is shown on the home page, so the page stays empty. The
-  error is kept in the store but not shown anywhere.
+- The assignment page still shows nothing while the check runs or after it fails.
 - The gates decide what the user sees. The server still checks ownership on every request.
