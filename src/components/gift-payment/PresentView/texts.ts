@@ -5,6 +5,7 @@ export const presentViewTexts = {
   hallOfGlory: 'Hall of Glory',
   recipientEmailLabel: 'Recipient email',
   recipientEmailPlaceholder: "Gift recipient's email",
+  payerEmailNotice: 'The recipient will see your email address on their payment page.',
   pendingStatus: 'Gift payment pending confirmation.',
   unavailableStatus: 'Gift payment confirmation is unavailable.',
   deliveredStatus: 'Gift payment confirmed and invitation sent.',

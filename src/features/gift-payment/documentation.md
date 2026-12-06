@@ -27,7 +27,8 @@ Glory** page lists every gift the user has sent.
 ### Sending a gift
 
 1. `GiftRecipientForm` checks the address with the shared `CreateGardenGiftPaymentRequestSchema` before it sends
-   anything. An invalid address shows a red chip under the field.
+   anything. An invalid address shows a red chip under the field. A note under the field tells the payer that the
+   recipient will see the payer's email address on the payment page, because the server sends it with the paid gift.
 2. `useGiftCheckout` sends `POST /payments/gifts`. It accepts the answer only if it is a gift and still waiting.
    Otherwise it shows "The server did not confirm a pending gift payment.".
 3. After that, the field is locked and `GiftCheckoutPanel` shows the address with a status icon:

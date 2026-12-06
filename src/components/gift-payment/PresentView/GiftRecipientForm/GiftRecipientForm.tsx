@@ -40,6 +40,13 @@ export const GiftRecipientForm = ({
     (): string | undefined => errors.recipientEmail?.message,
     [errors.recipientEmail?.message],
   );
+  const emailDescriptionIds: string = useMemo(
+    (): string =>
+      emailError
+        ? 'gift-recipient-email-notice gift-recipient-email-error'
+        : 'gift-recipient-email-notice',
+    [emailError],
+  );
   const handleCreateGiftPayment: SubmitHandler<CreateGardenGiftPaymentRequest> = onSubmit;
   const submitForm = useMemo(
     () => handleSubmit(handleCreateGiftPayment),
@@ -52,7 +59,7 @@ export const GiftRecipientForm = ({
         <TextInput
           {...register('recipientEmail')}
           aria-label={texts.recipientEmailLabel}
-          aria-describedby={emailError ? 'gift-recipient-email-error' : undefined}
+          aria-describedby={emailDescriptionIds}
           aria-invalid={emailError !== undefined}
           autoComplete="email"
           disabled={isCreating || hasGiftPayment}
@@ -82,6 +89,9 @@ export const GiftRecipientForm = ({
           </Tooltip>
         ) : null}
       </div>
+      <p className={classNames.notice} id="gift-recipient-email-notice">
+        {texts.payerEmailNotice}
+      </p>
       {emailError ? <GiftErrorChip id="gift-recipient-email-error" message={emailError} /> : null}
     </form>
   );
