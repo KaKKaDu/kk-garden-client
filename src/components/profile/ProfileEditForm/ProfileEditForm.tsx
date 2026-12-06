@@ -196,7 +196,7 @@ export const ProfileEditForm = (): ReactNode => {
               />
               {displayNameError !== undefined ? (
                 <p className={profileFieldErrorClassName} role="alert">
-                  {displayNameError ?? texts.displayNameRequired}
+                  {displayNameError}
                 </p>
               ) : null}
             </div>
@@ -217,7 +217,7 @@ export const ProfileEditForm = (): ReactNode => {
               </p>
               {bioError !== undefined ? (
                 <p className={profileFieldErrorClassName} role="alert">
-                  {bioError ?? texts.bioInvalid}
+                  {bioError}
                 </p>
               ) : null}
             </div>

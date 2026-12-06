@@ -41,6 +41,8 @@ While the profile loads, the page shows a spinner. If loading fails, it shows an
 
 1. `react-hook-form` checks the fields with `profileEditSchema`: the name uses the shared rule, and the bio is either
    empty or 1 to 280 characters. An empty bio is sent as `null`, which clears it.
+   The field errors are the schema's own messages: the shared wording for the name and the client schema's wording
+   for the bio. The form has no second copy of them.
 2. The hook sends `PATCH /profile` with the name and the bio, and puts the answer in the store.
 3. If the user picked a new image, the upload runs after the text is saved, in three steps:
    1. `POST /profile/avatar/upload` with the file type and size. The server answers with a one-time upload address.
