@@ -2,7 +2,6 @@ import type { StaticTexts } from '@/types/static-texts.types';
 
 export const presentViewTexts = {
   title: 'Send a gift',
-  hallOfGlory: 'Hall of Glory',
   recipientEmailLabel: 'Recipient email',
   recipientEmailPlaceholder: "Gift recipient's email",
   payerEmailNotice: 'The recipient will see your email address on their payment page.',
