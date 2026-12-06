@@ -36,7 +36,8 @@ A signed-in user can delete their account from the **Delete account** item in th
 
 1. It ignores a second click while a request is running.
 2. It checks the body against the shared `DeleteAccountRequestSchema` and sends `DELETE /account` with
-   `{ "confirmation": "DELETE" }` through `AccountDeletionService`.
+   `{ "confirmation": "DELETE" }` through `AccountDeletionService`. This is the only check of the body: it turns the
+   typed text into the shared request type, so the repository receives a checked request and sends it as it is.
 3. The answer must pass `DeleteAccountResponseSchema`, which means `{ "success": true }`.
 4. On success, it replaces the current address with the sign-in page. This loads the app again, so nothing from the
    deleted account stays in memory.

@@ -2,11 +2,9 @@
 
 import { AppError, handleError, type SuccessDataAny } from '@kk-garden/shared/errors';
 import {
-  DeleteAccountRequestSchema,
   DeleteAccountResponseSchema,
   ErrorSchema,
   type DeleteAccountRequest,
-  type DeleteAccountResponse,
 } from '@kk-garden/shared/schemas';
 import type { ZodType } from 'zod';
 import type { ApiService } from '@/services/api/api.service';
@@ -17,12 +15,7 @@ export class AccountDeletionRepository {
   public constructor(private readonly apiService: ApiService) {}
 
   public deleteAccount(request: DeleteAccountRequest): Promise<AccountDeletionResult> {
-    try {
-      const validatedRequest: DeleteAccountRequest = DeleteAccountRequestSchema.parse(request);
-      return this.request('/account', 'DELETE', DeleteAccountResponseSchema, validatedRequest);
-    } catch (error: unknown) {
-      return Promise.resolve(handleError<DeleteAccountResponse>(error));
-    }
+    return this.request('/account', 'DELETE', DeleteAccountResponseSchema, request);
   }
 
   private async request<Data extends object>(
