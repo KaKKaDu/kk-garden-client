@@ -62,9 +62,11 @@ describe('EnvService', () => {
     );
   });
 
-  it('returns the error as data and does not throw', async () => {
-    const service = await loadService({});
+  it('returns the error as data and does not throw, even for an empty value', async () => {
+    const missing = await loadService({});
+    const empty = await loadService({ ...valid, NEXT_PUBLIC_API_BASE_URL: '' });
 
-    expect(() => service.getRawEnvValue('NEXT_PUBLIC_SITE_URL')).not.toThrow();
+    expect(() => missing.getRawEnvValue('NEXT_PUBLIC_SITE_URL')).not.toThrow();
+    expect(empty.getRawEnvValue('NEXT_PUBLIC_API_BASE_URL').success).toBe(false);
   });
 });

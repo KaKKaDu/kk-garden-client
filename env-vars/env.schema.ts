@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 const createOriginSchema = (variable: string) =>
-  z.url().refine(
+  z.url({ abort: true }).refine(
     (value: string): boolean => {
       const url: URL = new URL(value);
 

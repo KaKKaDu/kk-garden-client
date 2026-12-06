@@ -39,10 +39,9 @@ describe('clientEnvSchema', () => {
     expect(messagesFor('ftp://api.example.com')).toHaveLength(1);
   });
 
-  // Known issue: Zod still runs the refine after z.url() fails, and new URL() throws.
-  it.failing('returns an error for an empty value or text that is not a URL', () => {
-    expect(messagesFor('')).not.toEqual([]);
-    expect(messagesFor('api.example.com')).not.toEqual([]);
+  it('returns an error for an empty value or text that is not a URL', () => {
+    expect(messagesFor('')).toHaveLength(1);
+    expect(messagesFor('api.example.com')).toHaveLength(1);
   });
 
   it('needs both variables and names the wrong one', () => {
