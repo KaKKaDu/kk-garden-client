@@ -9,7 +9,6 @@ import { getProfileService } from '@/services/profile/profile.container';
 import { getThemeService } from '@/services/theme/theme.container';
 import type { ProfileUpdateResult } from '@/services/profile/profile.types';
 import type { FeedbackMessage } from '@/types/feedback-message.types';
-import { getErrorMessage } from '@/utils/error-message.utils';
 import { profileAccentTexts as texts } from './texts';
 
 type AccentPreview = {
@@ -98,9 +97,8 @@ export const useProfileAccent = (): UseProfileAccentResult => {
         });
 
         if (!result.success) {
-          const message: string = result.errors[0]?.message ?? texts.saveError;
           getLoggerService().report('profile.accent.save', result);
-          setFeedback({ kind: 'error', message });
+          setFeedback({ kind: 'error', message: texts.saveError });
           return false;
         }
 
@@ -114,7 +112,7 @@ export const useProfileAccent = (): UseProfileAccentResult => {
         return true;
       } catch (error: unknown) {
         getLoggerService().report('profile.accent.save', handleError(error));
-        setFeedback({ kind: 'error', message: getErrorMessage(error, texts.saveError) });
+        setFeedback({ kind: 'error', message: texts.saveError });
         return false;
       } finally {
         setIsSaving(false);

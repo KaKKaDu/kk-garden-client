@@ -6,7 +6,6 @@ import { useAuth } from '@/features/auth/hooks/use-auth';
 import { useOwnershipStore } from '@/features/ownership/store/ownership.store';
 import { getLoggerService } from '@/services/logger/logger.container';
 import { getOwnershipCheckService } from '@/services/ownership-check/ownership-check.container';
-import { getErrorMessage } from '@/utils/error-message.utils';
 import { getResultData } from '@/utils/result-data.utils';
 import { ownershipCheckProviderTexts as texts } from './texts';
 
@@ -46,7 +45,7 @@ export const OwnershipCheckProvider = ({ children }: OwnershipCheckProviderProps
       } catch (error: unknown) {
         if (active) {
           getLoggerService().report('ownership.check', handleError(error));
-          setError(userId, getErrorMessage(error, texts.checkError));
+          setError(userId, texts.checkError);
         }
       }
     };

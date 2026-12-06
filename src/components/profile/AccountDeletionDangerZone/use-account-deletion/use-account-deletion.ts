@@ -5,7 +5,6 @@ import { DeleteAccountRequestSchema, type DeleteAccountRequest } from '@kk-garde
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { authRoutePaths } from '@/features/auth/constants/auth-route.constants';
 import { useAuth } from '@/features/auth/hooks/use-auth';
-import { getAuthOperationErrorMessage } from '@/features/auth/utils/auth-result.utils';
 import type { SignOutData } from '@/services/auth/auth.types';
 import { getLoggerService } from '@/services/logger/logger.container';
 import { getAccountDeletionService } from '@/services/account-deletion/account-deletion.container';
@@ -70,7 +69,7 @@ export const useAccountDeletion = (): UseAccountDeletionResult => {
         const isSessionStale: boolean =
           failure.errors[0]?.status === accountDeletionStaleSessionStatus;
         setRequiresFreshSignIn(isSessionStale);
-        setError(isSessionStale ? null : (failure.errors[0]?.message ?? texts.delete));
+        setError(isSessionStale ? null : texts.delete);
       }
     } finally {
       isRequestInProgress.current = false;
@@ -86,15 +85,16 @@ export const useAccountDeletion = (): UseAccountDeletionResult => {
     setError(null);
 
     const result: SuccessDataAny<SignOutData> = await signOut();
-    const errorMessage: string | null = getAuthOperationErrorMessage(result, texts.signOut);
 
-    if (errorMessage === null) {
+    if (result.success) {
       window.location.replace(authRoutePaths.signIn);
       return;
     }
 
+    getLoggerService().report('account-deletion.signOut', result);
+
     if (isMounted.current) {
-      setError(errorMessage);
+      setError(texts.signOut);
       setIsSigningOut(false);
     }
   }, [signOut]);

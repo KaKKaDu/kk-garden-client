@@ -43,15 +43,15 @@ A signed-in user can delete their account from the **Delete account** item in th
 
 ### When it fails
 
-Every failure is sent to the logger. Then:
+Every failure is sent to the logger with its technical text. Then:
 
 | Server answer | What the card shows                                                                        |
 | ------------- | ------------------------------------------------------------------------------------------ |
 | 403           | "Your sign-in is older than 5 minutes" and a **Sign in again** button instead of the form. |
-| Anything else | The error's text under the field, and the form stays available for a retry.                |
+| Anything else | A written message under the field, and the form stays available for a retry.               |
 
 **Sign in again** signs the user out and opens the sign-in page. The user signs in and comes back to delete the
-account within 5 minutes. If signing out fails, the card shows the error and the button becomes available again.
+account within 5 minutes. If signing out fails, the card shows a written message and the button becomes available again.
 
 If the user leaves the page while a request is running, the hook does not update the card any more.
 

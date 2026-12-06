@@ -12,7 +12,6 @@ import { getProfileService } from '@/services/profile/profile.container';
 import type { ProfileEditValues } from '@/features/profile/schemas/profile-edit.schema';
 import type { ProfileResult } from '@/services/profile/profile.types';
 import type { FeedbackMessage } from '@/types/feedback-message.types';
-import { getErrorMessage } from '@/utils/error-message.utils';
 import { getResultData } from '@/utils/result-data.utils';
 import { profileEditFormTexts as texts } from '../texts';
 
@@ -55,7 +54,7 @@ export const useEditProfile = (): UseEditProfileResult => {
       } catch (error: unknown) {
         if (active) {
           getLoggerService().report('profile.edit.load', handleError(error));
-          setProfileLoadError(getErrorMessage(error, texts.profileError));
+          setProfileLoadError(texts.profileError);
         }
       } finally {
         if (active) {
@@ -86,21 +85,22 @@ export const useEditProfile = (): UseEditProfileResult => {
 
   const saveProfile = useCallback(
     async ({ displayName, bio }: ProfileEditValues): Promise<void> => {
+      if (
+        selectedFile !== null &&
+        !ProfileAvatarUploadRequestSchema.safeParse({
+          contentType: selectedFile.type,
+          byteSize: selectedFile.size,
+        }).success
+      ) {
+        setFeedback({ kind: 'error', message: texts.avatarInvalid });
+        return;
+      }
+
       setIsSubmitting(true);
       setFeedback(null);
       let profileSaved = false;
 
       try {
-        if (
-          selectedFile !== null &&
-          !ProfileAvatarUploadRequestSchema.safeParse({
-            contentType: selectedFile.type,
-            byteSize: selectedFile.size,
-          }).success
-        ) {
-          throw new Error(texts.avatarInvalid);
-        }
-
         const updateResult = await getProfileService().updateProfile({
           displayName,
           bio: bio.trim() === '' ? null : bio.trim(),
@@ -128,9 +128,7 @@ export const useEditProfile = (): UseEditProfileResult => {
         );
         setFeedback({
           kind: 'error',
-          message: profileSaved
-            ? texts.avatarPartialError
-            : getErrorMessage(error, texts.saveError),
+          message: profileSaved ? texts.avatarPartialError : texts.saveError,
         });
       } finally {
         setIsSubmitting(false);

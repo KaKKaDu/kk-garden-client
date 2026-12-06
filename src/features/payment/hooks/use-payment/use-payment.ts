@@ -9,7 +9,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { getLoggerService } from '@/services/logger/logger.container';
 import { getPaymentService } from '@/services/payment/payment.container';
 import type { CurrentPaymentResult, PaymentResult } from '@/services/payment/payment.types';
-import { getErrorMessage } from '@/utils/error-message.utils';
 import { getResultData } from '@/utils/result-data.utils';
 import { paymentHookTexts as texts } from './texts';
 
@@ -50,7 +49,7 @@ export const usePayment = (): UsePaymentResult => {
     } catch (refreshError: unknown) {
       getLoggerService().report('payment.load', handleError(refreshError));
       if (isMounted.current) {
-        setError(getErrorMessage(refreshError, texts.load));
+        setError(texts.load);
       }
     } finally {
       if (isMounted.current) {
@@ -72,7 +71,7 @@ export const usePayment = (): UsePaymentResult => {
       } catch (loadError: unknown) {
         getLoggerService().report('payment.load', handleError(loadError));
         if (active && isMounted.current) {
-          setError(getErrorMessage(loadError, texts.load));
+          setError(texts.load);
         }
       } finally {
         if (active && isMounted.current) {
@@ -106,7 +105,7 @@ export const usePayment = (): UsePaymentResult => {
     } catch (startError: unknown) {
       getLoggerService().report('payment.create', handleError(startError));
       if (isMounted.current) {
-        setError(getErrorMessage(startError, texts.start));
+        setError(texts.start);
       }
     } finally {
       if (isMounted.current) {
@@ -146,7 +145,7 @@ export const usePayment = (): UsePaymentResult => {
     } catch (confirmationError: unknown) {
       getLoggerService().report('payment.confirmMock', handleError(confirmationError));
       if (isMounted.current) {
-        setError(getErrorMessage(confirmationError, texts.confirm));
+        setError(texts.confirm);
       }
     } finally {
       if (isMounted.current) {

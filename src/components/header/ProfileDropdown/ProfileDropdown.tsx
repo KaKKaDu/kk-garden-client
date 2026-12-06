@@ -1,5 +1,6 @@
 'use client';
 
+import { handleError } from '@kk-garden/shared/errors';
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { Check, Copy, LogOut, Pencil, Trash2, UserRound } from 'lucide-react';
@@ -17,13 +18,12 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { authRoutePaths } from '@/features/auth/constants/auth-route.constants';
 import { useAuth } from '@/features/auth/hooks/use-auth';
-import { getAuthOperationErrorMessage } from '@/features/auth/utils/auth-result.utils';
 import { profileRoutePaths } from '@/features/profile/constants/profile-route.constants';
 import { useCopyLookupCode } from '@/features/profile/hooks/use-copy-lookup-code/use-copy-lookup-code';
 import { useProfileStore } from '@/features/profile/store/profile.store';
+import { getLoggerService } from '@/services/logger/logger.container';
 import { getProfileService } from '@/services/profile/profile.container';
 import type { ProfileResult } from '@/services/profile/profile.types';
-import { getErrorMessage } from '@/utils/error-message.utils';
 import { getHeaderMenuItemClassName } from '../header.styles';
 import { ProjectStyleMenuIcon } from '../ProjectStyleMenuIcon/ProjectStyleMenuIcon';
 import { profileDropdownClassNames as classNames } from './profile-dropdown.styles';
@@ -129,17 +129,18 @@ export const ProfileDropdown = ({
 
     try {
       const result = await signOut();
-      const errorMessage = getAuthOperationErrorMessage(result, texts.logoutError);
 
-      if (errorMessage !== null) {
-        setLogoutError(errorMessage);
+      if (!result.success) {
+        getLoggerService().report('auth.signOut', result);
+        setLogoutError(texts.logoutError);
         return;
       }
 
       setProfile(null);
       window.location.assign(authRoutePaths.signIn);
     } catch (error: unknown) {
-      setLogoutError(getErrorMessage(error, texts.logoutError));
+      getLoggerService().report('auth.signOut', handleError(error));
+      setLogoutError(texts.logoutError);
     } finally {
       setIsSigningOut(false);
     }

@@ -46,7 +46,8 @@ While the profile loads, the page shows a spinner. If loading fails, it shows an
    1. `POST /profile/avatar/upload` with the file type and size. The server answers with a one-time upload address.
    2. The browser sends the file straight to that address with `PUT`.
    3. `POST /profile/avatar/finalize` tells the server the upload is complete, and the new image goes into the store.
-4. The form shows one message: "Profile updated.", the error, or a note that the text was saved but the image was not.
+4. The form shows one message: "Profile updated.", a written error, or a note that the text was saved but the image
+   was not. The technical error goes to the logger only.
 
 Before the upload, the browser shows a preview of the chosen file from a temporary object address. The hook releases
 that address when the preview changes or the form closes.
@@ -60,7 +61,8 @@ an error under the code. The main menu's profile dropdown uses the same hook.
 
 - `FeedbackMessage` is the type of a message under a form: its kind, error or success, and its text. The profile form,
   the accent colour picker and the sign-in buttons use it.
-- `getErrorMessage` returns the error's own text, or a fallback text when the thrown value is not an `Error`.
+- `getErrorMessage` returns the error's own text, or a fallback text when the thrown value is not an `Error`. It is
+  used for log messages only; users see the written texts from `texts.ts`.
 
 ## Why it was done this way
 
@@ -82,7 +84,5 @@ an error under the code. The main menu's profile dropdown uses the same hook.
 
 ## Limits
 
-- Error messages from failed requests are shown to the user as they are, for example "The profile request failed
-  (500).".
 - The image rules, JPEG, PNG or WebP up to 5 MB, come from the shared schema, but the file picker's list of types and
   the hint text repeat them by hand.

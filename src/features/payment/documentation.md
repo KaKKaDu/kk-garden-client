@@ -85,5 +85,3 @@ given text when the data is missing. The payment hook and the profile form use i
 ## Limits
 
 - Only test payments exist. There is no real payment provider and no card form.
-- Error messages from failed requests are shown to the user as they are, for example "The payment request failed
-  (409).".
