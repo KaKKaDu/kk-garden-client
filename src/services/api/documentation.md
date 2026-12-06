@@ -37,9 +37,13 @@ for text files and the helper that joins Tailwind class names.
    Every read returns the shared result shape: success with the value, or failure with the error.
 4. `ApiService.getUrl(path)` builds a server address. It removes leading slashes from the path, resolves it against the
    API origin, and refuses the result if it points to another origin.
-5. `LoggerService` writes to the browser console. Hooks call `report` with an operation name and a result: a success
+5. `readJsonResponseBody(response)` in `api.utils.ts` reads an answer as JSON only when its type is JSON, and returns
+   `null` otherwise or when the JSON is broken. Repositories that read the body before they look at the status use
+   it, so an HTML error page from a proxy, for example a 502 during a deployment, becomes a request error with its
+   real status instead of a JSON parser message.
+6. `LoggerService` writes to the browser console. Hooks call `report` with an operation name and a result: a success
    writes one information line, a failure writes the name and every error with its status.
-6. `StaticTexts` describes a `texts.ts` file: nested objects of strings, lists of strings, or functions that build a
+7. `StaticTexts` describes a `texts.ts` file: nested objects of strings, lists of strings, or functions that build a
    string. `cn` joins class names with `clsx` and removes Tailwind classes that cancel each other with `tailwind-merge`.
 
 Each service has a container file that creates one instance and returns it from a `get...Service` function, so the
@@ -67,4 +71,6 @@ whole client shares the same instance.
 ## Limits
 
 - `check.ts` does not run Prettier, so formatting is not checked before a commit, unlike on the server.
+- Each of the nine repositories still has its own copy of the request code. Moving it into `ApiService` would make
+  such fixes a single change.
 - An API address that is not a URL at all stops the settings check with an exception instead of a readable message.

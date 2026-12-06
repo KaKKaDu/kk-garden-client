@@ -15,6 +15,7 @@ import {
 import type { ZodType } from 'zod';
 import type { ApiService } from '@/services/api/api.service';
 import type { ApiUrlResult } from '@/services/api/api.types';
+import { readJsonResponseBody } from '@/services/api/api.utils';
 import type { GiftPaymentHistoryResult, GiftPaymentResult } from './gift-payment.types';
 
 type GiftPaymentRequestOptions = {
@@ -102,7 +103,7 @@ export class GiftPaymentRepository {
             }),
       });
 
-      const responseBody: unknown = await response.json();
+      const responseBody: unknown = await readJsonResponseBody(response);
       if (!response.ok) {
         const errorResponse = ErrorSchema.safeParse(responseBody);
         throw new Error(

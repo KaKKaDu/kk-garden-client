@@ -16,6 +16,7 @@ import {
 import type { ZodType } from 'zod';
 import type { ApiService } from '@/services/api/api.service';
 import type { ApiUrlResult } from '@/services/api/api.types';
+import { readJsonResponseBody } from '@/services/api/api.utils';
 import type {
   GardenShareActionResult,
   GardenShareListResult,
@@ -131,7 +132,7 @@ export class GardenSharingRepository {
             }),
       });
 
-      const responseBody: unknown = await response.json();
+      const responseBody: unknown = await readJsonResponseBody(response);
       if (!response.ok) {
         const errorResponse = ErrorSchema.safeParse(responseBody);
         throw new AppError({

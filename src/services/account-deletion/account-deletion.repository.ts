@@ -9,6 +9,7 @@ import {
 import type { ZodType } from 'zod';
 import type { ApiService } from '@/services/api/api.service';
 import type { ApiUrlResult } from '@/services/api/api.types';
+import { readJsonResponseBody } from '@/services/api/api.utils';
 import type { AccountDeletionResult } from './account-deletion.types';
 
 export class AccountDeletionRepository {
@@ -41,7 +42,7 @@ export class AccountDeletionRepository {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
       });
-      const responseBody: unknown = await response.json();
+      const responseBody: unknown = await readJsonResponseBody(response);
 
       if (!response.ok) {
         const errorResponse = ErrorSchema.safeParse(responseBody);
