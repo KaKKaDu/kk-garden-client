@@ -16,7 +16,7 @@ export class GridDrawer {
   }
 
   public async drawElement(element: GridDrawerElement, erase: boolean = false): Promise<void> {
-    const img: HTMLImageElement = await this.getImage(element.spritesheetPath);
+    const img: HTMLImageElement = await this.loadImage(element.spritesheetPath);
     const { x: srcX, y: srcY, width: srcWidth, height: srcHeight } = element.element;
     const { row, column } = element.cell;
     const { x: canvasX, y: canvasY } = {
@@ -65,18 +65,19 @@ export class GridDrawer {
     }
   }
 
-  private getImage = async (path: SpritesheetPath): Promise<HTMLImageElement> => {
+  public loadImage = async (path: SpritesheetPath): Promise<HTMLImageElement> => {
     const retrieveImage: Nullable<HTMLImageElement> = this.images.get(path);
     if (retrieveImage) {
       return retrieveImage;
     } else {
-      return new Promise((resolve) => {
+      return new Promise((resolve, reject) => {
         const img = new Image();
-        img.src = getSpritesheetAsset(path);
         img.onload = () => {
           this.images.set(path, img);
           return resolve(img);
         };
+        img.onerror = () => reject(new Error(`Spritesheet ${path} could not be loaded.`));
+        img.src = getSpritesheetAsset(path);
       });
     }
   };

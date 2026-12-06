@@ -18,14 +18,9 @@ type SpriteManager = {
   clear: () => void;
 };
 
-type SpriteIntervalId = number;
-
 export class SpriteDrawer {
   private readonly drawer: GridDrawer;
-  private spriteMap: Map<SpriteIntervalId, SpriteManager> = new Map<
-    SpriteIntervalId,
-    SpriteManager
-  >([]);
+  private readonly spriteManagers: Set<SpriteManager> = new Set<SpriteManager>();
 
   public constructor(gridDrawer: GridDrawer) {
     this.drawer = gridDrawer;
@@ -35,12 +30,20 @@ export class SpriteDrawer {
     data.forEach((spriteData: SpriteData) => {
       const { sprite, cell, coordinates } = spriteData;
       const manager: SpriteManager = this.createSprite(sprite, cell, coordinates);
+      this.spriteManagers.add(manager);
       manager.draw();
     });
   }
 
+  public async loadSpritesheets(data: SpriteData[]): Promise<void> {
+    await Promise.all(
+      data.map((spriteData: SpriteData) => this.drawer.loadImage(spriteData.sprite.frames.path)),
+    );
+  }
+
   public clear(): void {
-    Array.from(this.spriteMap.values()).forEach((manager: SpriteManager) => manager.clear());
+    this.spriteManagers.forEach((manager: SpriteManager) => manager.clear());
+    this.spriteManagers.clear();
   }
 
   private createSprite(
@@ -64,10 +67,12 @@ export class SpriteDrawer {
     };
     const interval: number = Math.floor(1000 / sprite.fps);
     const initialDelay: number = Math.random() * 200;
-    let intervalRef: SpriteIntervalId | null = null;
+    let delayRef: number | null = null;
+    let intervalRef: number | null = null;
     const manager: SpriteManager = {
       draw: () => {
-        setTimeout(() => {
+        delayRef = window.setTimeout(() => {
+          delayRef = null;
           intervalRef = window.setInterval(() => {
             state.frameIndex++;
             if (state.frameIndex >= state.frames.length) {
@@ -78,13 +83,15 @@ export class SpriteDrawer {
             };
             this.drawer.drawElement(nextFrame, true);
           }, interval);
-          this.spriteMap.set(intervalRef, manager);
         }, initialDelay);
       },
       clear: () => {
+        if (delayRef !== null) {
+          window.clearTimeout(delayRef);
+          delayRef = null;
+        }
         if (intervalRef !== null) {
           window.clearInterval(intervalRef);
-          this.spriteMap.delete(intervalRef);
           intervalRef = null;
         }
       },

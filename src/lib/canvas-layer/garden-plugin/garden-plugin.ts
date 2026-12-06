@@ -19,9 +19,8 @@ export class GardenPlugin {
     number,
     Partial<GardenCanvasContexts>
   >();
-  private containers: Map<number, HTMLDivElement> = new Map<number, HTMLDivElement>();
-  private styles: Map<number, HTMLStyleElement> = new Map<number, HTMLStyleElement>();
   private terminates: Map<number, () => void> = new Map<number, () => void>();
+  private spriteDrawers: Map<number, SpriteDrawer[]> = new Map<number, SpriteDrawer[]>();
 
   public constructor(
     size: number,
@@ -74,10 +73,19 @@ export class GardenPlugin {
     });
 
     this.ctxs.set(seed, { tile: tileCtx, object: objectCtx, smallObject: smallObjectCtx });
-    this.containers.set(seed, canvasContainer);
-    this.styles.set(seed, style);
 
     container.appendChild(canvasContainer);
+
+    this.terminates.set(seed, () => {
+      this.spriteDrawers.get(seed)?.forEach((spriteDrawer: SpriteDrawer) => spriteDrawer.clear());
+
+      this.spriteDrawers.delete(seed);
+      this.ctxs.delete(seed);
+      this.terminates.delete(seed);
+
+      canvasContainer.remove();
+      style.remove();
+    });
 
     return seed;
   }
@@ -100,24 +108,16 @@ export class GardenPlugin {
 
     await tileDrawer.drawElements(data.tile);
     await stonesDrawer.drawElements(data.stones);
+    await treesSpriteDrawer.loadSpritesheets(data.trees);
+    await bushesSpriteDrawer.loadSpritesheets(data.bushes);
 
+    if (!this.terminates.has(seed)) {
+      return;
+    }
+
+    this.spriteDrawers.set(seed, [treesSpriteDrawer, bushesSpriteDrawer]);
     treesSpriteDrawer.drawSprites(data.trees);
     bushesSpriteDrawer.drawSprites(data.bushes);
-
-    this.terminates.set(seed, () => {
-      treesSpriteDrawer.clear();
-      bushesSpriteDrawer.clear();
-
-      const container: Nullable<HTMLDivElement> = this.containers.get(seed);
-      const style: Nullable<HTMLStyleElement> = this.styles.get(seed);
-
-      this.containers.delete(seed);
-      this.ctxs.delete(seed);
-      this.terminates.delete(seed);
-
-      container?.remove();
-      style?.remove();
-    });
   }
 
   public async terminate(seed: number): Promise<void> {

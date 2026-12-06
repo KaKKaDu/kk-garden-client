@@ -59,14 +59,7 @@ export const GardenVisualisation = ({
       );
       seed = plugin.init(container);
 
-      void plugin
-        .draw(seed, drawData)
-        .then(async (): Promise<void> => {
-          if (isDisposed && plugin !== null && seed !== null) {
-            await plugin.terminate(seed);
-          }
-        })
-        .catch(reportError);
+      void plugin.draw(seed, drawData).catch(reportError);
     } catch (error: unknown) {
       reportError(error);
     }

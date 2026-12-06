@@ -29,7 +29,8 @@ server, and an optional size in pixels, 512 by default.
 1. The shared `gardenDrawDataTransformer` turns the JSON into drawing data with sprite references. The grid sizes
    become `GridConstants` objects.
 2. A new `GardenPlugin` creates the canvases inside the component's `div` and draws the garden.
-3. When the component closes, or its data changes, the plugin removes its canvases and stops the animations.
+3. When the component closes, or its data changes, the plugin removes its canvases and its `<style>` element and
+   stops the animations. This works at any moment, also while the garden is still loading.
 
 If anything fails, the component logs the error and shows "This garden visualisation could not be displayed." in place
 of the picture. Otherwise the picture has the `img` role and a label, so screen readers can name it.
@@ -53,12 +54,15 @@ stay sharp at any width.
 
 - `CanvasContext` holds a canvas's 2D context and sets its size.
 - `GridDrawer` draws one element: it loads the sprite sheet once and caches it, then copies the element's part of the
-  sheet into its cell. `drawElements` groups the elements by their layer index and draws the groups from low to high,
+  sheet into its cell. A sheet that cannot be loaded rejects with an error, so the component shows its message. `drawElements` groups the elements by their layer index and draws the groups from low to high,
   so higher elements cover lower ones.
 - `SpriteDrawer` animates bushes and trees. Each sprite starts after a random delay of up to 200 ms, so they do not
-  move in step, and then redraws its next frame at the sprite's frame rate.
+  move in step, and then redraws its next frame at the sprite's frame rate. `clear` cancels both the waiting delays
+  and the running timers.
 
-The plugin draws the ground first, then the stones, and then starts the bush and tree animations.
+The plugin draws the ground first, then the stones, then loads the bush and tree sprite sheets, and then starts their
+animations. `GardenPlugin.init` registers the clean-up before anything is drawn. If the garden was closed while it
+loaded, `draw` stops before the animations start.
 
 ## Why it was done this way
 
@@ -78,6 +82,5 @@ The plugin draws the ground first, then the stones, and then starts the bush and
 
 ## Limits
 
-- If a sprite sheet fails to load, its drawing waits forever and no error is shown.
-- An animation that has not started yet when the garden closes keeps running in the background.
-- The `<style>` element stays in the page if drawing never finishes.
+- The ground and stones may still be drawn on the removed canvas when the garden closes during loading. Nothing is
+  shown, and the canvas is freed once that drawing ends.
