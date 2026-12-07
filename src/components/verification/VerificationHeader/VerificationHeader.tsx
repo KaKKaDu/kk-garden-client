@@ -7,15 +7,24 @@ import {
   getVerificationCertificateClassName,
   getVerificationProfileBioClassName,
   getVerificationProfileNameClassName,
+  getVerificationSealClassName,
   verificationHeaderClassNames as classNames,
 } from './verification-header.styles';
+import type { VerificationHeaderState } from './verification-header.types';
 import { verificationHeaderTexts as texts } from './texts';
 
 type VerificationHeaderProps = {
-  isWarning: boolean;
+  state: VerificationHeaderState;
 };
 
-export const VerificationHeader = ({ isWarning }: VerificationHeaderProps): ReactNode => {
+const statementTexts: Record<VerificationHeaderState, string> = {
+  checking: texts.integrityCheckingFor,
+  unverified: texts.integrityNotCheckedFor,
+  warning: texts.integrityNotFullyProvenFor,
+  proven: texts.integrityProvenFor,
+};
+
+export const VerificationHeader = ({ state }: VerificationHeaderProps): ReactNode => {
   const profile = useProfileStore((state) => state.profile);
   const {
     isRevealed,
@@ -51,7 +60,7 @@ export const VerificationHeader = ({ isWarning }: VerificationHeaderProps): Reac
 
   return (
     <header className={classNames.header}>
-      <div className={getVerificationCertificateClassName(isWarning)}>
+      <div aria-busy={state === 'checking'} className={getVerificationCertificateClassName(state)}>
         <h1 className={classNames.srOnly} id="verification-title">
           {texts.certificateLabel}
         </h1>
@@ -78,7 +87,7 @@ export const VerificationHeader = ({ isWarning }: VerificationHeaderProps): Reac
           )}
           {profile?.configured === true ? (
             <div className={classNames.profileDetails}>
-              <p className={classNames.ownershipStatement}>{texts.integrityProvenFor}</p>
+              <p className={classNames.ownershipStatement}>{statementTexts[state]}</p>
               <p className={profileNameClassName}>{profile.displayName}</p>
               {profile.lookupCode ? (
                 <p className={classNames.lookupCode}>
@@ -98,9 +107,13 @@ export const VerificationHeader = ({ isWarning }: VerificationHeaderProps): Reac
             </div>
           ) : null}
         </div>
-        {!isWarning ? (
+        {state === 'checking' || state === 'proven' ? (
           <div className={classNames.certificateAction}>
-            <ProjectStyleMenuIcon className={classNames.icon} name="certificateLarge" />
+            <ProjectStyleMenuIcon
+              key={state}
+              className={getVerificationSealClassName(state)}
+              name="certificateLarge"
+            />
           </div>
         ) : null}
       </div>

@@ -39,6 +39,7 @@ describe('useVerificationView', () => {
     expect(view()).toMatchObject({
       hasResponse: false,
       hasGarden: false,
+      headerState: 'checking',
       isWarning: false,
       percentage: null,
       progressWidth: '0%',
@@ -56,6 +57,7 @@ describe('useVerificationView', () => {
     expect(result).toMatchObject({
       hasResponse: true,
       hasGarden: true,
+      headerState: 'proven',
       isWarning: false,
       progressWidth: '100%',
     });
@@ -74,7 +76,12 @@ describe('useVerificationView', () => {
   it('warns below 100 and knows when there is no garden', () => {
     state.response = verifyResponse(14, { ownershipExists: 'failed', signatureExists: 'blocked' });
 
-    expect(view()).toMatchObject({ isWarning: true, hasGarden: false, percentage: 14 });
+    expect(view()).toMatchObject({
+      headerState: 'warning',
+      isWarning: true,
+      hasGarden: false,
+      percentage: 14,
+    });
   });
 
   it('blocks the button while checking or without an account', () => {
@@ -85,10 +92,11 @@ describe('useVerificationView', () => {
     expect(view().isRunCheckDisabled).toBe(true);
   });
 
-  it('offers "Check again" after an error, without a warning', () => {
+  it('offers "Check again" after an error and marks the certificate as not checked', () => {
     state.error = 'Server down';
 
     expect(view()).toMatchObject({
+      headerState: 'unverified',
       runButtonText: 'Check again',
       isWarning: false,
       hasResponse: false,

@@ -16,7 +16,7 @@ export const VerificationView = (): ReactNode => {
   return (
     <main className={classNames.main}>
       <section aria-labelledby="verification-title" className={classNames.section}>
-        <VerificationHeader isWarning={view.isWarning} />
+        <VerificationHeader state={view.headerState} />
         <section aria-label={texts.resultsLabel} className={classNames.results}>
           {view.hasResponse && !view.hasGarden ? (
             <div className={classNames.noGardenPanel} role="status">

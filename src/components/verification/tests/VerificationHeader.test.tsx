@@ -4,7 +4,9 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import type { ProfileOwnerResponse } from '@kk-garden/shared/schemas';
 
 jest.unstable_mockModule('@/components/header/ProjectStyleMenuIcon/ProjectStyleMenuIcon', () => ({
-  ProjectStyleMenuIcon: ({ name }: { name: string }) => <i data-icon={name} />,
+  ProjectStyleMenuIcon: ({ className, name }: { className?: string; name: string }) => (
+    <i className={className} data-icon={name} />
+  ),
 }));
 
 const { useProfileStore } = await import('@/features/profile/store/profile.store');
@@ -26,14 +28,14 @@ describe('VerificationHeader', () => {
   });
 
   it('names the certificate for screen readers', () => {
-    render(<VerificationHeader isWarning={false} />);
+    render(<VerificationHeader state="proven" />);
 
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Integrity certificate');
     expect(screen.getByRole('heading').id).toBe('verification-title');
   });
 
   it('shows the profile with avatar and lookup code', () => {
-    render(<VerificationHeader isWarning={false} />);
+    render(<VerificationHeader state="proven" />);
 
     expect(screen.getByText('The integrity proven for')).toBeTruthy();
     expect(screen.getByText('Rose Gardener')).toBeTruthy();
@@ -42,7 +44,7 @@ describe('VerificationHeader', () => {
   });
 
   it('reveals and hides the bio from the avatar button', async () => {
-    render(<VerificationHeader isWarning={false} />);
+    render(<VerificationHeader state="proven" />);
     const button = screen.getByRole('button', { name: 'Show profile bio for Rose Gardener' });
     expect(document.querySelector('blockquote')?.getAttribute('aria-hidden')).toBe('true');
 
@@ -55,7 +57,7 @@ describe('VerificationHeader', () => {
   it('has no bio button without a bio', () => {
     useProfileStore.setState({ profile: { ...profile, bio: undefined } as ProfileOwnerResponse });
 
-    render(<VerificationHeader isWarning={false} />);
+    render(<VerificationHeader state="proven" />);
 
     expect(screen.queryByRole('button')).toBeNull();
     expect(document.querySelector('blockquote')).toBeNull();
@@ -64,17 +66,39 @@ describe('VerificationHeader', () => {
   it('shows only a placeholder avatar without a set-up profile', () => {
     useProfileStore.setState({ profile: null });
 
-    render(<VerificationHeader isWarning={false} />);
+    render(<VerificationHeader state="proven" />);
 
     expect(screen.queryByText('The integrity proven for')).toBeNull();
     expect(document.querySelector('img')).toBeNull();
   });
 
-  it('shows the certificate badge only without a warning', () => {
-    const { rerender } = render(<VerificationHeader isWarning={false} />);
-    expect(document.querySelector('[data-icon="certificateLarge"]')).not.toBeNull();
+  it('shows a pending certificate with a pulsing seal while checking', () => {
+    render(<VerificationHeader state="checking" />);
 
-    rerender(<VerificationHeader isWarning />);
+    expect(screen.getByText('Checking the integrity for')).toBeTruthy();
+    expect(screen.queryByText('The integrity proven for')).toBeNull();
+    expect(document.querySelector('[aria-busy="true"]')).not.toBeNull();
+    expect(document.querySelector('[data-icon="certificateLarge"]')?.className).toContain(
+      'animate-pulse',
+    );
+  });
+
+  it('stamps the seal only for a proven result', () => {
+    const { rerender } = render(<VerificationHeader state="proven" />);
+    const seal = document.querySelector('[data-icon="certificateLarge"]');
+    expect(seal?.className).toContain('zoom-in-75');
+    expect(seal?.className).not.toContain('animate-pulse');
+    expect(document.querySelector('[aria-busy="true"]')).toBeNull();
+
+    rerender(<VerificationHeader state="warning" />);
+    expect(screen.getByText('The integrity is not fully proven for')).toBeTruthy();
+    expect(document.querySelector('[data-icon="certificateLarge"]')).toBeNull();
+  });
+
+  it('says the check could not run after an error, without a seal', () => {
+    render(<VerificationHeader state="unverified" />);
+
+    expect(screen.getByText('The integrity could not be checked for')).toBeTruthy();
     expect(document.querySelector('[data-icon="certificateLarge"]')).toBeNull();
   });
 });

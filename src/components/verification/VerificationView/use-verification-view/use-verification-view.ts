@@ -6,6 +6,7 @@ import {
   ownershipVerificationPointKeys,
   type OwnershipVerificationPointKey,
 } from '@/features/ownership/constants/ownership-verification.constants';
+import type { VerificationHeaderState } from '../../VerificationHeader/verification-header.types';
 import { verificationActionsTexts } from '../../VerificationActions/texts';
 import { verificationCheckLabels } from '../../VerificationCheckList/texts';
 import type { VerificationCheckViewModel } from '../../VerificationCheckList/verification-check-list.types';
@@ -33,6 +34,17 @@ export const useVerificationView = (): VerificationViewModel => {
   const isWarning: boolean = useMemo(
     (): boolean => response !== null && response.percentage !== 100,
     [response],
+  );
+  const headerState: VerificationHeaderState = useMemo(
+    (): VerificationHeaderState =>
+      response !== null
+        ? response.percentage === 100
+          ? 'proven'
+          : 'warning'
+        : error !== null
+          ? 'unverified'
+          : 'checking',
+    [error, response],
   );
   const percentage: number | null = useMemo(
     (): number | null => response?.percentage ?? null,
@@ -73,6 +85,7 @@ export const useVerificationView = (): VerificationViewModel => {
       error,
       hasGarden,
       hasResponse,
+      headerState,
       isAuthPending,
       isChecking,
       isRunCheckDisabled,
@@ -88,6 +101,7 @@ export const useVerificationView = (): VerificationViewModel => {
       error,
       hasGarden,
       hasResponse,
+      headerState,
       isAuthPending,
       isChecking,
       isRunCheckDisabled,

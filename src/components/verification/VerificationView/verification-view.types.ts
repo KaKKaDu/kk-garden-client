@@ -1,3 +1,4 @@
+import type { VerificationHeaderState } from '../VerificationHeader/verification-header.types';
 import type { VerificationCheckViewModel } from '../VerificationCheckList/verification-check-list.types';
 
 export type VerificationViewModel = {
@@ -6,6 +7,7 @@ export type VerificationViewModel = {
   error: string | null;
   hasGarden: boolean;
   hasResponse: boolean;
+  headerState: VerificationHeaderState;
   isAuthPending: boolean;
   isChecking: boolean;
   isRunCheckDisabled: boolean;

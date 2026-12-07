@@ -45,13 +45,23 @@ an integrity certificate with a score, a pass or warning notice and the detail o
 
 | Component               | What it shows                                                                                                                                  |
 | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| `VerificationHeader`    | The certificate: the user's picture, "The integrity proven for", the name and the profile code.                                                |
+| `VerificationHeader`    | The certificate: the user's picture, a statement that follows the check, the name and the profile code.                                        |
 | `VerificationScore`     | The score, a progress bar and a pass notice, or a warning that asks to contact the administrators.                                             |
 | `VerificationCheckList` | The seven checks.                                                                                                                              |
 | `VerificationCheckItem` | One check as a foldable row: an icon and **Passed**, **Failed** or **Blocked**, and when opened a description and the server's detail, if any. |
 | `VerificationActions`   | The button, the account status and any request error.                                                                                          |
 
-The certificate turns red in the warning state and loses its seal icon. If the user has written a bio, clicking the
+The certificate has four states, chosen by `useVerificationView` as `headerState`:
+
+- **checking:** no result yet. The card has a dashed outline, the statement reads "Checking the integrity for" and
+  the seal is a faded, pulsing outline. The card is marked `aria-busy`. Running the check again returns to this state.
+- **proven:** a 100% result. The card takes the accent colour, the statement reads "The integrity proven for" and the
+  seal is stamped in with a short zoom and fade.
+- **warning:** a result below 100%. The card turns red, reads "The integrity is not fully proven for" and has no seal.
+- **unverified:** the request failed. The card stays outlined, reads "The integrity could not be checked for" and has
+  no seal; the error is shown under the button.
+
+Animations are turned off for users who prefer reduced motion. If the user has written a bio, clicking the
 picture reveals it. The reveal state comes from `useProfileReveal`, the same hook the garden certificate header
 uses; this header reveals only when a bio exists.
 

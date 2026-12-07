@@ -12,9 +12,7 @@ jest.unstable_mockModule(
   () => ({ useVerificationView: () => view }),
 );
 jest.unstable_mockModule('@/components/verification/VerificationHeader/VerificationHeader', () => ({
-  VerificationHeader: ({ isWarning }: { isWarning: boolean }) => (
-    <header data-warning={String(isWarning)} />
-  ),
+  VerificationHeader: ({ state }: { state: string }) => <header data-state={state} />,
 }));
 jest.unstable_mockModule('@/components/verification/VerificationScore/VerificationScore', () => ({
   VerificationScore: ({ percentage }: { percentage: number }) => <p>score {percentage}</p>,
@@ -47,6 +45,7 @@ describe('VerificationView', () => {
       error: null,
       hasGarden: false,
       hasResponse: false,
+      headerState: 'checking',
       isAuthPending: false,
       isChecking: true,
       isRunCheckDisabled: true,
@@ -83,14 +82,14 @@ describe('VerificationView', () => {
   });
 
   it('says when no garden ownership was found', () => {
-    view = { ...view, hasResponse: true, percentage: 14, isWarning: true };
+    view = { ...view, hasResponse: true, percentage: 14, isWarning: true, headerState: 'warning' };
 
     render(<VerificationView />);
 
     expect(screen.getByRole('status').textContent).toBe(
       'No garden ownership record was found. Some verification points may be blocked.',
     );
-    expect(document.querySelector('header')?.getAttribute('data-warning')).toBe('true');
+    expect(document.querySelector('header')?.getAttribute('data-state')).toBe('warning');
   });
 
   it('passes the action state through', () => {

@@ -1,4 +1,5 @@
 import { cn } from '@/utils/class-names.utils';
+import type { VerificationHeaderState } from './verification-header.types';
 
 export const verificationHeaderClassNames = {
   header: cn('w-full'),
@@ -8,6 +9,7 @@ export const verificationHeaderClassNames = {
     'shadow-[var(--component-shadow-moderate)]',
   ),
   certificateNormal: cn('border-accent/60 bg-accent/50'),
+  certificatePending: cn('border-dashed border-primary/30 bg-card/60'),
   certificateWarning: cn(
     'border-destructive/50 bg-gradient-to-br from-destructive/10 via-card to-destructive/5',
   ),
@@ -40,15 +42,27 @@ export const verificationHeaderClassNames = {
   ),
   certificateAction: cn('flex min-w-20 justify-center sm:justify-self-end'),
   icon: cn('size-20 sm:size-24'),
+  sealPending: cn('animate-pulse opacity-30 grayscale motion-reduce:animate-none'),
+  sealProven: cn('animate-in fade-in zoom-in-75 duration-500 motion-reduce:animate-none'),
   srOnly: cn('sr-only'),
 } as const;
 
-export const getVerificationCertificateClassName = (isWarning: boolean): string =>
+export const getVerificationCertificateClassName = (state: VerificationHeaderState): string =>
   cn(
     verificationHeaderClassNames.profileCard,
-    isWarning
-      ? verificationHeaderClassNames.certificateWarning
-      : verificationHeaderClassNames.certificateNormal,
+    state === 'proven'
+      ? verificationHeaderClassNames.certificateNormal
+      : state === 'warning'
+        ? verificationHeaderClassNames.certificateWarning
+        : verificationHeaderClassNames.certificatePending,
+  );
+
+export const getVerificationSealClassName = (state: VerificationHeaderState): string =>
+  cn(
+    verificationHeaderClassNames.icon,
+    state === 'proven'
+      ? verificationHeaderClassNames.sealProven
+      : verificationHeaderClassNames.sealPending,
   );
 
 export const getVerificationProfileNameClassName = (isExpanded: boolean): string =>
