@@ -99,6 +99,20 @@ npm run build
 npm start
 ```
 
+For deployment, build the Docker image. `NEXT_PUBLIC_*` values are copied into
+the code at build time, so pass them as build arguments and build again when
+they change:
+
+```sh
+docker build \
+  --build-arg NEXT_PUBLIC_API_BASE_URL=https://api.example.com \
+  --build-arg NEXT_PUBLIC_SITE_URL=https://example.com \
+  -t kk-client .
+docker run -p 3000:3000 kk-client
+```
+
+The image uses the standalone output of Next.js and listens on port 3000.
+
 The backend is started separately from its own package and has additional
 configuration requirements.
 

@@ -49,6 +49,12 @@ for text files and the helper that joins Tailwind class names.
 Each service has a container file that creates one instance and returns it from a `get...Service` function, so the
 whole client shares the same instance.
 
+**Docker image.** `next.config.ts` sets `output: 'standalone'`, so the build produces a small `server.js` with only the
+packages the pages need. The `Dockerfile` takes both settings as build arguments, checks them with `env-validate.ts`,
+builds the app, and copies only the standalone output, the static files and `public/` into the final image, which runs
+as the unprivileged `node` user. Because the settings are copied into the code at build time, one image works with one
+API address and one site address; another address needs another build.
+
 ## Why it was done this way
 
 - **Check settings early.** A wrong API address would show up only as failed requests in the browser. Checking it
