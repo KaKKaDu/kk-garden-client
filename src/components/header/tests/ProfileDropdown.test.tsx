@@ -84,12 +84,13 @@ describe('ProfileDropdown', () => {
     await waitFor(() => expect(screen.getByRole('alert').textContent).toBe('Profile service down'));
   });
 
-  it('offers to copy the lookup code', async () => {
+  it('copies the lookup code and keeps the menu open', async () => {
     await openMenu();
     const item = await screen.findByRole('menuitem', { name: 'Copy lookup code' });
 
     await act(async () => fireEvent.click(item));
 
+    expect(screen.getByRole('menu')).toBeTruthy();
     expect(item.textContent).toContain('ABCDEFGHJKMNPQRS');
     expect(copyLookupCode).toHaveBeenCalledTimes(1);
   });
@@ -128,30 +129,18 @@ describe('ProfileDropdown', () => {
     errors.mockRestore();
   });
 
-  it('logs a failed log-out and shows the error when the menu is opened again', async () => {
+  it('keeps the menu open and shows a failed log-out there', async () => {
     signOut.mockResolvedValue(fail('session store down'));
     await openMenu();
 
     await act(async () => fireEvent.click(screen.getByRole('menuitem', { name: 'Log out' })));
-    await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: 'Open profile menu' }));
-    });
 
+    expect(screen.getByRole('menu')).toBeTruthy();
     expect(screen.getByRole('alert').textContent).toBe('Could not log out. Please try again.');
     expect(report).toHaveBeenCalledWith(
       'auth.signOut',
       expect.objectContaining({ success: false }),
     );
     expect(useProfileStore.getState().profile).not.toBeNull();
-  });
-
-  // Issue 1 in ISSUES-tests-modules-31-42.md: the item closes the menu that holds the error.
-  it.failing('shows the log-out error without reopening the menu', async () => {
-    signOut.mockResolvedValue(fail('session store down'));
-    await openMenu();
-
-    await act(async () => fireEvent.click(screen.getByRole('menuitem', { name: 'Log out' })));
-
-    expect(screen.getByRole('alert').textContent).toBe('Could not log out. Please try again.');
   });
 });

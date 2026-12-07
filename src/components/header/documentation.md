@@ -30,7 +30,8 @@ profile menu. On phones the column folds away behind the logo and opens over the
    its address, icon and label from `Header`.
 4. `ProfileDropdown` loads the profile when the menu appears and keeps it in the profile store. Its menu shows the
    picture and name, the profile code with a copy button, and links to edit the profile, log out and delete the
-   account. Logging out clears the stored profile and reloads the sign-in page.
+   account. Logging out clears the stored profile and reloads the sign-in page. The copy and log-out items keep the
+   menu open, so "copied", "Signing out..." and their errors are shown where the user clicked.
 5. On wide screens all buttons are always visible. On screens up to 767 pixels wide only the logo is visible. Pressing
    it opens the column with a short slide and fade, a darkened backdrop and a close button. Choosing a page, pressing
    the backdrop or the close button, or making the window wide closes it again.

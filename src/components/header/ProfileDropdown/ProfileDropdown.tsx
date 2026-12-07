@@ -193,6 +193,7 @@ export const ProfileDropdown = ({
           <DropdownMenuItem
             aria-label={copiedLabel}
             className={classNames.lookupCodeAction}
+            closeOnClick={false}
             onClick={copyLookupCode}
           >
             <span className={classNames.lookupCode}>{lookupCode}</span>
@@ -212,7 +213,7 @@ export const ProfileDropdown = ({
           {texts.editProfile}
         </DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuItem disabled={isSigningOut} onClick={handleSignOut}>
+        <DropdownMenuItem closeOnClick={false} disabled={isSigningOut} onClick={handleSignOut}>
           {signOutIcon}
           {signOutLabel}
         </DropdownMenuItem>
