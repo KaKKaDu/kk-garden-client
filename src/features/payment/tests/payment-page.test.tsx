@@ -8,9 +8,6 @@ jest.unstable_mockModule('@/services/metadata/metadata.container', () => ({
 jest.unstable_mockModule('@/components/payment/PaymentView/PaymentView', () => ({
   PaymentView: () => <main>payment view</main>,
 }));
-jest.unstable_mockModule('@/components/metadata/RequestTimeMarker/RequestTimeMarker', () => ({
-  RequestTimeMarker: () => <span>marker</span>,
-}));
 
 const { default: PaymentPage, generateMetadata } = await import('@/app/(main)/payment/page');
 
@@ -20,9 +17,7 @@ describe('PaymentPage', () => {
     expect(formPageMeta).toHaveBeenCalledWith('payment');
   });
 
-  it('renders the payment view and the request time marker', () => {
-    expect(renderToStaticMarkup(<PaymentPage />)).toBe(
-      '<main>payment view</main><span>marker</span>',
-    );
+  it('renders the payment view', () => {
+    expect(renderToStaticMarkup(<PaymentPage />)).toBe('<main>payment view</main>');
   });
 });

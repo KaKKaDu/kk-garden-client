@@ -20,9 +20,6 @@ jest.unstable_mockModule(
 jest.unstable_mockModule('@/components/assignment/AssignmentFlow/AssignmentFlow', () => ({
   AssignmentFlow: () => <p>assignment flow</p>,
 }));
-jest.unstable_mockModule('@/components/metadata/RequestTimeMarker/RequestTimeMarker', () => ({
-  RequestTimeMarker: () => <span>marker</span>,
-}));
 
 const page = await import('@/app/(main)/assign/page');
 
@@ -40,6 +37,5 @@ describe('AssignPage', () => {
 
     expect(html).toContain('<section data-status="not-assigned"><p>assignment flow</p></section>');
     expect(html).toContain('<section data-status="assigned"><p>assigned block</p></section>');
-    expect(html.endsWith('<span>marker</span>')).toBe(true);
   });
 });

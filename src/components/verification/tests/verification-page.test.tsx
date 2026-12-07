@@ -8,9 +8,6 @@ jest.unstable_mockModule('@/services/metadata/metadata.container', () => ({
 jest.unstable_mockModule('@/components/verification/VerificationView/VerificationView', () => ({
   VerificationView: () => <main>verification view</main>,
 }));
-jest.unstable_mockModule('@/components/metadata/RequestTimeMarker/RequestTimeMarker', () => ({
-  RequestTimeMarker: () => <span>marker</span>,
-}));
 
 const page = await import('@/app/(main)/verification/page');
 
@@ -19,9 +16,7 @@ describe('VerificationPage', () => {
     expect(await page.generateMetadata()).toEqual({ title: 'verification' });
   });
 
-  it('renders the verification view and the request time marker', () => {
-    expect(renderToStaticMarkup(<page.default />)).toBe(
-      '<main>verification view</main><span>marker</span>',
-    );
+  it('renders the verification view', () => {
+    expect(renderToStaticMarkup(<page.default />)).toBe('<main>verification view</main>');
   });
 });

@@ -30,9 +30,6 @@ jest.unstable_mockModule(
   '@/components/ownership/OwnershipCheckLoading/OwnershipCheckLoading',
   () => ({ OwnershipCheckLoading: stub('check-loading') }),
 );
-jest.unstable_mockModule('@/components/metadata/RequestTimeMarker/RequestTimeMarker', () => ({
-  RequestTimeMarker: stub('request-time-marker'),
-}));
 
 const { default: Home, generateMetadata } = await import('@/app/(main)/page');
 
@@ -60,9 +57,7 @@ describe('Home page', () => {
     expect(html).toContain('<section data-status="assigned"><i>assigned-view</i></section>');
   });
 
-  it('adds the request-time marker after the main content', () => {
-    const html = renderToStaticMarkup(<Home />);
-
-    expect(html.endsWith('</main><i>request-time-marker</i>')).toBe(true);
+  it('ends with the main content', () => {
+    expect(renderToStaticMarkup(<Home />).endsWith('</main>')).toBe(true);
   });
 });

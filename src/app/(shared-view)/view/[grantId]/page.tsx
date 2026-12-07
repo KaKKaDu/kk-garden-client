@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { SharedGardenAccess } from '@/components/ownership/SharedGardenAccess/SharedGardenAccess';
-import { RequestTimeMarker } from '@/components/metadata/RequestTimeMarker/RequestTimeMarker';
 import { getMetadataService } from '@/services/metadata/metadata.container';
 
 type SharedGardenPageProps = {
@@ -17,10 +16,5 @@ export default async function SharedGardenPage({
   params,
 }: SharedGardenPageProps): Promise<ReactNode> {
   const { grantId } = await params;
-  return (
-    <>
-      <SharedGardenAccess grantId={grantId} />
-      <RequestTimeMarker />
-    </>
-  );
+  return <SharedGardenAccess grantId={grantId} />;
 }

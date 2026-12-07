@@ -64,7 +64,10 @@ the system for less motion, the circles stop moving and stay faint.
    page and the sign-in page. Shared garden pages tell crawlers not to index them.
 5. `RequestTimeMarker` waits for `connection()` inside a `Suspense` boundary. With `cacheComponents` turned on, Next.js
    would otherwise try to render the page once at build time. The marker tells it that the page depends on the request,
-   which the personalised metadata needs.
+   which the personalised metadata needs. It sits in the `(main)` and `(shared-view)` layouts, next to `AuthOnly` and
+   not inside it. `AuthOnly` renders nothing on the server, so a marker inside it is never seen while the page is built,
+   and `next build` stops with "uncached or runtime data in `generateMetadata()`". The development server does not run
+   this check, which is why the error showed up only in the first production build.
 6. `next.config.ts` sets `experimental.instantInsights.validationLevel` to `'manual-warning'`. The dev server's
    instant navigation check then runs only for segments that export `instant`, and no segment does. That check lets
    `connection()` finish, so it does not see the marker and reported every named title as "uncached data in
@@ -94,5 +97,8 @@ the system for less motion, the circles stop moving and stay faint.
 ## Limits
 
 - Pages that show a name make one extra request to the API on every page load.
+- The Next.js server can only pass on the session cookie if the browser sends it to the client's own address. In
+  production this works when the client and the API share one domain, such as `example.com` and `api.example.com`, and
+  the API sets `AUTH_COOKIE_DOMAIN`. Otherwise every title is shown without a name.
 - `typography.css` sets the same font as the Tailwind theme. It is kept because removing it could change the order in
   which the browser applies the two rules.

@@ -8,9 +8,6 @@ jest.unstable_mockModule('@/services/metadata/metadata.container', () => ({
 jest.unstable_mockModule('@/components/profile/ProfileEditForm/ProfileEditForm', () => ({
   ProfileEditForm: () => <form>profile form</form>,
 }));
-jest.unstable_mockModule('@/components/metadata/RequestTimeMarker/RequestTimeMarker', () => ({
-  RequestTimeMarker: () => <span>marker</span>,
-}));
 
 const { default: EditProfilePage, generateMetadata } = await import('@/app/(main)/profile/page');
 
@@ -20,9 +17,9 @@ describe('EditProfilePage', () => {
     expect(formPageMeta).toHaveBeenCalledWith('profile');
   });
 
-  it('renders the form inside main, then the request time marker', () => {
+  it('renders the form inside main', () => {
     expect(renderToStaticMarkup(<EditProfilePage />)).toMatch(
-      /^<main class="[^"]*"><form>profile form<\/form><\/main><span>marker<\/span>$/,
+      /^<main class="[^"]*"><form>profile form<\/form><\/main>$/,
     );
   });
 });

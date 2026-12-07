@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { RequestTimeMarker } from '@/components/metadata/RequestTimeMarker/RequestTimeMarker';
 import { AuthOnly } from '@/components/auth/AuthOnly/AuthOnly';
 
 type SharedViewLayoutProps = {
@@ -6,5 +7,10 @@ type SharedViewLayoutProps = {
 };
 
 export default function SharedViewLayout({ children }: SharedViewLayoutProps): ReactNode {
-  return <AuthOnly strict>{children}</AuthOnly>;
+  return (
+    <>
+      <AuthOnly strict>{children}</AuthOnly>
+      <RequestTimeMarker />
+    </>
+  );
 }

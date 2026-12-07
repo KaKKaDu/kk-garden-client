@@ -20,6 +20,10 @@ jest.unstable_mockModule(
   }),
 );
 
+jest.unstable_mockModule('@/components/metadata/RequestTimeMarker/RequestTimeMarker', () => ({
+  RequestTimeMarker: () => <span>marker</span>,
+}));
+
 const { default: MainLayout } = await import('@/app/(main)/layout');
 const { mainLayoutClassNames } = await import('@/app/(main)/main-layout.styles');
 
@@ -49,5 +53,10 @@ describe('MainLayout', () => {
     const ambient = html.slice(html.indexOf('aria-hidden="true"'), html.indexOf('<header>'));
 
     expect(ambient.match(/<span/g)).toHaveLength(5);
+  });
+
+  it('adds the request time marker after the auth guard', () => {
+    expect(html.endsWith('</div><span>marker</span>')).toBe(true);
+    expect(html.indexOf('<span>marker</span>')).toBeGreaterThan(html.lastIndexOf('page content'));
   });
 });
