@@ -11,17 +11,17 @@ const { aboutViewTexts: texts } = await import('../AboutView/texts');
 const { legalContact } = await import('@/features/legal/constants/legal-contact.constants');
 
 describe('AboutView', () => {
-  it('names the application in the only top-level heading', () => {
+  it('names the application in a link back to the home page', () => {
+    render(<AboutView />);
+
+    expect(screen.getByRole('link', { name: '2k-garden' }).getAttribute('href')).toBe('/');
+  });
+
+  it('explains the purpose of the application under the only top-level heading', () => {
     render(<AboutView />);
 
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
-    expect(screen.getByRole('heading', { level: 1, name: '2k-garden' })).toBeTruthy();
-  });
-
-  it('explains the purpose of the application under its own title', () => {
-    render(<AboutView />);
-
-    expect(screen.getByRole('heading', { level: 2, name: texts.introTitle })).toBeTruthy();
+    expect(screen.getByRole('heading', { level: 1, name: texts.introTitle })).toBeTruthy();
     expect(screen.getByText(texts.summary)).toBeTruthy();
   });
 

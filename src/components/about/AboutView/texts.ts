@@ -2,7 +2,6 @@ import { legalContact } from '@/features/legal/constants/legal-contact.constants
 import type { StaticTexts } from '@/types/static-texts.types';
 
 export const aboutViewTexts = {
-  brand: '2k-garden',
   introTitle: 'Room for what truly matters',
   summary:
     'Some things matter not for what they do, but for what they mean. 2k-garden is a web application that gives you a pixel-art garden of your own: grown once, never repeated, and quietly, provably yours.',

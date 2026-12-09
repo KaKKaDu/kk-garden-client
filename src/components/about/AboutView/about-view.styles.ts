@@ -9,8 +9,6 @@ export const aboutViewClassNames = {
     'rounded-3xl shadow-[var(--component-shadow-large)]',
   ),
   header: cn('flex flex-col', 'gap-5'),
-  brandRow: cn('flex items-center', 'gap-4'),
-  brandName: cn('text-4xl font-semibold tracking-tight'),
   intro: cn(
     'flex flex-col',
     'gap-2 p-5',

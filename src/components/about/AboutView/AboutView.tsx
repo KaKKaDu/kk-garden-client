@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { BrandMark } from '@/components/brand-mark/BrandMark/BrandMark';
+import { BrandHomeLink } from '@/components/brand-mark/BrandHomeLink/BrandHomeLink';
 import { LegalLinks } from '@/components/legal/LegalLinks/LegalLinks';
 import { Button } from '@/components/ui/button';
 import type { AboutFeature } from '@/features/about/types/about-feature.types';
@@ -15,12 +15,9 @@ export const AboutView = (): ReactNode => (
   <main className={classNames.main}>
     <article className={classNames.card}>
       <header className={classNames.header}>
-        <div className={classNames.brandRow}>
-          <BrandMark size="large" />
-          <h1 className={classNames.brandName}>{texts.brand}</h1>
-        </div>
+        <BrandHomeLink />
         <section className={classNames.intro}>
-          <h2 className={classNames.introTitle}>{texts.introTitle}</h2>
+          <h1 className={classNames.introTitle}>{texts.introTitle}</h1>
           <p className={classNames.summary}>{texts.summary}</p>
         </section>
       </header>

@@ -28,8 +28,8 @@ sign-in page, the privacy policy and the terms of service, and it is in the site
    `AuthOnly` nor `NoAuthOnly` wraps it: signed-in and signed-out visitors, and crawlers, see the same page.
 2. The page only asks `MetadataService` for its title and description and renders `AboutView`. It reads no cookies and
    calls no API, so Next.js renders it once at build time and serves it as static HTML.
-3. `AboutView` draws one card: the brand mark next to the application name as the only first-level heading, the
-   summary, a grid of feature tiles, two short notes, a button-styled link to the sign-in page and `LegalLinks` in the
+3. `AboutView` draws one card: `BrandHomeLink`, the same small brand mark and name that open the legal pages, which
+   leads to the home page, then the summary under the only first-level heading, a grid of feature tiles, two short notes, a button-styled link to the sign-in page and `LegalLinks` in the
    footer.
 4. The features are kept in `texts.ts` as an object of title and description pairs. The view turns the object into an
    array once, when the module loads, and draws one tile per entry. Every tile uses the accent colour: a tinted
@@ -55,8 +55,10 @@ sign-in page, the privacy policy and the terms of service, and it is in the site
 - **Meaning over mechanics.** The feature texts speak about what owning a garden means: something one of a kind, proven
   to be yours, opened only to the people you choose and worth giving. The thesis treats the garden as a symbolic
   possession, so the page that introduces it does the same, while the notes below stay plain and factual.
-- **Few words.** The page follows the design direction of the rest of the client: one heading with the name, short
-  feature tiles and no secondary titles.
+- **Few words.** The page follows the design direction of the rest of the client: the name shown once in the brand
+  link, one heading over the summary, short feature tiles and no secondary titles.
+- **The same way back as the legal pages.** The brand link goes to `/`. A signed-in visitor lands on the home page; a
+  signed-out one is sent on to the sign-in page by the `AuthOnly` guard of the main pages.
 
 ## Connections
 

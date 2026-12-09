@@ -1,7 +1,5 @@
-import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { BrandMark } from '@/components/brand-mark/BrandMark/BrandMark';
-import { authRoutePaths } from '@/features/auth/constants/auth-route.constants';
+import { BrandHomeLink } from '@/components/brand-mark/BrandHomeLink/BrandHomeLink';
 import { legalContact } from '@/features/legal/constants/legal-contact.constants';
 import type { LegalDocumentSection } from '@/features/legal/types/legal-document.types';
 import { LegalLinks } from '../LegalLinks/LegalLinks';
@@ -18,10 +16,7 @@ export const LegalDocument = ({ title, intro, sections }: LegalDocumentProps): R
   <main className={classNames.main}>
     <article className={classNames.card}>
       <header className={classNames.header}>
-        <Link className={classNames.brandLink} href={authRoutePaths.main}>
-          <BrandMark size="medium" />
-          <span>{texts.brand}</span>
-        </Link>
+        <BrandHomeLink />
         <h1 className={classNames.title}>{title}</h1>
         <p className={classNames.updated}>{texts.lastUpdated(legalContact.lastUpdated)}</p>
         <p className={classNames.intro}>{intro}</p>

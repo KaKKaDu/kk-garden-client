@@ -32,7 +32,7 @@ are in the sitemap.
 3. `PrivacyPolicyView` and `TermsOfServiceView` pass their texts to `LegalDocument`. The texts keep each section as an
    object with a heading, paragraphs and an optional list of items. The view turns the sections object into an array
    once, when the module loads.
-4. `LegalDocument` draws one card: the brand linking back to the home page, the title, the last-updated date, the
+4. `LegalDocument` draws one card: `BrandHomeLink`, the brand linking back to the home page, the title, the last-updated date, the
    introduction, every section, the contact email as a `mailto:` link and the links to both pages.
 5. `LegalLinks` is a small labelled `nav` with three links: the about page, the privacy policy and the terms of service.
    The sign-in page shows it under the disclaimer, which says that continuing means accepting the terms and having read

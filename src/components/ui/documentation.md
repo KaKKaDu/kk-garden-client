@@ -55,7 +55,8 @@ that would otherwise follow the long press.
 - `UserPreviewCard` shows a user's picture, name, an optional status label and an optional action button. The garden
   access lists and the search results use it.
 - `GoHomeButton` is a link to the home page that looks like a button.
-- `BrandMark` is the round logo on the sign-in page.
+- `BrandMark` is the round logo on the sign-in page. `BrandHomeLink` puts the medium logo and the name in a link to the
+  home page at the top of the about and legal pages.
 
 ### Pixel graphics
 

@@ -9,11 +9,6 @@ export const legalDocumentClassNames = {
     'rounded-3xl shadow-[var(--component-shadow-large)]',
   ),
   header: cn('flex flex-col', 'gap-3'),
-  brandLink: cn(
-    'flex items-center self-start',
-    'mb-4 gap-3',
-    'rounded-md text-sm font-semibold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary',
-  ),
   title: cn('text-4xl font-semibold tracking-tight'),
   updated: cn('text-muted-foreground', 'text-sm'),
   intro: cn('text-base leading-7'),
