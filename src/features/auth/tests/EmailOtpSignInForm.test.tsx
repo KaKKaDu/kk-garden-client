@@ -4,6 +4,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import { createAuthState, fail, type AuthState } from './auth-mocks';
 
 let auth: AuthState;
+const onErrorChange = jest.fn<(message: string | null) => void>();
 jest.unstable_mockModule('@/features/auth/hooks/use-auth', () => ({ useAuth: () => auth }));
 
 const { EmailOtpSignInForm } =
@@ -25,17 +26,18 @@ const requestCode = async (email: string = 'rose@example.com'): Promise<void> =>
 describe('EmailOtpSignInForm', () => {
   beforeEach(() => {
     auth = createAuthState();
+    onErrorChange.mockClear();
   });
 
   it('asks for an email address first', () => {
-    render(<EmailOtpSignInForm />);
+    render(<EmailOtpSignInForm onErrorChange={onErrorChange} />);
 
     expect(screen.getByLabelText('Email address').getAttribute('type')).toBe('email');
     expect(screen.queryByLabelText('Verification code')).toBeNull();
   });
 
   it('refuses an invalid email without calling the server', async () => {
-    render(<EmailOtpSignInForm />);
+    render(<EmailOtpSignInForm onErrorChange={onErrorChange} />);
 
     await requestCode('not-an-email');
 
@@ -45,7 +47,7 @@ describe('EmailOtpSignInForm', () => {
   });
 
   it('sends a code and moves to the code step', async () => {
-    render(<EmailOtpSignInForm />);
+    render(<EmailOtpSignInForm onErrorChange={onErrorChange} />);
 
     await requestCode();
 
@@ -59,18 +61,18 @@ describe('EmailOtpSignInForm', () => {
 
   it('stays on the email step when sending fails', async () => {
     auth.sendSignInOtp.mockResolvedValue(fail());
-    render(<EmailOtpSignInForm />);
+    render(<EmailOtpSignInForm onErrorChange={onErrorChange} />);
 
     await requestCode();
 
-    expect(screen.getByRole('alert').textContent).toBe(
+    expect(onErrorChange).toHaveBeenLastCalledWith(
       'We could not send a sign-in code. Please try again.',
     );
     expect(screen.queryByLabelText('Verification code')).toBeNull();
   });
 
   it('checks the code format before verifying', async () => {
-    render(<EmailOtpSignInForm />);
+    render(<EmailOtpSignInForm onErrorChange={onErrorChange} />);
     await requestCode();
 
     type('Verification code', '12ab');
@@ -81,7 +83,7 @@ describe('EmailOtpSignInForm', () => {
   });
 
   it('verifies the code with the saved email', async () => {
-    render(<EmailOtpSignInForm />);
+    render(<EmailOtpSignInForm onErrorChange={onErrorChange} />);
     await requestCode();
 
     type('Verification code', '123456');
@@ -93,17 +95,18 @@ describe('EmailOtpSignInForm', () => {
 
   it('shows the error of a wrong code', async () => {
     auth.signInWithEmailOtp.mockResolvedValue(fail('Invalid OTP'));
-    render(<EmailOtpSignInForm />);
+    render(<EmailOtpSignInForm onErrorChange={onErrorChange} />);
     await requestCode();
 
     type('Verification code', '000000');
     await press('Verify and sign in');
 
-    expect(screen.getByRole('alert').textContent).toBe('Invalid OTP');
+    expect(onErrorChange).toHaveBeenLastCalledWith('Invalid OTP');
+    expect(screen.queryByRole('alert')).toBeNull();
   });
 
   it('can resend the code or go back to change the email', async () => {
-    render(<EmailOtpSignInForm />);
+    render(<EmailOtpSignInForm onErrorChange={onErrorChange} />);
     await requestCode();
 
     await press('Resend code');

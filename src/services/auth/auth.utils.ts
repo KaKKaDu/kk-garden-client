@@ -9,7 +9,7 @@ import type { ApiUrlResult } from '@/services/api/api.types';
 import type { ApiService } from '@/services/api/api.service';
 import type { AuthOperationResult, BetterAuthClient, BetterAuthClientOptions } from './auth.types';
 
-type AuthApiError = { message?: string; status?: number };
+type AuthApiError = { message?: string; status?: number; code?: string };
 
 type AuthApiResponse<Data extends object> = {
   data: Data | null;
@@ -68,6 +68,7 @@ export const executeAuthOperation = async <Data extends object>(
       throw new AppError({
         status: response.error.status,
         message: response.error.message ?? 'The authentication request failed.',
+        context: response.error.code === undefined ? undefined : { code: response.error.code },
       });
     }
 

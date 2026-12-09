@@ -1,6 +1,6 @@
 'use client';
 
-import { LogIn, Plus } from 'lucide-react';
+import { CheckCircle2, CircleAlert, LogIn, Plus } from 'lucide-react';
 import { useCallback, useMemo, type ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
@@ -67,6 +67,11 @@ export const PasskeySettings = (): ReactNode => {
       {!isLoading && !hasPasskeys ? <p className={classNames.empty}>{texts.empty}</p> : null}
       {feedback !== null ? (
         <p className={feedbackClassName} role={feedback.kind === 'error' ? 'alert' : 'status'}>
+          {feedback.kind === 'error' ? (
+            <CircleAlert aria-hidden="true" className={classNames.feedbackIcon} />
+          ) : (
+            <CheckCircle2 aria-hidden="true" className={classNames.feedbackIcon} />
+          )}
           {feedback.message}
         </p>
       ) : null}

@@ -4,6 +4,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import { createAuthState, deferred, fail, ok, type AuthState } from './auth-mocks';
 
 let auth: AuthState;
+const onErrorChange = jest.fn<(message: string | null) => void>();
 jest.unstable_mockModule('@/features/auth/hooks/use-auth', () => ({ useAuth: () => auth }));
 
 const { SocialSignInButtons } =
@@ -18,17 +19,18 @@ const click = async (name: string): Promise<void> => {
 describe('SocialSignInButtons', () => {
   beforeEach(() => {
     auth = createAuthState();
+    onErrorChange.mockClear();
   });
 
   it('shows a Google and a GitHub button', () => {
-    render(<SocialSignInButtons />);
+    render(<SocialSignInButtons onErrorChange={onErrorChange} />);
 
     expect(screen.getByRole('button', { name: 'Continue with Google' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Continue with GitHub' })).toBeTruthy();
   });
 
   it('starts Google sign-in with the home page of this site as callback', async () => {
-    render(<SocialSignInButtons />);
+    render(<SocialSignInButtons onErrorChange={onErrorChange} />);
 
     await click('Continue with Google');
 
@@ -36,7 +38,7 @@ describe('SocialSignInButtons', () => {
   });
 
   it('starts GitHub sign-in', async () => {
-    render(<SocialSignInButtons />);
+    render(<SocialSignInButtons onErrorChange={onErrorChange} />);
 
     await click('Continue with GitHub');
 
@@ -46,7 +48,7 @@ describe('SocialSignInButtons', () => {
   it('shows which provider is connecting and blocks both buttons', async () => {
     const pending = deferred<ReturnType<typeof ok>>();
     auth.signInWithSocial.mockReturnValue(pending.promise);
-    render(<SocialSignInButtons />);
+    render(<SocialSignInButtons onErrorChange={onErrorChange} />);
 
     await click('Continue with GitHub');
 
@@ -59,22 +61,22 @@ describe('SocialSignInButtons', () => {
 
   it('names the provider in the general error', async () => {
     auth.signInWithSocial.mockResolvedValue(fail());
-    render(<SocialSignInButtons />);
+    render(<SocialSignInButtons onErrorChange={onErrorChange} />);
 
     await click('Continue with Google');
 
-    expect(screen.getByRole('alert').textContent).toBe(
+    expect(onErrorChange).toHaveBeenLastCalledWith(
       'Could not continue with Google. Please try again.',
     );
   });
 
   it('shows the error message of the failure and enables the buttons again', async () => {
     auth.signInWithSocial.mockResolvedValue(fail('Provider unavailable'));
-    render(<SocialSignInButtons />);
+    render(<SocialSignInButtons onErrorChange={onErrorChange} />);
 
     await click('Continue with GitHub');
 
-    expect(screen.getByRole('alert').textContent).toBe('Provider unavailable');
+    expect(onErrorChange).toHaveBeenLastCalledWith('Provider unavailable');
     expect(
       (screen.getByRole('button', { name: 'Continue with GitHub' }) as HTMLButtonElement).disabled,
     ).toBe(false);

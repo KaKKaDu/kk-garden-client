@@ -33,7 +33,9 @@ button could only answer that the account had none.
 
 1. `SettingsMenuButton` sits last in the menu column. It uses the same round button, tooltip and slide-in classes as
    the other menu buttons, and it is hidden from the keyboard and screen readers while the mobile menu is folded.
-2. Pressing it opens a popover labelled "Settings". The popover content is only mounted while it is open, so the
+2. Pressing it opens a popover labelled "Settings". It is 24rem wide, but never wider than the screen minus 2rem, so it
+   is 343 pixels on a 375-pixel phone. When there is no room to the right of the menu, the popover library moves it
+   below or above the button instead. The popover content is only mounted while it is open, so the
    passkey list is fetched again every time the panel opens and always shows the server's current state.
 
 ### Passkeys
@@ -41,15 +43,18 @@ button could only answer that the account had none.
 1. `usePasskeys`, next to `PasskeySettings`, loads the list through `AuthService.listPasskeys` when the panel opens.
 2. **Add passkey** calls Better Auth's `passkey.addPasskey()`. The server sends registration options, the browser shows
    its own passkey dialog (Touch ID, Windows Hello, a phone or a security key), and the signed answer is sent back to
-   be verified and stored. While the browser dialog is open the button reads "Waiting for your device...". When the user
-   cancels, the reason given by the library is shown.
+   be verified and stored. While the browser dialog is open the button reads "Waiting for your device...". The browser's
+   own error texts are long and technical, so the error code is mapped to a short message: "Passkey creation was
+   cancelled." for a cancelled or timed-out dialog, "This passkey is already added." for a device that already has one,
+   and "Could not add a passkey." otherwise.
 3. A new passkey has no name. The list then shows "Passkey from" and the day it was added, so several passkeys can still
    be told apart. `getPasskeyDisplayName` and `formatPasskeyCreatedAt` build this label.
 4. **Rename** turns the row into a text field with save and cancel buttons. The name is trimmed, limited to 50
    characters, and cannot be saved empty or unchanged. Escape cancels.
 5. **Remove** asks for a second press on a red "Remove" button before the passkey is deleted.
-6. After every change the list is loaded again from the server instead of being edited locally. A short confirmation
-   is announced with the `status` role and errors with the `alert` role.
+6. After every change the list is loaded again from the server instead of being edited locally. The result is shown as
+   a chip with an icon, styled like the profile update confirmation: green with a tick and the `status` role for success,
+   red with a warning sign and the `alert` role for errors.
 7. While one request runs, all other passkey buttons are disabled, so two changes cannot overlap.
 
 ### Fresh sign-in for sensitive changes
@@ -64,7 +69,8 @@ signed-in session.
 The Better Auth client does not describe the shape of the list, rename and delete answers, so `AuthRepository` checks
 them with small Zod schemas in `passkey.schemas.ts` through `validateAuthResponse`. The schemas keep only the id, name
 and creation date, so the public key and other credential data never reach the components. `executeAuthOperation` now
-also keeps the HTTP status of a Better Auth error, which is how the 403 above is recognised.
+also keeps the HTTP status and the error code of a Better Auth error, which is how the 403 above and a cancelled
+dialog are recognised.
 
 ### Links
 

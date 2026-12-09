@@ -7,17 +7,18 @@ import { authRoutePaths } from '@/features/auth/constants/auth-route.constants';
 import { useAuth } from '@/features/auth/hooks/use-auth';
 import type { SocialAuthProvider } from '@/services/auth/auth.types';
 import { getAuthOperationErrorMessage } from '@/features/auth/utils/auth-result.utils';
-import type { FeedbackMessage } from '@/types/feedback-message.types';
-import { SignInFeedback } from '../SignInFeedback/SignInFeedback';
 import { socialSignInTexts as texts } from './texts';
 import { GitHubIcon } from './GitHubIcon/GitHubIcon';
 import { GoogleIcon } from './GoogleIcon/GoogleIcon';
 import { socialSignInButtonsClassNames as classNames } from './social-sign-in-buttons.styles';
 
-export const SocialSignInButtons = (): ReactNode => {
+type SocialSignInButtonsProps = {
+  onErrorChange: (message: string | null) => void;
+};
+
+export const SocialSignInButtons = ({ onErrorChange }: SocialSignInButtonsProps): ReactNode => {
   const { signInWithSocial } = useAuth();
   const [pendingProvider, setPendingProvider] = useState<SocialAuthProvider | null>(null);
-  const [feedback, setFeedback] = useState<FeedbackMessage | null>(null);
   const isSubmitting: boolean = useMemo((): boolean => pendingProvider !== null, [pendingProvider]);
   const googleButtonLabel: string = useMemo(
     (): string =>
@@ -37,7 +38,7 @@ export const SocialSignInButtons = (): ReactNode => {
   const handleSignIn = useCallback(
     async (provider: SocialAuthProvider): Promise<void> => {
       setPendingProvider(provider);
-      setFeedback(null);
+      onErrorChange(null);
 
       const callbackURL: string = new URL(authRoutePaths.main, window.location.origin).toString();
       const result = await signInWithSocial(provider, callbackURL);
@@ -48,12 +49,9 @@ export const SocialSignInButtons = (): ReactNode => {
       );
 
       setPendingProvider(null);
-
-      if (errorMessage !== null) {
-        setFeedback({ kind: 'error', message: errorMessage });
-      }
+      onErrorChange(errorMessage);
     },
-    [signInWithSocial],
+    [onErrorChange, signInWithSocial],
   );
 
   const handleGoogleSignIn = useCallback((): void => void handleSignIn('google'), [handleSignIn]);
@@ -80,7 +78,6 @@ export const SocialSignInButtons = (): ReactNode => {
         {pendingProvider === 'github' ? <Spinner aria-hidden="true" /> : <GitHubIcon />}
         {gitHubButtonLabel}
       </Button>
-      <SignInFeedback feedback={feedback} />
     </div>
   );
 };

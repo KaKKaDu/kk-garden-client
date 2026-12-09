@@ -6,8 +6,19 @@ export const passkeySettingsClassNames = {
   loading: cn('flex justify-center', 'py-2'),
   list: cn('flex flex-col', 'gap-2'),
   empty: cn('text-muted-foreground text-sm'),
-  error: cn('text-destructive text-sm'),
-  success: cn('text-primary text-sm'),
+  error: cn(
+    'flex items-center',
+    'gap-2 px-3 py-2',
+    'rounded-xl border border-destructive/40 bg-destructive/5',
+    'text-sm text-destructive',
+  ),
+  success: cn(
+    'flex items-center',
+    'gap-2 px-3 py-2',
+    'rounded-xl border border-primary/30 bg-primary/5',
+    'text-sm text-primary',
+  ),
+  feedbackIcon: cn('size-4 shrink-0'),
   freshSignIn: cn(
     'flex flex-col',
     'gap-2 p-3',

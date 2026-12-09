@@ -20,7 +20,11 @@ import { SignInFeedback } from '../SignInFeedback/SignInFeedback';
 import { emailOtpSignInFormClassNames as classNames } from './email-otp-sign-in-form.styles';
 import { emailOtpSignInTexts as texts } from './texts';
 
-export const EmailOtpSignInForm = (): ReactNode => {
+type EmailOtpSignInFormProps = {
+  onErrorChange: (message: string | null) => void;
+};
+
+export const EmailOtpSignInForm = ({ onErrorChange }: EmailOtpSignInFormProps): ReactNode => {
   const { sendSignInOtp, signInWithEmailOtp } = useAuth();
   const [email, setEmail] = useState<string>('');
   const [isCodeRequested, setIsCodeRequested] = useState<boolean>(false);
@@ -66,6 +70,7 @@ export const EmailOtpSignInForm = (): ReactNode => {
     async (address: string, isResend: boolean): Promise<void> => {
       setIsSubmitting(true);
       setFeedback(null);
+      onErrorChange(null);
 
       const result = await sendSignInOtp(address);
       const errorMessage: string | null = getAuthOperationErrorMessage(result, texts.sendCodeError);
@@ -73,7 +78,7 @@ export const EmailOtpSignInForm = (): ReactNode => {
       setIsSubmitting(false);
 
       if (errorMessage !== null) {
-        setFeedback({ kind: 'error', message: errorMessage });
+        onErrorChange(errorMessage);
         return;
       }
 
@@ -84,7 +89,7 @@ export const EmailOtpSignInForm = (): ReactNode => {
         message: isResend ? texts.resentCode : texts.sentCode,
       });
     },
-    [sendSignInOtp],
+    [onErrorChange, sendSignInOtp],
   );
 
   const handleRequestCode: SubmitHandler<SignInEmailValues> = useCallback(
@@ -96,6 +101,7 @@ export const EmailOtpSignInForm = (): ReactNode => {
     async ({ otp }): Promise<void> => {
       setIsSubmitting(true);
       setFeedback(null);
+      onErrorChange(null);
 
       const result = await signInWithEmailOtp(email, otp);
       const errorMessage: string | null = getAuthOperationErrorMessage(
@@ -106,13 +112,13 @@ export const EmailOtpSignInForm = (): ReactNode => {
       setIsSubmitting(false);
 
       if (errorMessage !== null) {
-        setFeedback({ kind: 'error', message: errorMessage });
+        onErrorChange(errorMessage);
         return;
       }
 
       setFeedback({ kind: 'success', message: texts.signedIn });
     },
-    [email, signInWithEmailOtp],
+    [email, onErrorChange, signInWithEmailOtp],
   );
 
   const handleResendCode = useCallback(
@@ -123,8 +129,9 @@ export const EmailOtpSignInForm = (): ReactNode => {
   const handleChangeEmail = useCallback((): void => {
     setIsCodeRequested(false);
     setFeedback(null);
+    onErrorChange(null);
     resetOtp({ otp: '' });
-  }, [resetOtp]);
+  }, [onErrorChange, resetOtp]);
   const submitOtp = useMemo(
     () => handleSubmitOtp(handleVerifyCode),
     [handleSubmitOtp, handleVerifyCode],

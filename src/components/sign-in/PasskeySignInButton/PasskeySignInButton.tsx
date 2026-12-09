@@ -6,15 +6,16 @@ import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import { useAuth } from '@/features/auth/hooks/use-auth';
 import { getAuthOperationErrorMessage } from '@/features/auth/utils/auth-result.utils';
-import type { FeedbackMessage } from '@/types/feedback-message.types';
-import { SignInFeedback } from '../SignInFeedback/SignInFeedback';
 import { passkeySignInButtonClassNames as classNames } from './passkey-sign-in-button.styles';
 import { passkeySignInTexts as texts } from './texts';
 
-export const PasskeySignInButton = (): ReactNode => {
+type PasskeySignInButtonProps = {
+  onErrorChange: (message: string | null) => void;
+};
+
+export const PasskeySignInButton = ({ onErrorChange }: PasskeySignInButtonProps): ReactNode => {
   const { signInWithPasskey } = useAuth();
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
-  const [feedback, setFeedback] = useState<FeedbackMessage | null>(null);
   const buttonLabel: string = useMemo(
     (): string => (isSubmitting ? texts.pending : texts.label),
     [isSubmitting],
@@ -22,31 +23,25 @@ export const PasskeySignInButton = (): ReactNode => {
 
   const handleSignIn = useCallback(async (): Promise<void> => {
     setIsSubmitting(true);
-    setFeedback(null);
+    onErrorChange(null);
 
     const result = await signInWithPasskey();
     const errorMessage: string | null = getAuthOperationErrorMessage(result, texts.error);
 
     setIsSubmitting(false);
-
-    if (errorMessage !== null) {
-      setFeedback({ kind: 'error', message: errorMessage });
-    }
-  }, [signInWithPasskey]);
+    onErrorChange(errorMessage);
+  }, [onErrorChange, signInWithPasskey]);
 
   return (
-    <div className={classNames.container}>
-      <Button
-        className={classNames.button}
-        disabled={isSubmitting}
-        onClick={handleSignIn}
-        type="button"
-        variant="outline"
-      >
-        {isSubmitting ? <Spinner aria-hidden="true" /> : <KeyRound aria-hidden="true" />}
-        {buttonLabel}
-      </Button>
-      <SignInFeedback feedback={feedback} />
-    </div>
+    <Button
+      className={classNames.button}
+      disabled={isSubmitting}
+      onClick={handleSignIn}
+      type="button"
+      variant="outline"
+    >
+      {isSubmitting ? <Spinner aria-hidden="true" /> : <KeyRound aria-hidden="true" />}
+      {buttonLabel}
+    </Button>
   );
 };

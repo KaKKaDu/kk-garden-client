@@ -25,9 +25,9 @@ const { usePasskeys } =
 
 const passkey = { id: 'pk-1', name: 'Laptop', createdAt: new Date('2026-12-09T10:00:00Z') };
 const ok = (data: unknown): AnyResult => ({ success: true, data });
-const fail = (status: number, message: string): AnyResult => ({
+const fail = (status: number, message: string, code?: string): AnyResult => ({
   success: false,
-  errors: [new AppError({ status, message })],
+  errors: [new AppError({ status, message, context: code === undefined ? undefined : { code } })],
 });
 
 const renderLoaded = async () => {
@@ -85,14 +85,43 @@ describe('usePasskeys', () => {
     expect(result.current.isAdding).toBe(false);
   });
 
-  it('shows the reason a passkey could not be added', async () => {
-    addPasskey.mockResolvedValue(fail(400, 'Registration cancelled'));
+  it('shows a short message instead of the browser error when creation is cancelled', async () => {
+    addPasskey.mockResolvedValue(
+      fail(
+        400,
+        'The operation either timed out or was not allowed. See: https://www.w3.org/TR/webauthn-2/',
+        'ERROR_PASSTHROUGH_SEE_CAUSE_PROPERTY',
+      ),
+    );
     const { result } = await renderLoaded();
 
     await act(() => result.current.addPasskey());
 
-    expect(result.current.feedback).toEqual({ kind: 'error', message: 'Registration cancelled' });
+    expect(result.current.feedback).toEqual({
+      kind: 'error',
+      message: 'Passkey creation was cancelled.',
+    });
     expect(listPasskeys).toHaveBeenCalledTimes(1);
+  });
+
+  it('says when the passkey is already added', async () => {
+    addPasskey.mockResolvedValue(
+      fail(400, 'Previously registered', 'ERROR_AUTHENTICATOR_PREVIOUSLY_REGISTERED'),
+    );
+    const { result } = await renderLoaded();
+
+    await act(() => result.current.addPasskey());
+
+    expect(result.current.feedback?.message).toBe('This passkey is already added.');
+  });
+
+  it('hides other library errors behind a general message', async () => {
+    addPasskey.mockResolvedValue(fail(500, 'Something long and technical'));
+    const { result } = await renderLoaded();
+
+    await act(() => result.current.addPasskey());
+
+    expect(result.current.feedback?.message).toBe('Could not add a passkey.');
   });
 
   it('renames a passkey and reports success', async () => {

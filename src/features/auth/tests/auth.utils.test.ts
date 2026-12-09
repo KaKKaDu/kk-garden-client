@@ -99,10 +99,11 @@ describe('auth utils', () => {
 
     const result = await executeAuthOperation(apiService(), async () => ({
       data: null,
-      error: { message: 'Session is not fresh', status: 403 },
+      error: { message: 'Session is not fresh', status: 403, code: 'SESSION_NOT_FRESH' },
     }));
 
     expect(result.success ? null : result.errors[0].status).toBe(403);
+    expect(result.success ? null : result.errors[0].context).toEqual({ code: 'SESSION_NOT_FRESH' });
   });
 
   it('validates a successful response and passes errors through', async () => {

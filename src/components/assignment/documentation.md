@@ -58,7 +58,8 @@ navigation and **Show three more** are locked, so the user confirms what they se
 ### Errors
 
 Every failure shows a message with **Try again**, which repeats the step that failed: the first batch, the next batch
-or the assignment. The message is the server's own when it gives one.
+or the assignment. The message is the server's own when it gives one. The error block sits at the bottom of the
+container, under the garden and the confirm button, so the garden keeps its place when an error appears.
 
 ## Why it was done this way
 

@@ -27,7 +27,7 @@ lets each page decide whether it is meant for signed-in users, for signed-out us
 
 ### The sign-in page
 
-`SignInView` has two tabs. **Log in** shows the email form, the passkey button and the Google and GitHub buttons.
+`SignInView` shows the brand and holds `SignInTabs`, which has two tabs. **Log in** shows the email form, the passkey button and the Google and GitHub buttons.
 **Register** shows only the Google and GitHub buttons.
 Under both tabs, a short disclaimer and `LegalLinks` point to the about page, the privacy policy and the terms of service.
 
@@ -38,8 +38,11 @@ Under both tabs, a short disclaimer and `LegalLinks` point to the about page, th
    adds passkeys after signing in, from the settings panel in the main menu.
 3. **Google or GitHub.** The browser goes to the provider and comes back to the home page.
 
-Every method shows its own message under its button: an error in red with the `alert` role, or a confirmation with
-the `status` role, so screen readers announce it.
+Errors of every method go to one red error block at the bottom of the open tab, `SignInErrorBlock`, with the `alert`
+role. Each method reports its error to `SignInTabs` through `onErrorChange` and clears it when it starts again, so the
+block always shows the latest failure only, and switching tabs clears it. Field checks, such as a wrong email format,
+stay under their field, and confirmations of the email form, such as "code sent", stay in the form with the `status`
+role.
 
 ### Talking to the server
 

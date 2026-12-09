@@ -106,22 +106,6 @@ export const AssignmentFlow = (): ReactNode => {
         <p className={classNames.description}>{texts.description}</p>
       </header>
 
-      {hasError && (
-        <div className={classNames.alert} role="alert">
-          <p>{error}</p>
-          {retryAction !== null && (
-            <Button
-              disabled={isLoading || isLoadingMore || isAssigning}
-              onClick={handleRetry}
-              type="button"
-              variant="outline"
-            >
-              {texts.retry}
-            </Button>
-          )}
-        </div>
-      )}
-
       {isLoading && (
         <p aria-live="polite" className={classNames.status} role="status">
           <Spinner aria-hidden="true" />
@@ -256,6 +240,22 @@ export const AssignmentFlow = (): ReactNode => {
         <p aria-live="polite" className={classNames.status} role="status">
           {texts.empty}
         </p>
+      )}
+
+      {hasError && (
+        <div className={classNames.alert} role="alert">
+          <p>{error}</p>
+          {retryAction !== null && (
+            <Button
+              disabled={isLoading || isLoadingMore || isAssigning}
+              onClick={handleRetry}
+              type="button"
+              variant="outline"
+            >
+              {texts.retry}
+            </Button>
+          )}
+        </div>
       )}
     </section>
   );

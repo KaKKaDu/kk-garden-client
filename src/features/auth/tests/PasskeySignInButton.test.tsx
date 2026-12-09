@@ -4,6 +4,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import { createAuthState, deferred, fail, ok, type AuthState } from './auth-mocks';
 
 let auth: AuthState;
+const onErrorChange = jest.fn<(message: string | null) => void>();
 jest.unstable_mockModule('@/features/auth/hooks/use-auth', () => ({ useAuth: () => auth }));
 
 const { PasskeySignInButton } =
@@ -18,27 +19,29 @@ const click = async (): Promise<void> => {
 describe('PasskeySignInButton', () => {
   beforeEach(() => {
     auth = createAuthState();
+    onErrorChange.mockClear();
   });
 
   it('shows the passkey button', () => {
-    render(<PasskeySignInButton />);
+    render(<PasskeySignInButton onErrorChange={onErrorChange} />);
 
     expect(screen.getByRole('button', { name: 'Continue with a passkey' })).toBeTruthy();
   });
 
   it('starts a passkey sign-in on click and shows no message on success', async () => {
-    render(<PasskeySignInButton />);
+    render(<PasskeySignInButton onErrorChange={onErrorChange} />);
 
     await click();
 
     expect(auth.signInWithPasskey).toHaveBeenCalledTimes(1);
-    expect(screen.queryByRole('alert')).toBeNull();
+    expect(onErrorChange).toHaveBeenNthCalledWith(1, null);
+    expect(onErrorChange).toHaveBeenLastCalledWith(null);
   });
 
   it('waits with a disabled button while the passkey prompt is open', async () => {
     const pending = deferred<ReturnType<typeof ok>>();
     auth.signInWithPasskey.mockReturnValue(pending.promise);
-    render(<PasskeySignInButton />);
+    render(<PasskeySignInButton onErrorChange={onErrorChange} />);
 
     await click();
     const button = screen.getByRole('button', {
@@ -52,19 +55,19 @@ describe('PasskeySignInButton', () => {
 
   it('shows the error message of a failed sign-in', async () => {
     auth.signInWithPasskey.mockResolvedValue(fail('The operation was cancelled'));
-    render(<PasskeySignInButton />);
+    render(<PasskeySignInButton onErrorChange={onErrorChange} />);
 
     await click();
 
-    expect(screen.getByRole('alert').textContent).toBe('The operation was cancelled');
+    expect(onErrorChange).toHaveBeenLastCalledWith('The operation was cancelled');
   });
 
   it('shows a general error when the failure has no message', async () => {
     auth.signInWithPasskey.mockResolvedValue(fail());
-    render(<PasskeySignInButton />);
+    render(<PasskeySignInButton onErrorChange={onErrorChange} />);
 
     await click();
 
-    expect(screen.getByRole('alert').textContent).toBe('Passkey sign-in failed. Please try again.');
+    expect(onErrorChange).toHaveBeenLastCalledWith('Passkey sign-in failed. Please try again.');
   });
 });

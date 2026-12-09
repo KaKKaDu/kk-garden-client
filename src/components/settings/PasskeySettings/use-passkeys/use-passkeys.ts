@@ -4,10 +4,20 @@ import type { SuccessDataAny } from '@kk-garden/shared/errors';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { authRoutePaths } from '@/features/auth/constants/auth-route.constants';
 import { useAuth } from '@/features/auth/hooks/use-auth';
+import { getAuthOperationErrorCode } from '@/features/auth/utils/auth-result.utils';
 import { getAuthService } from '@/services/auth/auth.container';
-import type { ClientPasskey, PasskeyListData, SignOutData } from '@/services/auth/auth.types';
+import type {
+  AddPasskeyData,
+  ClientPasskey,
+  PasskeyListData,
+  SignOutData,
+} from '@/services/auth/auth.types';
 import { getLoggerService } from '@/services/logger/logger.container';
-import { passkeyStaleSessionStatus } from '../passkey-settings.constants';
+import {
+  passkeyAlreadyAddedErrorCode,
+  passkeyCancelledErrorCodes,
+  passkeyStaleSessionStatus,
+} from '../passkey-settings.constants';
 import { usePasskeysTexts as texts } from './texts';
 
 export type PasskeyFeedback = {
@@ -88,7 +98,7 @@ export const usePasskeys = (): UsePasskeysResult => {
     setIsAdding(true);
     setFeedback(null);
 
-    const result: SuccessDataAny = await getAuthService().addPasskey();
+    const result: SuccessDataAny<AddPasskeyData> = await getAuthService().addPasskey();
 
     if (result.success) {
       await reloadPasskeys();
@@ -97,8 +107,21 @@ export const usePasskeys = (): UsePasskeysResult => {
       }
     } else {
       getLoggerService().report('auth.addPasskey', result);
+      const errorCode: string | null = getAuthOperationErrorCode(result);
+      const isCancelled: boolean = passkeyCancelledErrorCodes.some(
+        (cancelledCode: string): boolean => cancelledCode === errorCode,
+      );
+      const isAlreadyAdded: boolean = errorCode === passkeyAlreadyAddedErrorCode;
+
       if (isMounted.current) {
-        setFeedback({ kind: 'error', message: result.errors[0]?.message ?? texts.add });
+        setFeedback({
+          kind: 'error',
+          message: isCancelled
+            ? texts.addCancelled
+            : isAlreadyAdded
+              ? texts.alreadyAdded
+              : texts.add,
+        });
       }
     }
 
