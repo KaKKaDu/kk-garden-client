@@ -53,5 +53,6 @@ export const signInViewClassNames = {
     'text-xs font-medium uppercase tracking-wider',
   ),
   socialButtons: cn('space-y-3'),
-  disclaimer: cn('mt-7', 'text-muted-foreground', 'text-center text-xs leading-5'),
+  legal: cn('flex flex-col', 'mt-7 gap-2'),
+  disclaimer: cn('text-muted-foreground', 'text-center text-xs leading-5'),
 } as const;

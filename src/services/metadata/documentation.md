@@ -60,8 +60,8 @@ the system for less motion, the circles stop moving and stay faint.
    cookies, or when the request fails, the page uses the title without a name, and the failure is logged.
 3. Every page gets the same set of tags: title, description, canonical address, Open Graph and Twitter preview with the
    shared preview image.
-4. `robots.ts` allows every crawler and points to the sitemap. The sitemap lists only the two public pages, the home
-   page and the sign-in page. Shared garden pages tell crawlers not to index them.
+4. `robots.ts` allows every crawler and points to the sitemap. The sitemap lists only the four public pages: the home
+   page, the sign-in page, the privacy policy and the terms of service. Shared garden pages tell crawlers not to index them.
 5. `RequestTimeMarker` waits for `connection()` inside a `Suspense` boundary. With `cacheComponents` turned on, Next.js
    would otherwise try to render the page once at build time. The marker tells it that the page depends on the request,
    which the personalised metadata needs. It sits in the `(main)` and `(shared-view)` layouts, next to `AuthOnly` and

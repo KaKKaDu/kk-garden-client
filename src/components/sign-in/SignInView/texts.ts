@@ -16,5 +16,5 @@ export const signInViewTexts = {
     'Use Google or GitHub to create an account. Email registration is unavailable.',
   separator: 'Or',
   disclaimer:
-    'By continuing, you agree to use this account responsibly and keep your sign-in details secure.',
+    'By continuing, you agree to the terms of service and confirm that you have read the privacy policy.',
 } as const satisfies StaticTexts;

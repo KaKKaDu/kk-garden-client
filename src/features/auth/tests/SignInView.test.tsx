@@ -62,6 +62,17 @@ describe('SignInView', () => {
   it('shows the disclaimer under the tabs', () => {
     render(<SignInView />);
 
-    expect(screen.getByText(/agree to use this account responsibly/)).toBeTruthy();
+    expect(screen.getByText(/agree to the terms of service/)).toBeTruthy();
+  });
+
+  it('links to the privacy policy and the terms of service', () => {
+    render(<SignInView />);
+
+    expect(screen.getByRole('link', { name: 'Privacy policy' }).getAttribute('href')).toBe(
+      '/privacy',
+    );
+    expect(screen.getByRole('link', { name: 'Terms of service' }).getAttribute('href')).toBe(
+      '/terms',
+    );
   });
 });

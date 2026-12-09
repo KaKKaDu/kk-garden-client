@@ -1,3 +1,3 @@
 export type StaticTexts = {
-  [key: string]: StaticTexts | string | string[] | ((...args: string[]) => string);
+  [key: string]: StaticTexts | string | readonly string[] | ((...args: string[]) => string);
 };

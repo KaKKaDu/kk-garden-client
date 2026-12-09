@@ -1,4 +1,5 @@
 import { authRoutePaths } from '@/features/auth/constants/auth-route.constants';
+import { legalRoutePaths } from '@/features/legal/constants/legal-route.constants';
 import type { MetadataPageSlug } from './metadata.types';
 
 export const metadataPagePaths = {
@@ -12,9 +13,16 @@ export const metadataPagePaths = {
   profile: '/profile',
   deleteAccount: '/profile/delete-account',
   verification: '/verification',
+  privacy: legalRoutePaths.privacy,
+  terms: legalRoutePaths.terms,
 } as const satisfies Record<MetadataPageSlug, string>;
 
-export const metadataSitemapSlugs = ['home', 'signIn'] as const satisfies MetadataPageSlug[];
+export const metadataSitemapSlugs = [
+  'home',
+  'signIn',
+  'privacy',
+  'terms',
+] as const satisfies MetadataPageSlug[];
 
 export const metadataSharedGardenPath = (grantId: string): string =>
   `/view/${encodeURIComponent(grantId)}`;

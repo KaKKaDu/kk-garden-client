@@ -55,6 +55,14 @@ export const metadataTexts = {
       namedTitle: (name: string): string => `${name}'s garden integrity`,
       description: 'Check the integrity score of your garden.',
     },
+    privacy: {
+      title: 'Privacy policy',
+      description: 'Which personal data 2k-garden processes, why, for how long, and your rights.',
+    },
+    terms: {
+      title: 'Terms of service',
+      description: 'The rules for using 2k-garden, its simulated payments, gifts and sharing.',
+    },
   },
   sharedGarden: {
     title: 'Shared garden',

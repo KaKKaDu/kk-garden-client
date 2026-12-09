@@ -28,6 +28,7 @@ lets each page decide whether it is meant for signed-in users, for signed-out us
 
 `SignInView` has two tabs. **Log in** shows the email form, the passkey button and the Google and GitHub buttons.
 **Register** shows only the Google and GitHub buttons.
+Under both tabs, a short disclaimer and `LegalLinks` point to the privacy policy and the terms of service.
 
 1. **Email code.** The user enters an email address, and the server sends a six-digit code. The form checks both
    inputs with Zod before sending: a valid address, and exactly six digits. The user can ask for a new code or change

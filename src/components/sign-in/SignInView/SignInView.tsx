@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { BrandMark } from '@/components/brand-mark/BrandMark/BrandMark';
+import { LegalLinks } from '@/components/legal/LegalLinks/LegalLinks';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { EmailOtpSignInForm } from '../EmailOtpSignInForm/EmailOtpSignInForm';
 import { PasskeySignInButton } from '../PasskeySignInButton/PasskeySignInButton';
@@ -70,7 +71,10 @@ export const SignInView = (): ReactNode => (
             </TabsContent>
           </Tabs>
 
-          <p className={classNames.disclaimer}>{texts.disclaimer}</p>
+          <div className={classNames.legal}>
+            <p className={classNames.disclaimer}>{texts.disclaimer}</p>
+            <LegalLinks />
+          </div>
         </div>
       </section>
     </div>
