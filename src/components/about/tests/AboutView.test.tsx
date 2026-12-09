@@ -1,6 +1,6 @@
 /** @jest-environment jsdom */
 import { describe, expect, it, jest } from '@jest/globals';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 
 jest.unstable_mockModule('@/components/brand-mark/BrandMark/BrandMark', () => ({
   BrandMark: () => <span />,
@@ -18,16 +18,17 @@ describe('AboutView', () => {
     expect(screen.getByRole('heading', { level: 1, name: '2k-garden' })).toBeTruthy();
   });
 
-  it('explains the purpose of the application', () => {
+  it('explains the purpose of the application under its own title', () => {
     render(<AboutView />);
 
+    expect(screen.getByRole('heading', { level: 2, name: texts.introTitle })).toBeTruthy();
     expect(screen.getByText(texts.summary)).toBeTruthy();
   });
 
   it('describes every feature, in the order of the texts', () => {
     render(<AboutView />);
 
-    const titles: string[] = screen
+    const titles: string[] = within(screen.getByRole('list'))
       .getAllByRole('heading', { level: 2 })
       .map((heading: HTMLElement) => heading.textContent ?? '');
 

@@ -11,11 +11,14 @@ export const aboutViewClassNames = {
   header: cn('flex flex-col', 'gap-5'),
   brandRow: cn('flex items-center', 'gap-4'),
   brandName: cn('text-4xl font-semibold tracking-tight'),
-  summary: cn(
-    'p-5',
-    'border-2 border-primary/30 bg-primary/5 text-muted-foreground',
-    'rounded-2xl text-base leading-7',
+  intro: cn(
+    'flex flex-col',
+    'gap-2 p-5',
+    'border-2 border-primary/30 bg-primary/5',
+    'rounded-2xl shadow-[var(--component-shadow-moderate)]',
   ),
+  introTitle: cn('text-primary', 'text-xl font-semibold tracking-tight'),
+  summary: cn('text-muted-foreground', 'text-base leading-7'),
   features: cn('grid', 'gap-4 sm:grid-cols-2'),
   feature: cn(
     'flex flex-col',

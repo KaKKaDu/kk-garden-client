@@ -19,7 +19,10 @@ export const AboutView = (): ReactNode => (
           <BrandMark size="large" />
           <h1 className={classNames.brandName}>{texts.brand}</h1>
         </div>
-        <p className={classNames.summary}>{texts.summary}</p>
+        <section className={classNames.intro}>
+          <h2 className={classNames.introTitle}>{texts.introTitle}</h2>
+          <p className={classNames.summary}>{texts.summary}</p>
+        </section>
       </header>
 
       <ul className={classNames.features}>
