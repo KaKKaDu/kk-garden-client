@@ -4,27 +4,27 @@ import type { StaticTexts } from '@/types/static-texts.types';
 export const aboutViewTexts = {
   brand: '2k-garden',
   summary:
-    '2k-garden is a web application where you claim one unique, generated pixel-art garden as your own, prove that it is yours and share it with the people you choose.',
+    '2k-garden is a web application that gives you one unique pixel-art garden: a small place in the digital world that is truly yours, grown once and never repeated.',
   features: {
     generation: {
       title: 'One of a kind',
       description:
-        'Every garden is generated once and never repeats. Browse the generated gardens and assign the one you like to your account.',
+        'No two gardens are alike. Each one is generated only once and never again, so the garden you choose is a place that exists for you alone.',
     },
     ownership: {
-      title: 'Provably yours',
+      title: 'Truly yours',
       description:
-        'Ownership is recorded with cryptographic signatures. The integrity check verifies them and shows a signed certificate for your garden.',
+        'Your ownership is sealed with cryptographic signatures, not just written down. Whenever you like, the integrity check proves the garden is still yours and untouched, and gives you a signed certificate.',
     },
     sharing: {
-      title: 'Shared on your terms',
+      title: 'Yours to open',
       description:
-        'Other users find your garden by its code and ask for access. They see it only after you approve.',
+        'A garden is personal, so you decide who comes in. Others can find it by its code and ask to visit, and they see it only after you say yes.',
     },
     gifts: {
-      title: 'Made to be gifted',
+      title: 'Meant to be given',
       description:
-        'Send a garden to someone by email and keep every gift you have given in the Hall of Glory.',
+        'Give someone a garden of their own, the way you would give a keepsake that means something. Every garden you give is remembered in your Hall of Glory.',
     },
   },
   dataUse:

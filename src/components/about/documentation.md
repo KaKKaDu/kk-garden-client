@@ -31,10 +31,10 @@ sign-in page, the privacy policy and the terms of service, and it is in the site
 3. `AboutView` draws one card: the brand mark next to the application name as the only first-level heading, the
    summary, a grid of feature tiles, two short notes, a button-styled link to the sign-in page and `LegalLinks` in the
    footer.
-4. The features are kept in `texts.ts` as an object of title and description pairs. The view reads the keys once, when
-   the module loads, and draws one tile per key. Each key also picks the tile's colour from the accent theme's chart
-   palette (`chart-1` to `chart-4`, hues 72 degrees apart), so the tiles are colourful but follow the accent. A tile
-   grows slightly on hover, unless the visitor asked for reduced motion.
+4. The features are kept in `texts.ts` as an object of title and description pairs. The view turns the object into an
+   array once, when the module loads, and draws one tile per entry. Every tile uses the accent colour: a tinted
+   background and border with a large accent title, and the description in its own light inner box. A tile grows
+   slightly on hover, unless the visitor asked for reduced motion.
 5. The address sits in `about-route.constants.ts`. `LegalLinks` and the metadata paths reuse it, so the sign-in page and
    both legal pages link to the about page without repeating the address.
 
@@ -50,6 +50,9 @@ sign-in page, the privacy policy and the terms of service, and it is in the site
   behaviour.
 - **Static page.** The content is the same for everyone. Rendering it once is the fastest option and lets Google's
   check and crawlers read it without running scripts.
+- **Meaning over mechanics.** The feature texts speak about what owning a garden means: something one of a kind, proven
+  to be yours, opened only to the people you choose and worth giving. The thesis treats the garden as a symbolic
+  possession, so the page that introduces it does the same, while the notes below stay plain and factual.
 - **Few words.** The page follows the design direction of the rest of the client: one heading with the name, short
   feature tiles and no secondary titles.
 

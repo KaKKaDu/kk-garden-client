@@ -34,14 +34,15 @@ describe('AboutView', () => {
     expect(titles).toEqual(Object.values(texts.features).map((feature) => feature.title));
   });
 
-  it('gives every feature tile its own colour', () => {
+  it('keeps every description in its own container next to its title', () => {
     render(<AboutView />);
 
-    const tileClassNames: string[] = screen
-      .getAllByRole('listitem')
-      .map((tile: HTMLElement) => tile.className);
+    for (const feature of Object.values(texts.features)) {
+      const description: HTMLElement = screen.getByText(feature.description);
 
-    expect(new Set(tileClassNames).size).toBe(Object.keys(texts.features).length);
+      expect(description.tagName).toBe('P');
+      expect(description.previousElementSibling?.textContent).toBe(feature.title);
+    }
   });
 
   it('uses unique feature titles', () => {
