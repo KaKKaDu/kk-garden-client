@@ -4,7 +4,7 @@ import type { StaticTexts } from '@/types/static-texts.types';
 export const aboutViewTexts = {
   brand: '2k-garden',
   summary:
-    '2k-garden is a web application that gives you one unique pixel-art garden: a small place in the digital world that is truly yours, grown once and never repeated.',
+    'Some things matter not for what they do, but for what they mean. 2k-garden is a web application that gives you a pixel-art garden of your own: grown once, never repeated, and quietly, provably yours.',
   features: {
     generation: {
       title: 'One of a kind',

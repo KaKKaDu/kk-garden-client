@@ -34,7 +34,7 @@ describe('AboutView', () => {
     expect(titles).toEqual(Object.values(texts.features).map((feature) => feature.title));
   });
 
-  it('keeps every description in its own container next to its title', () => {
+  it('keeps every description right after its title', () => {
     render(<AboutView />);
 
     for (const feature of Object.values(texts.features)) {
