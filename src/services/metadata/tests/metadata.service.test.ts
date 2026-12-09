@@ -110,6 +110,7 @@ describe('MetadataService', () => {
   it('lists the public pages in the sitemap', () => {
     expect(createService().service.formSitemap()).toEqual([
       { url: 'https://garden.test/', changeFrequency: 'monthly' },
+      { url: 'https://garden.test/about', changeFrequency: 'monthly' },
       { url: 'https://garden.test/sign-in', changeFrequency: 'monthly' },
       { url: 'https://garden.test/privacy', changeFrequency: 'monthly' },
       { url: 'https://garden.test/terms', changeFrequency: 'monthly' },

@@ -65,9 +65,12 @@ describe('SignInView', () => {
     expect(screen.getByText(/agree to the terms of service/)).toBeTruthy();
   });
 
-  it('links to the privacy policy and the terms of service', () => {
+  it('links to the about page, the privacy policy and the terms of service', () => {
     render(<SignInView />);
 
+    expect(screen.getByRole('link', { name: 'About 2k-garden' }).getAttribute('href')).toBe(
+      '/about',
+    );
     expect(screen.getByRole('link', { name: 'Privacy policy' }).getAttribute('href')).toBe(
       '/privacy',
     );

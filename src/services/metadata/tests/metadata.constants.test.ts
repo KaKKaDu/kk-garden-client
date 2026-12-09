@@ -1,4 +1,5 @@
 import { describe, expect, it } from '@jest/globals';
+import { aboutRoutePaths } from '@/features/about/constants/about-route.constants';
 import { authRoutePaths } from '@/features/auth/constants/auth-route.constants';
 import { legalRoutePaths } from '@/features/legal/constants/legal-route.constants';
 import {
@@ -20,6 +21,10 @@ describe('metadata constants', () => {
     expect(metadataPagePaths.signIn).toBe(authRoutePaths.signIn);
   });
 
+  it('takes the about page path from the about routes', () => {
+    expect(metadataPagePaths.about).toBe(aboutRoutePaths.about);
+  });
+
   it('takes the legal page paths from the legal routes', () => {
     expect(metadataPagePaths.privacy).toBe(legalRoutePaths.privacy);
     expect(metadataPagePaths.terms).toBe(legalRoutePaths.terms);
@@ -32,7 +37,7 @@ describe('metadata constants', () => {
   });
 
   it('lists only public pages in the sitemap', () => {
-    expect(metadataSitemapSlugs).toEqual(['home', 'signIn', 'privacy', 'terms']);
+    expect(metadataSitemapSlugs).toEqual(['home', 'about', 'signIn', 'privacy', 'terms']);
   });
 
   it('builds a shared garden path and encodes the grant id', () => {

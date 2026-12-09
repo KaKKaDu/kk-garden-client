@@ -1,3 +1,4 @@
+import { aboutRoutePaths } from '@/features/about/constants/about-route.constants';
 import { authRoutePaths } from '@/features/auth/constants/auth-route.constants';
 import { legalRoutePaths } from '@/features/legal/constants/legal-route.constants';
 import type { MetadataPageSlug } from './metadata.types';
@@ -5,6 +6,7 @@ import type { MetadataPageSlug } from './metadata.types';
 export const metadataPagePaths = {
   home: authRoutePaths.main,
   signIn: authRoutePaths.signIn,
+  about: aboutRoutePaths.about,
   approvals: '/approvals',
   assign: '/assign',
   payment: '/payment',
@@ -19,6 +21,7 @@ export const metadataPagePaths = {
 
 export const metadataSitemapSlugs = [
   'home',
+  'about',
   'signIn',
   'privacy',
   'terms',

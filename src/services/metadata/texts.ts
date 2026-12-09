@@ -15,6 +15,11 @@ export const metadataTexts = {
       title: 'Sign in',
       description: 'Sign in or register to claim your own unique digital garden.',
     },
+    about: {
+      title: 'About',
+      description:
+        'What 2k-garden is: unique generated pixel gardens that you own, verify, share and gift.',
+    },
     approvals: {
       title: 'Garden access',
       namedTitle: (name: string): string => `${name}'s garden access`,

@@ -75,6 +75,6 @@ describe('LegalDocument', () => {
   it('ends with the links to both legal pages', () => {
     renderDocument();
 
-    expect(screen.getByRole('navigation', { name: 'Legal information' })).toBeTruthy();
+    expect(screen.getByRole('navigation', { name: 'About and legal information' })).toBeTruthy();
   });
 });

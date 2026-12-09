@@ -4,6 +4,14 @@ import { render, screen } from '@testing-library/react';
 import { LegalLinks } from '../LegalLinks/LegalLinks';
 
 describe('LegalLinks', () => {
+  it('links to the about page', () => {
+    render(<LegalLinks />);
+
+    expect(screen.getByRole('link', { name: 'About 2k-garden' }).getAttribute('href')).toBe(
+      '/about',
+    );
+  });
+
   it('links to the privacy policy', () => {
     render(<LegalLinks />);
 
@@ -23,24 +31,30 @@ describe('LegalLinks', () => {
   it('groups the links in a labelled navigation landmark', () => {
     render(<LegalLinks />);
 
-    const navigation: HTMLElement = screen.getByRole('navigation', { name: 'Legal information' });
+    const navigation: HTMLElement = screen.getByRole('navigation', {
+      name: 'About and legal information',
+    });
 
-    expect(navigation.querySelectorAll('a')).toHaveLength(2);
+    expect(navigation.querySelectorAll('a')).toHaveLength(3);
   });
 
-  it('hides the separator from screen readers', () => {
+  it('hides the separators from screen readers', () => {
     const { container } = render(<LegalLinks />);
 
-    expect(container.querySelector('[aria-hidden="true"]')?.textContent).toBe('·');
+    const separators: string[] = Array.from(container.querySelectorAll('[aria-hidden="true"]')).map(
+      (separator: Element) => separator.textContent ?? '',
+    );
+
+    expect(separators).toEqual(['·', '·']);
   });
 
-  it('keeps the privacy policy first', () => {
+  it('keeps the about page first and the terms last', () => {
     render(<LegalLinks />);
 
     const names: string[] = screen
       .getAllByRole('link')
       .map((link: HTMLElement) => link.textContent ?? '');
 
-    expect(names).toEqual(['Privacy policy', 'Terms of service']);
+    expect(names).toEqual(['About 2k-garden', 'Privacy policy', 'Terms of service']);
   });
 });

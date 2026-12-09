@@ -10,6 +10,7 @@ files:
 related:
   - client/src/services/metadata/documentation.md
   - client/src/features/auth/documentation.md
+  - client/src/components/about/documentation.md
   - server/src/services/account-deletion/documentation.md
 ---
 
@@ -33,8 +34,9 @@ are in the sitemap.
    once, when the module loads.
 4. `LegalDocument` draws one card: the brand linking back to the home page, the title, the last-updated date, the
    introduction, every section, the contact email as a `mailto:` link and the links to both pages.
-5. `LegalLinks` is a small labelled `nav` with the two links. The sign-in page shows it under the disclaimer, which now
-   says that continuing means accepting the terms and having read the policy.
+5. `LegalLinks` is a small labelled `nav` with three links: the about page, the privacy policy and the terms of service.
+   The sign-in page shows it under the disclaimer, which says that continuing means accepting the terms and having read
+   the policy. The about page and both legal pages show it in their footers.
 6. The operator's name, contact email, country and the last-updated date sit in `legal-contact.constants.ts`, because
    both texts and the contact link use them. GDPR Article 13 asks for the controller's contact details, so the email is
    named in the privacy policy's controller section and linked at the bottom of both pages. The two addresses sit in `legal-route.constants.ts` and are reused by the
