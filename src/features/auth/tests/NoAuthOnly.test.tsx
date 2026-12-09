@@ -79,4 +79,19 @@ describe('NoAuthOnly', () => {
 
     expect(replace).toHaveBeenCalledTimes(1);
   });
+
+  it('keeps the content mounted while the session is checked again', () => {
+    auth = { isAuthenticated: false, isPending: false };
+    const { rerender } = renderGuard();
+
+    auth = { isAuthenticated: false, isPending: true };
+    rerender(
+      <NoAuthOnly>
+        <p>protected content</p>
+      </NoAuthOnly>,
+    );
+
+    expect(screen.getByText('protected content')).toBeTruthy();
+    expect(screen.queryByRole('status', { name: 'Loading' })).toBeNull();
+  });
 });

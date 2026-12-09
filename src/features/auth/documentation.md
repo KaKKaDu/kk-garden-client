@@ -61,7 +61,11 @@ role.
 - `AuthOnly` shows its content only to signed-in users. With `strict`, it sends signed-out users to the sign-in page.
   It wraps all signed-in pages and the shared garden page.
 - `NoAuthOnly` does the opposite and wraps the sign-in page. With `strict`, it sends signed-in users to the home page.
-- While the session is loading, both show the same full-screen spinner.
+- While the session is loading for the first time, both show the same full-screen spinner. Better Auth checks the
+  session again whenever the browser tab gets focus, and for a signed-out visitor it reports that check as loading
+  too. `useInitialSessionPending` makes the guards show the spinner only for the first check, so later checks never
+  replace the page. Without it, a user who switched to their mail to copy the sign-in code came back to a fresh sign-in
+  page with no code field.
 
 ## Why it was done this way
 

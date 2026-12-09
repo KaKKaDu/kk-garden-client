@@ -33,7 +33,7 @@ sign-in page, the privacy policy and the terms of service, and it is in the site
    footer.
 4. The features are kept in `texts.ts` as an object of title and description pairs. The view turns the object into an
    array once, when the module loads, and draws one tile per entry. Every tile uses the accent colour: a tinted
-   background and border, a large accent title and the offset shadow used across the client. On hover a tile grows
+   background and border, an accent title and the offset shadow used across the client. On hover a tile grows
    slightly and its shadow moves out, unless the visitor asked for reduced motion. The summary above the tiles sits in
    its own lightly tinted box with the same shadow, under a short accent title, in the same muted colour as the notes
    below the tiles.
