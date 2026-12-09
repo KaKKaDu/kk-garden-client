@@ -3,14 +3,22 @@
 import { passkeyClient } from '@better-auth/passkey/client';
 import { createAuthClient } from 'better-auth/react';
 import { emailOTPClient } from 'better-auth/client/plugins';
-import { handleError } from '@kk-garden/shared/errors';
+import { AppError, handleError } from '@kk-garden/shared/errors';
+import type { z } from 'zod';
 import type { ApiUrlResult } from '@/services/api/api.types';
 import type { ApiService } from '@/services/api/api.service';
 import type { AuthOperationResult, BetterAuthClient, BetterAuthClientOptions } from './auth.types';
 
+type AuthApiError = { message?: string; status?: number };
+
 type AuthApiResponse<Data extends object> = {
   data: Data | null;
-  error: { message?: string } | null;
+  error: AuthApiError | null;
+};
+
+type UnvalidatedAuthApiResponse = {
+  data: unknown;
+  error: AuthApiError | null;
 };
 
 type AuthOperation<Data extends object> = (
@@ -57,7 +65,10 @@ export const executeAuthOperation = async <Data extends object>(
     const response: AuthApiResponse<Data> = await operation(client);
 
     if (response.error !== null) {
-      throw new Error(response.error.message ?? 'The authentication request failed.');
+      throw new AppError({
+        status: response.error.status,
+        message: response.error.message ?? 'The authentication request failed.',
+      });
     }
 
     if (response.data === null) {
@@ -69,3 +80,11 @@ export const executeAuthOperation = async <Data extends object>(
     return handleError<Data>(error);
   }
 };
+
+export const validateAuthResponse = <Data extends object>(
+  response: UnvalidatedAuthApiResponse,
+  schema: z.ZodType<Data>,
+): AuthApiResponse<Data> =>
+  response.error !== null || response.data === null
+    ? { data: null, error: response.error }
+    : { data: schema.parse(response.data), error: null };

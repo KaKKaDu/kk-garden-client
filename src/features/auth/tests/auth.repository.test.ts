@@ -5,12 +5,22 @@ const executeAuthOperation = jest.fn(async (_api: unknown, operation: Operation)
   success: true,
   data: await operation(client),
 }));
-jest.unstable_mockModule('@/services/auth/auth.utils', () => ({ executeAuthOperation }));
+const validateAuthResponse = jest.fn((response: unknown) => response);
+jest.unstable_mockModule('@/services/auth/auth.utils', () => ({
+  executeAuthOperation,
+  validateAuthResponse,
+}));
 
 const call = (name: string) => jest.fn(async (...args: unknown[]) => ({ name, args }));
 const client = {
   emailOtp: { sendVerificationOtp: call('sendVerificationOtp') },
   signIn: { emailOtp: call('emailOtp'), social: call('social'), passkey: call('passkey') },
+  passkey: {
+    addPasskey: call('addPasskey'),
+    listUserPasskeys: call('listUserPasskeys'),
+    updatePasskey: call('updatePasskey'),
+    deletePasskey: call('deletePasskey'),
+  },
   signOut: call('signOut'),
 };
 
@@ -55,6 +65,27 @@ describe('AuthRepository', () => {
     await new AuthRepository(api).signInWithPasskey();
 
     expect(client.signIn.passkey).toHaveBeenCalledWith();
+  });
+
+  it('adds and lists passkeys', async () => {
+    const repository = new AuthRepository(api);
+
+    await repository.addPasskey();
+    await repository.listPasskeys();
+
+    expect(client.passkey.addPasskey).toHaveBeenCalledWith();
+    expect(client.passkey.listUserPasskeys).toHaveBeenCalledWith();
+    expect(validateAuthResponse).toHaveBeenCalledTimes(1);
+  });
+
+  it('renames and deletes a passkey by id', async () => {
+    const repository = new AuthRepository(api);
+
+    await repository.renamePasskey('pk-1', 'Phone');
+    await repository.deletePasskey('pk-1');
+
+    expect(client.passkey.updatePasskey).toHaveBeenCalledWith({ id: 'pk-1', name: 'Phone' });
+    expect(client.passkey.deletePasskey).toHaveBeenCalledWith({ id: 'pk-1' });
   });
 
   it('signs out', async () => {

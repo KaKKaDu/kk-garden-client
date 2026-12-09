@@ -10,6 +10,7 @@ files:
   - src/features/auth/
   - src/services/auth/
 related:
+  - client/src/components/settings/documentation.md
   - server/src/lib/auth/documentation.md
   - client/src/services/api/documentation.md
 ---
@@ -33,7 +34,8 @@ Under both tabs, a short disclaimer and `LegalLinks` point to the about page, th
 1. **Email code.** The user enters an email address, and the server sends a six-digit code. The form checks both
    inputs with Zod before sending: a valid address, and exactly six digits. The user can ask for a new code or change
    the address. A correct code signs the user in.
-2. **Passkey.** The browser asks for a passkey saved on the device and sends the signed answer to the server.
+2. **Passkey.** The browser asks for a passkey saved on the device and sends the signed answer to the server. A user
+   adds passkeys after signing in, from the settings panel in the main menu.
 3. **Google or GitHub.** The browser goes to the provider and comes back to the home page.
 
 Every method shows its own message under its button: an error in red with the `alert` role, or a confirmation with
@@ -45,7 +47,9 @@ the `status` role, so screen readers announce it.
    address and sends cookies with every request, because the client and the server run on different addresses. It
    loads the email code and passkey plugins.
 2. `AuthRepository` wraps each sign-in call in `executeAuthOperation`. It refuses to run outside the browser and turns
-   Better Auth's `{ data, error }` answer into the shared success or failure shape.
+   Better Auth's `{ data, error }` answer into the shared success or failure shape, keeping the HTTP status of an
+   error. The repository also adds, lists, renames and removes passkeys; the answers of the last three are checked
+   with Zod in `validateAuthResponse`, as described in the settings chapter.
 3. `useAuth` is the one hook the rest of the client uses. It exposes the session and the user from Better Auth's
    `useSession`, whether the session is still loading, and the sign-in and sign-out actions.
 

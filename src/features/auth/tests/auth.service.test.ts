@@ -9,6 +9,10 @@ const createService = () => {
     signInWithEmailOtp: result('otp'),
     signInWithSocial: result('social'),
     signInWithPasskey: result('passkey'),
+    addPasskey: result('addPasskey'),
+    listPasskeys: result('listPasskeys'),
+    renamePasskey: result('renamePasskey'),
+    deletePasskey: result('deletePasskey'),
     signOut: result('signOut'),
   };
   return { service: new AuthService(repository as never), repository };
@@ -36,6 +40,20 @@ describe('AuthService', () => {
     await service.signInWithSocial('google', 'https://garden.test/');
 
     expect(repository.signInWithSocial).toHaveBeenCalledWith('google', 'https://garden.test/');
+  });
+
+  it('passes passkey management on', async () => {
+    const { service, repository } = createService();
+
+    await service.addPasskey();
+    await service.listPasskeys();
+    await service.renamePasskey('pk-1', 'Phone');
+    await service.deletePasskey('pk-1');
+
+    expect(repository.addPasskey).toHaveBeenCalledTimes(1);
+    expect(repository.listPasskeys).toHaveBeenCalledTimes(1);
+    expect(repository.renamePasskey).toHaveBeenCalledWith('pk-1', 'Phone');
+    expect(repository.deletePasskey).toHaveBeenCalledWith('pk-1');
   });
 
   it('passes passkey sign-in and sign-out on', async () => {

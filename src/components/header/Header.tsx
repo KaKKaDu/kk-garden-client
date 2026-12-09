@@ -12,6 +12,7 @@ import { HeaderLogoButton } from './HeaderLogoButton/HeaderLogoButton';
 import { HeaderNavLinkButton } from './HeaderNavLinkButton/HeaderNavLinkButton';
 import { MobileMenuCloseButton } from './MobileMenuCloseButton/MobileMenuCloseButton';
 import { ProfileDropdown } from './ProfileDropdown/ProfileDropdown';
+import { SettingsMenuButton } from './SettingsMenuButton/SettingsMenuButton';
 import { getHeaderNavClassName, headerClassNames } from './header.styles';
 import { headerTexts as texts } from './texts';
 import { useMediaQuery } from './use-media-query';
@@ -107,6 +108,7 @@ export const Header = (): ReactNode => {
               isMenuOpen={isMenuOpen}
               isMobile={isMobile}
             />
+            <SettingsMenuButton isMenuOpen={isMenuOpen} isMobile={isMobile} />
           </div>
         </div>
       </nav>

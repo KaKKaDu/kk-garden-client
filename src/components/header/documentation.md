@@ -7,6 +7,7 @@ files:
   - src/components/header/
   - src/styles/main-menu-scroll.css
 related:
+  - client/src/components/settings/documentation.md
   - client/src/components/ui/documentation.md
   - client/src/services/theme/documentation.md
   - client/src/features/auth/documentation.md
@@ -17,8 +18,8 @@ related:
 ## What was done
 
 Every signed-in page has the same menu: a narrow column of round pixel-art buttons on the left side of the screen. It
-leads to the home page, garden access, gifts and the integrity check, opens the accent colour picker, and holds the
-profile menu. On phones the column folds away behind the logo and opens over the page.
+leads to the home page, garden access, gifts and the integrity check, opens the accent colour picker, holds the
+profile menu, and opens the settings panel. On phones the column folds away behind the logo and opens over the page.
 
 ## How it works
 
@@ -32,12 +33,14 @@ profile menu. On phones the column folds away behind the logo and opens over the
    picture and name, the profile code with a copy button, and links to edit the profile, log out and delete the
    account. Logging out clears the stored profile and reloads the sign-in page. The copy and log-out items keep the
    menu open, so "copied", "Signing out..." and their errors are shown where the user clicked.
-5. On wide screens all buttons are always visible. On screens up to 767 pixels wide only the logo is visible. Pressing
+5. `SettingsMenuButton`, the last button, opens the settings panel with passkey management and the legal links. It is
+   described in the settings chapter.
+6. On wide screens all buttons are always visible. On screens up to 767 pixels wide only the logo is visible. Pressing
    it opens the column with a short slide and fade, a darkened backdrop and a close button. Choosing a page, pressing
    the backdrop or the close button, or making the window wide closes it again.
-6. While the column is folded, its hidden buttons are removed from the keyboard order and hidden from screen readers,
+7. While the column is folded, its hidden buttons are removed from the keyboard order and hidden from screen readers,
    so a keyboard user does not land on invisible buttons.
-7. All menu buttons share one set of classes, `getHeaderMenuItemClassName`, for the slide, the fade and the active
+8. All menu buttons share one set of classes, `getHeaderMenuItemClassName`, for the slide, the fade and the active
    highlight.
 
 ## Why it was done this way
@@ -56,6 +59,7 @@ profile menu. On phones the column folds away behind the logo and opens over the
 - The buttons are built from `CircleButton`, `Tooltip` and `DropdownMenu`, described in the base UI chapter.
 - The accent colour picker is described in the theme chapter.
 - Logging out uses `useAuth`, described in the sign-in chapter.
+- The settings panel is described in the settings chapter.
 - The scroll bar of the column is styled in `main-menu-scroll.css`.
 
 ## Limits

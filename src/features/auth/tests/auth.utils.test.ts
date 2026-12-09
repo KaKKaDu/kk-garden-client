@@ -94,6 +94,38 @@ describe('auth utils', () => {
     expect(messageOf(withoutMessage)).toBe('The authentication request failed.');
   });
 
+  it('keeps the status of an auth error', async () => {
+    const { executeAuthOperation } = await load();
+
+    const result = await executeAuthOperation(apiService(), async () => ({
+      data: null,
+      error: { message: 'Session is not fresh', status: 403 },
+    }));
+
+    expect(result.success ? null : result.errors[0].status).toBe(403);
+  });
+
+  it('validates a successful response and passes errors through', async () => {
+    const { validateAuthResponse } = await load();
+    const { passkeyListSchema } = await import('@/features/auth/schemas/passkey.schemas');
+    const error = { message: 'Unauthorized', status: 401 };
+
+    const valid = validateAuthResponse(
+      {
+        data: [{ id: 'pk-1', createdAt: '2026-12-09T00:00:00Z', publicKey: 'secret' }],
+        error: null,
+      },
+      passkeyListSchema,
+    );
+
+    expect(valid.data).toEqual([{ id: 'pk-1', createdAt: new Date('2026-12-09T00:00:00Z') }]);
+    expect(validateAuthResponse({ data: null, error }, passkeyListSchema)).toEqual({
+      data: null,
+      error,
+    });
+    expect(() => validateAuthResponse({ data: [{}], error: null }, passkeyListSchema)).toThrow();
+  });
+
   it('fails when the operation returns no data', async () => {
     const { executeAuthOperation } = await load();
 

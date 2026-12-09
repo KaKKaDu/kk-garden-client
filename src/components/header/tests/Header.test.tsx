@@ -49,6 +49,10 @@ jest.unstable_mockModule('@/components/header/ProfileDropdown/ProfileDropdown', 
   ),
 }));
 
+jest.unstable_mockModule('@/components/header/SettingsMenuButton/SettingsMenuButton', () => ({
+  SettingsMenuButton: () => <span data-settings-button="true" />,
+}));
+
 const { Header } = await import('../Header');
 
 const activeLinks = (): string[] =>

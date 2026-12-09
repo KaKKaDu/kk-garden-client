@@ -2,6 +2,13 @@ import type { emailOTPClient } from 'better-auth/client/plugins';
 import type { createAuthClient } from 'better-auth/react';
 import type { passkeyClient } from '@better-auth/passkey/client';
 import type { SuccessDataAny } from '@kk-garden/shared/errors';
+import type { z } from 'zod';
+import type {
+  clientPasskeySchema,
+  deletePasskeyResponseSchema,
+  passkeyListSchema,
+  renamePasskeyResponseSchema,
+} from '@/features/auth/schemas/passkey.schemas';
 
 export type BetterAuthClientOptions = {
   baseURL: string;
@@ -28,6 +35,13 @@ export type SignInWithSocialData = NonNullable<
 export type SignInWithPasskeyData = NonNullable<
   Awaited<ReturnType<BetterAuthClient['signIn']['passkey']>>['data']
 >;
+export type AddPasskeyData = NonNullable<
+  Awaited<ReturnType<BetterAuthClient['passkey']['addPasskey']>>['data']
+>;
+export type ClientPasskey = z.infer<typeof clientPasskeySchema>;
+export type PasskeyListData = z.infer<typeof passkeyListSchema>;
+export type RenamePasskeyData = z.infer<typeof renamePasskeyResponseSchema>;
+export type DeletePasskeyData = z.infer<typeof deletePasskeyResponseSchema>;
 export type SignOutData = NonNullable<Awaited<ReturnType<BetterAuthClient['signOut']>>['data']>;
 
 export type SocialAuthProvider = 'google' | 'github';

@@ -8,6 +8,7 @@ export const pixelIconPaths = {
   list: '/list.svg',
   gift: '/gift.svg',
   trophy: '/trophy.svg',
+  settings: '/settings.svg',
 } as const;
 
 export type PixelIconName = keyof typeof pixelIconPaths;
