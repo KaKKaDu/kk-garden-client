@@ -55,10 +55,12 @@ describe('LegalDocument', () => {
     ]);
   });
 
-  it('shows no mail link', () => {
-    const { container } = renderDocument();
+  it('offers the contact email as a mail link', () => {
+    renderDocument();
 
-    expect(container.querySelector('a[href^="mailto:"]')).toBeNull();
+    expect(screen.getByRole('link', { name: legalContact.email }).getAttribute('href')).toBe(
+      `mailto:${legalContact.email}`,
+    );
   });
 
   it('links the brand back to the home page', () => {

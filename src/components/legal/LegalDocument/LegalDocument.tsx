@@ -46,6 +46,12 @@ export const LegalDocument = ({ title, intro, sections }: LegalDocumentProps): R
       ))}
 
       <footer className={classNames.footer}>
+        <p className={classNames.contact}>
+          {texts.contactPrompt}{' '}
+          <a className={classNames.contactLink} href={`mailto:${legalContact.email}`}>
+            {legalContact.email}
+          </a>
+        </p>
         <LegalLinks />
       </footer>
     </article>
