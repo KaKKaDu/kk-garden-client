@@ -52,7 +52,9 @@ export const LegalDocument = ({ title, intro, sections }: LegalDocumentProps): R
             {legalContact.email}
           </a>
         </p>
-        <LegalLinks />
+        <div className={classNames.footerNavigation}>
+          <LegalLinks />
+        </div>
       </footer>
     </article>
   </main>
