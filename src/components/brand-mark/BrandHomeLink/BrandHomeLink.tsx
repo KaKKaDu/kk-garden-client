@@ -7,7 +7,7 @@ import { brandHomeLinkTexts as texts } from './texts';
 
 export const BrandHomeLink = (): ReactNode => (
   <Link className={classNames.link} href={authRoutePaths.main}>
-    <BrandMark size="medium" />
+    <BrandMark interactive size="medium" />
     <span>{texts.brand}</span>
   </Link>
 );
