@@ -4,12 +4,14 @@ import { ArrowRight } from 'lucide-react';
 import { BrandMark } from '@/components/brand-mark/BrandMark/BrandMark';
 import { LegalLinks } from '@/components/legal/LegalLinks/LegalLinks';
 import { Button } from '@/components/ui/button';
-import type { AboutFeature } from '@/features/about/types/about-feature.types';
+import type { AboutFeature, AboutFeatureKey } from '@/features/about/types/about-feature.types';
 import { authRoutePaths } from '@/features/auth/constants/auth-route.constants';
-import { aboutViewClassNames as classNames } from './about-view.styles';
+import { aboutViewClassNames as classNames, getAboutFeatureClassName } from './about-view.styles';
 import { aboutViewTexts as texts } from './texts';
 
-const features: readonly AboutFeature[] = Object.values(texts.features);
+const featureKeys: readonly AboutFeatureKey[] = Object.keys(texts.features).filter(
+  (key: string): key is AboutFeatureKey => key in texts.features,
+);
 
 export const AboutView = (): ReactNode => (
   <main className={classNames.main}>
@@ -23,12 +25,16 @@ export const AboutView = (): ReactNode => (
       </header>
 
       <ul className={classNames.features}>
-        {features.map((feature: AboutFeature): ReactNode => (
-          <li key={feature.title} className={classNames.feature}>
-            <h2 className={classNames.featureTitle}>{feature.title}</h2>
-            <p className={classNames.featureDescription}>{feature.description}</p>
-          </li>
-        ))}
+        {featureKeys.map((featureKey: AboutFeatureKey): ReactNode => {
+          const feature: AboutFeature = texts.features[featureKey];
+
+          return (
+            <li key={featureKey} className={getAboutFeatureClassName(featureKey)}>
+              <h2 className={classNames.featureTitle}>{feature.title}</h2>
+              <p className={classNames.featureDescription}>{feature.description}</p>
+            </li>
+          );
+        })}
       </ul>
 
       <div className={classNames.notes}>
@@ -40,7 +46,6 @@ export const AboutView = (): ReactNode => (
         className={classNames.signIn}
         nativeButton={false}
         render={<Link href={authRoutePaths.signIn} />}
-        size="lg"
       >
         {texts.signIn}
         <ArrowRight aria-hidden="true" data-icon="inline-end" />

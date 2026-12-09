@@ -34,6 +34,16 @@ describe('AboutView', () => {
     expect(titles).toEqual(Object.values(texts.features).map((feature) => feature.title));
   });
 
+  it('gives every feature tile its own colour', () => {
+    render(<AboutView />);
+
+    const tileClassNames: string[] = screen
+      .getAllByRole('listitem')
+      .map((tile: HTMLElement) => tile.className);
+
+    expect(new Set(tileClassNames).size).toBe(Object.keys(texts.features).length);
+  });
+
   it('uses unique feature titles', () => {
     const titles: string[] = Object.values(texts.features).map((feature) => feature.title);
 
