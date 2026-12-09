@@ -47,7 +47,7 @@ export const privacyPolicyViewTexts = {
       ],
       items: [
         'Hetzner Online GmbH: hosting of the application servers in Helsinki, Finland (EU).',
-        'MongoDB, Inc. (MongoDB Atlas): database hosting.',
+        'MongoDB, Inc. (MongoDB Atlas): database hosting in an EU region.',
         'Cloudflare, Inc. (R2): storage of profile pictures.',
         'Resend, Inc.: delivery of sign-in codes and gift invitations by email.',
         'Google and GitHub: sign-in, only if you choose to use them. They act under their own privacy policies.',
@@ -79,7 +79,7 @@ export const privacyPolicyViewTexts = {
     rights: {
       heading: 'Your rights',
       paragraphs: [
-        'You have the right to access your data, to correct it, to have it erased, to restrict or object to its processing, and to receive it in a portable format. You can edit your profile in the application and delete your account yourself from the profile menu, under Delete account. For any other request, write to the contact address below.',
+        'You have the right to access your data, to correct it, to have it erased, to restrict or object to its processing, and to receive it in a portable format. You can edit your profile in the application and delete your account yourself from the profile menu, under Delete account. For any other request, write to the controller at the email address given above.',
         'You also have the right to lodge a complaint with a supervisory authority. In Poland this is the President of the Personal Data Protection Office (Prezes Urzędu Ochrony Danych Osobowych), ul. Stawki 2, 00-193 Warsaw, uodo.gov.pl.',
       ],
     },

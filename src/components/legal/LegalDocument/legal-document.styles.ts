@@ -22,9 +22,4 @@ export const legalDocumentClassNames = {
   paragraph: cn('text-muted-foreground', 'text-sm leading-6'),
   list: cn('flex flex-col', 'gap-2 pl-5', 'text-muted-foreground', 'list-disc text-sm leading-6'),
   footer: cn('flex flex-col', 'gap-4 pt-6', 'border-t'),
-  contact: cn('text-sm leading-6'),
-  contactLink: cn(
-    'text-primary',
-    'font-medium underline underline-offset-4 break-all hover:no-underline',
-  ),
 } as const;

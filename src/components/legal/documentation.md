@@ -32,11 +32,12 @@ are in the sitemap.
    object with a heading, paragraphs and an optional list of items. The view turns the sections object into an array
    once, when the module loads.
 4. `LegalDocument` draws one card: the brand linking back to the home page, the title, the last-updated date, the
-   introduction, every section, the contact email as a `mailto:` link and the links to both pages.
+   introduction, every section and the links to both pages.
 5. `LegalLinks` is a small labelled `nav` with the two links. The sign-in page shows it under the disclaimer, which now
    says that continuing means accepting the terms and having read the policy.
 6. The operator's name, contact email, country and the last-updated date sit in `legal-contact.constants.ts`, because
-   both texts and the contact link use them. The two addresses sit in `legal-route.constants.ts` and are reused by the
+   both texts use them. The email appears once, in the controller section of the privacy policy, as GDPR Article 13
+   asks for the controller's contact details. The two addresses sit in `legal-route.constants.ts` and are reused by the
    metadata paths.
 
 ## Why it was done this way

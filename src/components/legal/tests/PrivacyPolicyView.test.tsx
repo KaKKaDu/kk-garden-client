@@ -57,4 +57,12 @@ describe('PrivacyPolicyView', () => {
 
     expect(screen.getByText(/Personal Data Protection Office/)).toBeTruthy();
   });
+
+  it('gives the controller contact email', () => {
+    render(<PrivacyPolicyView />);
+
+    expect(
+      screen.getByText(new RegExp(`reach the controller at ${legalContact.email}`)),
+    ).toBeTruthy();
+  });
 });
