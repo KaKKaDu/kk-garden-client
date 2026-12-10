@@ -33,15 +33,17 @@ button could only answer that the account had none.
 
 1. `SettingsMenuButton` sits last in the menu column. It uses the same round button, tooltip and slide-in classes as
    the other menu buttons, and it is hidden from the keyboard and screen readers while the mobile menu is folded.
-2. Pressing it opens a popover labelled "Settings". It is 24rem wide, but never wider than the screen minus 2rem, so it
-   is 343 pixels on a 375-pixel phone. When there is no room to the right of the menu, the popover library moves it
+2. Pressing it opens a popover labelled "Settings". It is 20rem (320 pixels) wide, but never wider than the screen minus
+   2rem, so it still fits a 375-pixel phone with a margin. It uses the main menu's panel standard, described in the main
+   menu chapter, so its paddings, rows, hover effects and dividers match the profile menu. When there is no room to the right of the menu, the popover library moves it
    below or above the button instead. The popover content is only mounted while it is open, so the
    passkey list is fetched again every time the panel opens and always shows the server's current state.
 
 ### Passkeys
 
 1. `usePasskeys`, next to `PasskeySettings`, loads the list through `AuthService.listPasskeys` when the panel opens.
-2. **Add passkey** calls Better Auth's `passkey.addPasskey()`. The server sends registration options, the browser shows
+2. **Add passkey** is a quiet row at the end of the list, in muted text with a plus icon, styled like the other panel
+   rows instead of a raised button, because adding a passkey is an occasional action. It calls Better Auth's `passkey.addPasskey()`. The server sends registration options, the browser shows
    its own passkey dialog (Touch ID, Windows Hello, a phone or a security key), and the signed answer is sent back to
    be verified and stored. While the browser dialog is open the button reads "Waiting for your device...". The browser's
    own error texts are long and technical, so the error code is mapped to a short message: "Passkey creation was
@@ -74,7 +76,8 @@ dialog are recognised.
 
 ### Links
 
-`SettingsLinks` shows the privacy policy, the terms of service and the about page as full-width rows with icons. These
+`SettingsLinks` shows the privacy policy, the terms of service and the about page as full-width panel rows with icons,
+the same rows as the items of the profile menu. These
 are the same public pages linked under the sign-in form.
 
 ## Why it was done this way
@@ -88,6 +91,8 @@ are the same public pages linked under the sign-in form.
 - **A second press to remove.** A removed passkey stops working at once and has to be created again on its device, so
   one accidental press should not do it.
 - **Fresh sign-in.** A stolen but older session cannot remove or rename the user's passkeys.
+- **A quiet add action.** The list of passkeys is the content of the section. A raised full-width button drew more
+  attention than the list itself, so the add action is a plain row like the links below it.
 - **Validation at the boundary.** The library answers are not typed, so they are checked once in the repository and
   stay typed everywhere else.
 

@@ -91,16 +91,19 @@ export const PasskeySettings = (): ReactNode => {
           </Button>
         </div>
       ) : null}
-      <Button
+      <button
         className={classNames.addButton}
         disabled={isBusy}
         onClick={handleAddPasskey}
         type="button"
-        variant="outline"
       >
-        {isAdding ? <Spinner aria-hidden="true" /> : <Plus aria-hidden="true" />}
+        {isAdding ? (
+          <Spinner aria-hidden="true" className={classNames.addIcon} />
+        ) : (
+          <Plus aria-hidden="true" className={classNames.addIcon} />
+        )}
         {isAdding ? texts.addingPasskey : texts.addPasskey}
-      </Button>
+      </button>
     </section>
   );
 };

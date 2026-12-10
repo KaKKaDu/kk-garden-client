@@ -1,4 +1,5 @@
 import { cn } from '@/utils/class-names.utils';
+import { headerMenuPanelClassNames as menuPanel } from '../header-menu-panel.styles';
 
 export const profileDropdownClassNames = {
   profileIcon: cn('size-8'),
@@ -23,14 +24,10 @@ export const profileDropdownClassNames = {
   ),
   alert: cn('px-2.5 py-2', 'text-destructive', 'text-xs'),
   lookupCode: cn('min-w-0 truncate font-mono text-xs'),
-  lookupCodeAction: cn(
-    'flex items-center justify-between',
-    'gap-2 px-2.5 py-2.5',
-    'rounded-lg text-sm',
-  ),
-  deleteAccountAction: cn(
-    'bg-destructive/5 text-destructive',
-    'focus:bg-destructive/10 focus:text-destructive',
-  ),
-  icon: cn('size-4'),
+  lookupCodeAction: cn(menuPanel.item, 'justify-between'),
+  item: menuPanel.item,
+  deleteAccountAction: cn(menuPanel.item, menuPanel.dangerItem),
+  separator: menuPanel.separator,
+  panel: menuPanel.panel,
+  icon: menuPanel.icon,
 } as const;

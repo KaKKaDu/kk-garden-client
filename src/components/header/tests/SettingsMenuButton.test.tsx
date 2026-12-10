@@ -31,6 +31,7 @@ describe('SettingsMenuButton', () => {
     expect(screen.getByRole('dialog', { name: 'Settings' })).toBeTruthy();
     expect(screen.getByRole('region', { name: 'passkeys' })).toBeTruthy();
     expect(screen.getByRole('navigation', { name: 'links' })).toBeTruthy();
+    expect(screen.getByRole('separator')).toBeTruthy();
   });
 
   it('is hidden from keyboard and screen readers in the folded mobile menu', () => {

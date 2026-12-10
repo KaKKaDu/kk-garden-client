@@ -42,6 +42,12 @@ profile menu, and opens the settings panel. On phones the column folds away behi
    so a keyboard user does not land on invisible buttons.
 8. All menu buttons share one set of classes, `getHeaderMenuItemClassName`, for the slide, the fade and the active
    highlight.
+9. The profile menu and the settings panel open the same kind of panel, so they share one style standard,
+   `headerMenuPanelClassNames` in `header-menu-panel.styles.ts`, taken from the profile menu: an 8-pixel panel padding,
+   rows 40 pixels high with a 16-pixel icon, the accent background on hover and keyboard focus, a light red row for
+   destructive actions, a bold section title, and thin dividers that stop at the row padding instead of running from
+   edge to edge. The profile menu passes these classes to its menu items, and the settings panel uses them for its
+   links, its passkey rows and its "Add passkey" row.
 
 ## Why it was done this way
 
@@ -51,6 +57,10 @@ profile menu, and opens the settings panel. On phones the column folds away behi
   screen readers, and the long-press tooltip makes the names reachable on touch screens.
 - **One component for the links.** The three link buttons differed only in their address, icon and text, so they are
   one component with these three values as parameters.
+- **One panel standard.** The profile menu is a Base UI menu and the settings panel is a popover, because the settings
+  panel holds a text field and buttons that a menu would steal the keyboard from. The two components stay different,
+  but both read their sizes, paddings, hover effects and dividers from one style file, so the two panels look like one
+  family and a change to the standard reaches both.
 - **Closing on resize.** A menu left open while the window grows would cover the page with a backdrop that is no
   longer needed. Listening to the screen-width query closes it.
 

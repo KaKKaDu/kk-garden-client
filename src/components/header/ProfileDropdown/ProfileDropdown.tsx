@@ -166,7 +166,7 @@ export const ProfileDropdown = ({
           {texts.openProfileMenu}
         </TooltipContent>
       </Tooltip>
-      <DropdownMenuContent align="start" side="right" sideOffset={12}>
+      <DropdownMenuContent align="start" className={classNames.panel} side="right" sideOffset={12}>
         <DropdownMenuGroup>
           <DropdownMenuLabel className={classNames.profileHeader}>
             <span aria-hidden="true" className={classNames.avatarFrame}>
@@ -183,7 +183,7 @@ export const ProfileDropdown = ({
             <span className={classNames.profileLabel}>{profileName}</span>
           </DropdownMenuLabel>
         </DropdownMenuGroup>
-        <DropdownMenuSeparator />
+        <DropdownMenuSeparator className={classNames.separator} />
         {alertMessage !== null ? (
           <p className={classNames.alert} role="alert">
             {alertMessage}
@@ -204,20 +204,26 @@ export const ProfileDropdown = ({
             )}
           </DropdownMenuItem>
         ) : null}
-        {hasLookupCode ? <DropdownMenuSeparator /> : null}
+        {hasLookupCode ? <DropdownMenuSeparator className={classNames.separator} /> : null}
         <DropdownMenuItem
           aria-current={isActive ? 'page' : undefined}
+          className={classNames.item}
           render={<Link href={profileRoutePaths.edit} />}
         >
           <Pencil aria-hidden="true" className={classNames.icon} />
           {texts.editProfile}
         </DropdownMenuItem>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem closeOnClick={false} disabled={isSigningOut} onClick={handleSignOut}>
+        <DropdownMenuSeparator className={classNames.separator} />
+        <DropdownMenuItem
+          className={classNames.item}
+          closeOnClick={false}
+          disabled={isSigningOut}
+          onClick={handleSignOut}
+        >
           {signOutIcon}
           {signOutLabel}
         </DropdownMenuItem>
-        <DropdownMenuSeparator />
+        <DropdownMenuSeparator className={classNames.separator} />
         <DropdownMenuItem
           className={classNames.deleteAccountAction}
           render={<Link href={profileRoutePaths.deleteAccount} />}
