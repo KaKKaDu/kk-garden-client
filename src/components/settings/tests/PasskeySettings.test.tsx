@@ -73,7 +73,7 @@ describe('PasskeySettings', () => {
     const list = screen.getByRole('list', { name: 'Your passkeys' });
     expect(list.querySelectorAll('li')).toHaveLength(2);
     expect(screen.getByText('Laptop')).toBeTruthy();
-    expect(screen.getByText('Passkey from 9 Dec 2026')).toBeTruthy();
+    expect(screen.getByText('Passkey 09.12.2026')).toBeTruthy();
   });
 
   it('starts adding a passkey', () => {

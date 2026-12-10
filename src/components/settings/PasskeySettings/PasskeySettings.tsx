@@ -41,10 +41,7 @@ export const PasskeySettings = (): ReactNode => {
   }, [signInAgain]);
 
   return (
-    <section aria-labelledby="passkey-settings-title" className={classNames.section}>
-      <h2 className={classNames.title} id="passkey-settings-title">
-        {texts.title}
-      </h2>
+    <section aria-label={texts.sectionLabel} className={classNames.section}>
       {isLoading ? (
         <div className={classNames.loading}>
           <Spinner aria-label={texts.loading} />

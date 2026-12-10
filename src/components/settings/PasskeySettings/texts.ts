@@ -1,7 +1,7 @@
 import type { StaticTexts } from '@/types/static-texts.types';
 
 export const passkeySettingsTexts = {
-  title: 'Privacy and security',
+  sectionLabel: 'Privacy and security',
   loading: 'Loading passkeys',
   listLabel: 'Your passkeys',
   empty: 'No passkeys yet.',

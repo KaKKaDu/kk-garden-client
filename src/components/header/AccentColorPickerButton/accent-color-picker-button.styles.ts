@@ -1,12 +1,14 @@
 import { cn } from '@/utils/class-names.utils';
+import { headerMenuPanelClassNames as menuPanel } from '../header-menu-panel.styles';
 
 export const accentColorPickerButtonClassNames = {
   triggerIcon: cn('size-8'),
-  popover: cn('w-[min(18rem,calc(100vw-6rem))]'),
-  content: cn('space-y-4'),
-  header: cn('space-y-1'),
-  title: cn('font-semibold'),
-  description: cn('text-muted-foreground text-sm'),
+  popover: cn(menuPanel.panel, 'w-[min(18rem,calc(100vw-6rem))]'),
+  header: menuPanel.header,
+  title: menuPanel.title,
+  description: menuPanel.description,
+  separator: menuPanel.separator,
+  content: menuPanel.body,
   picker: cn('h-40 w-full'),
   colorValue: cn(
     'flex items-center gap-2',

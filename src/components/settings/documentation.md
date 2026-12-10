@@ -20,8 +20,8 @@ related:
 
 ## What was done
 
-The main menu has a settings button with a pixel-art gear icon. It opens a small panel with two parts. The first part,
-**Privacy and security**, lists the user's passkeys and lets the user add a new one, rename one or remove one. The
+The main menu has a settings button with a pixel-art gear icon. It opens a small panel titled **Settings** with two
+parts. The first part, the privacy and security section, lists the user's passkeys and lets the user add a new one, rename one or remove one. The
 second part links to the privacy policy, the terms of service and the about page.
 
 Before this, the sign-in page offered "Continue with passkey", but nothing in the client could create a passkey, so the
@@ -35,9 +35,13 @@ button could only answer that the account had none.
    the other menu buttons, and it is hidden from the keyboard and screen readers while the mobile menu is folded.
 2. Pressing it opens a popover labelled "Settings". It is 20rem (320 pixels) wide, but never wider than the screen minus
    2rem, so it still fits a 375-pixel phone with a margin. It uses the main menu's panel standard, described in the main
-   menu chapter, so its paddings, rows, hover effects and dividers match the profile menu. When there is no room to the right of the menu, the popover library moves it
+   menu chapter, so its title, paddings, rows, hover effects and dividers match the profile menu. The passkey section has
+   no visible heading, because its list and the "Add passkey" row explain it; screen readers still hear it as the
+   "Privacy and security" region. When there is no room to the right of the menu, the popover library moves it
    below or above the button instead. The popover content is only mounted while it is open, so the
    passkey list is fetched again every time the panel opens and always shows the server's current state.
+3. When the panel is opened with a mouse or a finger, focus moves to the panel itself. Opened with the keyboard, focus
+   moves to the first control inside it, as the popover library does by default.
 
 ### Passkeys
 
@@ -49,7 +53,7 @@ button could only answer that the account had none.
    own error texts are long and technical, so the error code is mapped to a short message: "Passkey creation was
    cancelled." for a cancelled or timed-out dialog, "This passkey is already added." for a device that already has one,
    and "Could not add a passkey." otherwise.
-3. A new passkey has no name. The list then shows "Passkey from" and the day it was added, so several passkeys can still
+3. A new passkey has no name. The list then shows "Passkey" and the day it was added in the `dd.mm.yyyy` form, so several passkeys can still
    be told apart. `getPasskeyDisplayName` and `formatPasskeyCreatedAt` build this label.
 4. **Rename** turns the row into a text field with save and cancel buttons. The name is trimmed, limited to 50
    characters, and cannot be saved empty or unchanged. Escape cancels.
@@ -91,6 +95,10 @@ are the same public pages linked under the sign-in form.
 - **A second press to remove.** A removed passkey stops working at once and has to be created again on its device, so
   one accidental press should not do it.
 - **Fresh sign-in.** A stolen but older session cannot remove or rename the user's passkeys.
+- **Focus on the panel after a mouse click.** By default the popover focuses its first focusable element. While the
+  passkeys load, "Add passkey" is disabled, so focus landed on the privacy policy link, and the row looked hovered
+  without being touched. Focusing the panel itself avoids this for mouse and touch users, while keyboard users still
+  start on the first control.
 - **A quiet add action.** The list of passkeys is the content of the section. A raised full-width button drew more
   attention than the list itself, so the add action is a plain row like the links below it.
 - **Validation at the boundary.** The library answers are not typed, so they are checked once in the repository and

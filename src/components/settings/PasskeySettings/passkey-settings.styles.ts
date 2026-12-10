@@ -3,7 +3,6 @@ import { headerMenuPanelClassNames as menuPanel } from '@/components/header/head
 
 export const passkeySettingsClassNames = {
   section: cn('flex flex-col'),
-  title: menuPanel.sectionTitle,
   loading: cn('flex justify-center', 'py-2.5'),
   list: cn('flex flex-col'),
   empty: cn('px-2.5 py-2', 'text-muted-foreground text-sm'),

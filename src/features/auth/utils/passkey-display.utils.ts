@@ -1,15 +1,17 @@
 import type { ClientPasskey } from '@/services/auth/auth.types';
 
-const passkeyDateFormat: Intl.DateTimeFormat = new Intl.DateTimeFormat('en-GB', {
-  day: 'numeric',
-  month: 'short',
-  year: 'numeric',
-});
+const padDatePart = (value: number): string => String(value).padStart(2, '0');
 
 export const formatPasskeyCreatedAt = (createdAt: Date | string): string => {
   const date: Date = new Date(createdAt);
 
-  return Number.isNaN(date.getTime()) ? '' : passkeyDateFormat.format(date);
+  if (Number.isNaN(date.getTime())) {
+    return '';
+  }
+
+  return [padDatePart(date.getDate()), padDatePart(date.getMonth() + 1), date.getFullYear()].join(
+    '.',
+  );
 };
 
 export const getPasskeyDisplayName = (

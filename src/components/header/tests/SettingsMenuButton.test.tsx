@@ -31,7 +31,17 @@ describe('SettingsMenuButton', () => {
     expect(screen.getByRole('dialog', { name: 'Settings' })).toBeTruthy();
     expect(screen.getByRole('region', { name: 'passkeys' })).toBeTruthy();
     expect(screen.getByRole('navigation', { name: 'links' })).toBeTruthy();
-    expect(screen.getByRole('separator')).toBeTruthy();
+    expect(screen.getAllByRole('separator')).toHaveLength(2);
+    expect(screen.getByRole('heading', { name: 'Settings' })).toBeTruthy();
+  });
+
+  it('focuses the panel itself when opened by a click', async () => {
+    render(<SettingsMenuButton isMenuOpen isMobile={false} />);
+
+    await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Settings' })));
+    await act(async () => new Promise((resolve) => setTimeout(resolve, 50)));
+
+    expect(document.activeElement).toBe(screen.getByRole('dialog', { name: 'Settings' }));
   });
 
   it('is hidden from keyboard and screen readers in the folded mobile menu', () => {

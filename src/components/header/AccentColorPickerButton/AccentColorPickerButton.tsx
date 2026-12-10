@@ -105,11 +105,12 @@ export const AccentColorPickerButton = ({
         </TooltipContent>
       </Tooltip>
       <PopoverContent aria-label={texts.dialogLabel} className={classNames.popover}>
+        <header className={classNames.header}>
+          <h2 className={classNames.title}>{texts.title}</h2>
+          <p className={classNames.description}>{texts.description}</p>
+        </header>
+        <hr className={classNames.separator} />
         <div className={classNames.content}>
-          <header className={classNames.header}>
-            <h2 className={classNames.title}>{texts.title}</h2>
-            <p className={classNames.description}>{texts.description}</p>
-          </header>
           <HexColorPicker
             aria-label={texts.pickerLabel}
             className={classNames.picker}

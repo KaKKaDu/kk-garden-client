@@ -39,7 +39,8 @@ colour.
 4. The picker in the header (`AccentColorPickerButton`) opens a colour wheel. Moving it previews the colour right away,
    without saving. Save sends the colour to the server, Use default removes the user's choice, and Cancel or closing the
    picker puts back the saved colour. Only users with a set-up profile can open it. The picker's logic lives in the
-   `use-profile-accent` hook next to it.
+   `use-profile-accent` hook next to it. Its panel follows the main menu's panel standard, so its title, description,
+   paddings and divider match the profile menu and the settings panel.
 5. The shared garden page applies the owner's colour while it is open and puts back the viewer's colour when it closes.
 
 ## Why it was done this way

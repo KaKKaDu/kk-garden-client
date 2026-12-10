@@ -46,8 +46,11 @@ profile menu, and opens the settings panel. On phones the column folds away behi
    `headerMenuPanelClassNames` in `header-menu-panel.styles.ts`, taken from the profile menu: an 8-pixel panel padding,
    rows 40 pixels high with a 16-pixel icon, the accent background on hover and keyboard focus, a light red row for
    destructive actions, a bold section title, and thin dividers that stop at the row padding instead of running from
-   edge to edge. The profile menu passes these classes to its menu items, and the settings panel uses them for its
-   links, its passkey rows and its "Add passkey" row.
+   edge to edge. Panel headers use the same small bold title and extra-small muted description as the profile name and
+   its label. The profile menu passes these classes to its header and menu items, the settings panel uses them for its
+   title, links, passkey rows and "Add passkey" row, and the accent colour picker uses them for its panel, header,
+   divider and body. Plain link and button rows highlight on hover and on keyboard focus (`focus-visible`) only, so
+   focus moved by a script does not look like a hover.
 
 ## Why it was done this way
 

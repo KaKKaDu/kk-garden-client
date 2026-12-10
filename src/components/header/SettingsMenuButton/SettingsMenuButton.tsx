@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState, type ReactNode } from 'react';
+import { useCallback, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { PasskeySettings } from '@/components/settings/PasskeySettings/PasskeySettings';
 import { SettingsLinks } from '@/components/settings/SettingsLinks/SettingsLinks';
 import { CircleButton } from '@/components/ui/circle-button';
@@ -21,6 +21,7 @@ export const SettingsMenuButton = ({
   isMobile,
 }: SettingsMenuButtonProps): ReactNode => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
+  const popupRef: RefObject<HTMLDivElement | null> = useRef<HTMLDivElement | null>(null);
   const triggerClassName: string = useMemo(
     (): string => getHeaderMenuItemClassName(isMenuOpen, false),
     [isMenuOpen],
@@ -28,6 +29,12 @@ export const SettingsMenuButton = ({
   const isMobileMenuClosed: boolean = useMemo(
     (): boolean => isMobile !== false && !isMenuOpen,
     [isMenuOpen, isMobile],
+  );
+
+  const getInitialFocus = useCallback(
+    (openType: string): boolean | HTMLElement | null =>
+      openType === 'keyboard' ? true : popupRef.current,
+    [],
   );
 
   return (
@@ -52,7 +59,18 @@ export const SettingsMenuButton = ({
           {texts.openSettings}
         </TooltipContent>
       </Tooltip>
-      <PopoverContent aria-label={texts.openSettings} className={classNames.popover}>
+      <PopoverContent
+        aria-labelledby="settings-panel-title"
+        className={classNames.popover}
+        initialFocus={getInitialFocus}
+        ref={popupRef}
+      >
+        <header className={classNames.header}>
+          <h2 className={classNames.title} id="settings-panel-title">
+            {texts.title}
+          </h2>
+        </header>
+        <hr className={classNames.separator} />
         <PasskeySettings />
         <hr className={classNames.separator} />
         <SettingsLinks />
