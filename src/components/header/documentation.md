@@ -39,7 +39,9 @@ profile menu, and opens the settings panel. On phones the column folds away behi
    it opens the column with a short slide and fade, a darkened backdrop and a close button. Choosing a page, pressing
    the backdrop or the close button, or making the window wide closes it again.
 7. While the column is folded, its hidden buttons are removed from the keyboard order and hidden from screen readers,
-   so a keyboard user does not land on invisible buttons.
+   so a keyboard user does not land on invisible buttons. They are also made invisible, not only transparent, because
+   the disabled style of a button (the accent picker before the profile exists) sets its own half opacity and would
+   otherwise leave that button showing in its desktop place.
 8. All menu buttons share one set of classes, `getHeaderMenuItemClassName`, for the slide, the fade and the active
    highlight.
 9. The profile menu and the settings panel open the same kind of panel, so they share one style standard,

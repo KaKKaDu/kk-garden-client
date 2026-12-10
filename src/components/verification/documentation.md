@@ -65,6 +65,9 @@ Animations are turned off for users who prefer reduced motion. If the user has w
 picture reveals it. The reveal state comes from `useProfileReveal`, the same hook the garden certificate header
 uses; this header reveals only when a bio exists.
 
+On narrow screens (below 640 pixels) the picture sits above the statement and the name, as in the garden certificate
+header, so it does not take width from the text; on wider screens it sits on the left.
+
 A user without a garden sees a note that no ownership record was found and that some checks may be blocked.
 
 ### The seven checks

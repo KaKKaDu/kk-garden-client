@@ -13,7 +13,9 @@ export const verificationHeaderClassNames = {
   certificateWarning: cn(
     'border-destructive/50 bg-gradient-to-br from-destructive/10 via-card to-destructive/5',
   ),
-  profileContent: cn('flex min-w-0 items-center gap-3 sm:gap-5'),
+  profileContent: cn(
+    'flex min-w-0 flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-5',
+  ),
   avatarButton: cn(
     'rounded-full outline-none transition-transform hover:scale-105',
     'focus-visible:ring-4 focus-visible:ring-ring/50 motion-reduce:transition-none',

@@ -12,14 +12,16 @@ export const headerClassNames = {
   activeMenuItem: cn('border-primary bg-primary/20 ring-2 ring-primary/30'),
   menuItem: cn(
     'aspect-square overflow-hidden',
-    'transition-[transform,opacity,box-shadow,border-color] duration-200 md:pointer-events-auto md:translate-x-0 md:opacity-100',
+    'transition-[transform,opacity,box-shadow,border-color,visibility] duration-200 md:pointer-events-auto md:visible md:translate-x-0 md:opacity-100',
   ),
 } as const;
 
 export const getHeaderMenuItemClassName = (isMenuOpen: boolean, isActive: boolean): string =>
   cn(
     headerClassNames.menuItem,
-    isMenuOpen ? 'translate-x-0 opacity-100' : '-translate-x-3 pointer-events-none opacity-0',
+    isMenuOpen
+      ? 'visible translate-x-0 opacity-100'
+      : 'invisible -translate-x-3 pointer-events-none opacity-0',
     isActive ? headerClassNames.activeMenuItem : undefined,
   );
 
