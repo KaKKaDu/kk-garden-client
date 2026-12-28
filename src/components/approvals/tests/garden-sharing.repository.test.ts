@@ -82,11 +82,11 @@ describe('GardenSharingRepository', () => {
     await repository.cancelRequest('r/1');
     await repository.revokeGrant('g 1');
 
-    expect(getUrl.mock.calls.map(([path]) => path)).toEqual([
-      '/sharing/requests/r%2F1/accept',
-      '/sharing/requests/r%2F1/decline',
-      '/sharing/requests/r%2F1/cancel',
-      '/sharing/grants/g%201/revoke',
+    expect(fetchMock.mock.calls.map(([url, options]) => [options?.method, url])).toEqual([
+      ['POST', 'https://api.garden.test/sharing/requests/r%2F1/accept'],
+      ['POST', 'https://api.garden.test/sharing/requests/r%2F1/decline'],
+      ['DELETE', 'https://api.garden.test/sharing/requests/r%2F1'],
+      ['DELETE', 'https://api.garden.test/sharing/grants/g%201'],
     ]);
   });
 

@@ -27,10 +27,10 @@ export const signInViewClassNames = {
   brandRow: cn('flex items-center', 'gap-4', 'relative'),
   brandName: cn('text-xl font-semibold tracking-tight'),
   brandCopy: cn('relative max-w-sm space-y-5'),
-  eyebrow: cn('text-primary-foreground/70', 'text-sm font-medium uppercase tracking-[0.2em]'),
+  eyebrow: cn('text-primary-foreground/90', 'text-sm font-medium uppercase tracking-[0.2em]'),
   headline: cn('text-5xl font-semibold leading-tight tracking-tight'),
-  description: cn('text-primary-foreground/75', 'text-base leading-7'),
-  tagline: cn('text-primary-foreground/60', 'relative text-sm'),
+  description: cn('text-primary-foreground/90', 'text-base leading-7'),
+  tagline: cn('text-primary-foreground/90', 'relative text-sm'),
   content: cn('flex flex-col', 'px-6 py-10', 'sm:px-10 lg:px-14'),
   contentColumn: cn('flex flex-1 flex-col', 'mx-auto w-full max-w-md'),
   mobileBrand: cn(

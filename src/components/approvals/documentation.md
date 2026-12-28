@@ -64,8 +64,9 @@ they were sent for, so they disappear when the code changes.
 1. `useSharingListsTab` loads the first 50 entries of both lists at once with `GET /sharing/requests` and
    `GET /sharing/grants`.
 2. Each list shows a count, with `+` when more pages exist, and a button that loads the next page.
-3. Every action sends a `POST` to `/sharing/requests/<id>/accept`, `/decline` or `/cancel`, or to
-   `/sharing/grants/<id>/revoke`, and then reloads both lists.
+3. Accepting and rejecting send a `POST` to `/sharing/requests/<id>/accept` or `/decline`. Cancelling sends a
+   `DELETE` to `/sharing/requests/<id>`, and revoking sends a `DELETE` to `/sharing/grants/<id>`. Every action then
+   reloads both lists.
 4. Only one action or load runs at a time. The other buttons are disabled meanwhile.
 
 **View garden** opens the shared garden page for that grant.

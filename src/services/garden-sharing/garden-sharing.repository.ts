@@ -75,8 +75,8 @@ export class GardenSharingRepository {
 
   public cancelRequest(requestId: string): Promise<GardenShareActionResult> {
     return this.request(
-      `/sharing/requests/${encodeURIComponent(requestId)}/cancel`,
-      'POST',
+      `/sharing/requests/${encodeURIComponent(requestId)}`,
+      'DELETE',
       GardenShareActionResponseSchema,
     );
   }
@@ -87,15 +87,15 @@ export class GardenSharingRepository {
 
   public revokeGrant(grantId: string): Promise<GardenShareActionResult> {
     return this.request(
-      `/sharing/grants/${encodeURIComponent(grantId)}/revoke`,
-      'POST',
+      `/sharing/grants/${encodeURIComponent(grantId)}`,
+      'DELETE',
       GardenShareActionResponseSchema,
     );
   }
 
   private async request<Data extends object>(
     path: string,
-    method: 'GET' | 'POST',
+    method: 'GET' | 'POST' | 'DELETE',
     schema: ZodType<Data>,
     options: GardenSharingRequestOptions = {},
   ): Promise<SuccessDataAny<Data>> {
